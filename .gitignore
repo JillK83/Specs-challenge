@@ -3,3 +3,22 @@ Cache/
 *.lock
 .virtual-scene.json
 spk_debug_key.pem
+
+# Tooling / agent config
+.agents/
+.claude/
+.codex/
+.cursor/
+.mcp.json
+agent/
+
+# Extra packages (binary, not needed in repo)
+Packages/Bitmoji 3D.lsc
+Packages/Bitmoji 3D.lsc.meta
+Packages/Icons.lspkg
+Packages/Icons.lspkg.meta
+Packages/Motion.lspkg
+Packages/Motion.lspkg.meta
+
+# LEAF plugin runtime files
+Plugins/
