@@ -1,0 +1,6521 @@
+{
+ "name": "Bridge & Boroughs Coin Run route",
+ "source": "On The Go Map GPX (4.6 mi), cleaned",
+ "direction": "City Hall > Brooklyn Bridge > DUMBO > Manhattan Bridge > Chinatown > City Hall (reverse of the raw file)",
+ "stepM": 12,
+ "lengthM": 7427.6,
+ "lengthMi": 4.62,
+ "mapFrame": {
+  "slabWidthM": 1.2,
+  "slabDepthM": 0.8,
+  "slabMetersPerRealMeter": 0.0004805,
+  "projection": {
+   "originLat": 40.708104,
+   "originLon": -73.994991,
+   "metersPerDegLat": 111320,
+   "rotationDeg": 20.0,
+   "centerXM": -67.17,
+   "centerZM": 51.49,
+   "formula": "x=(lon-originLon)*metersPerDegLat*cos(originLat); y=(lat-originLat)*metersPerDegLat; rotate (x,y) by rotationDeg counterclockwise to (X,Z); slabX=(X-centerXM)*slabMetersPerRealMeter; slabZ=(Z-centerZM)*slabMetersPerRealMeter"
+  },
+  "note": "slabX = right, slabZ = away from user (Manhattan far, Brooklyn near). Origin = slab center. Raise points with a bridge tag a little above the slab."
+ },
+ "segments": [
+  {
+   "id": "seg1",
+   "name": "City Hall to Brooklyn Bridge",
+   "fromIndex": 0,
+   "toIndex": 85,
+   "fromM": 0,
+   "toM": 1020
+  },
+  {
+   "id": "seg2",
+   "name": "Brooklyn Bridge to DUMBO waterfront",
+   "fromIndex": 85,
+   "toIndex": 211,
+   "fromM": 1020,
+   "toM": 2532
+  },
+  {
+   "id": "seg3",
+   "name": "DUMBO to Doyers Street via Manhattan Bridge",
+   "fromIndex": 211,
+   "toIndex": 486,
+   "fromM": 2532,
+   "toM": 5832
+  },
+  {
+   "id": "return",
+   "name": "Doyers Street back to City Hall",
+   "fromIndex": 486,
+   "toIndex": 619,
+   "fromM": 5832,
+   "toM": 7427.6
+  }
+ ],
+ "events": [
+  {
+   "id": "start",
+   "type": "start",
+   "label": "Start · Finish",
+   "pointIndex": 0,
+   "distM": 0,
+   "lat": 40.71251,
+   "lon": -74.0048
+  },
+  {
+   "id": "stop1",
+   "type": "stop",
+   "label": "Brooklyn Bridge",
+   "pointIndex": 85,
+   "distM": 1020,
+   "lat": 40.705884,
+   "lon": -73.996604
+  },
+  {
+   "id": "caution_stairs",
+   "type": "caution",
+   "label": "Stairs · slow down",
+   "pointIndex": 153,
+   "distM": 1836,
+   "lat": 40.700617,
+   "lon": -73.989915,
+   "zoneStartM": 1796,
+   "zoneEndM": 1876
+  },
+  {
+   "id": "stop2",
+   "type": "stop",
+   "label": "DUMBO",
+   "pointIndex": 211,
+   "distM": 2532,
+   "lat": 40.704582,
+   "lon": -73.993155
+  },
+  {
+   "id": "caution_crossing",
+   "type": "caution",
+   "label": "Crossing · look up",
+   "pointIndex": 293,
+   "distM": 3516,
+   "lat": 40.699875,
+   "lon": -73.986735,
+   "zoneStartM": 3476,
+   "zoneEndM": 3556
+  },
+  {
+   "id": "stop3",
+   "type": "stop",
+   "label": "Doyers St",
+   "pointIndex": 486,
+   "distM": 5832,
+   "lat": 40.714365,
+   "lon": -73.997921
+  }
+ ],
+ "coins": [
+  {
+   "pointIndex": 5,
+   "distM": 60,
+   "segment": "seg1"
+  },
+  {
+   "pointIndex": 18,
+   "distM": 216,
+   "segment": "seg1"
+  },
+  {
+   "pointIndex": 31,
+   "distM": 372,
+   "segment": "seg1"
+  },
+  {
+   "pointIndex": 44,
+   "distM": 528,
+   "segment": "seg1"
+  },
+  {
+   "pointIndex": 57,
+   "distM": 684,
+   "segment": "seg1"
+  },
+  {
+   "pointIndex": 70,
+   "distM": 840,
+   "segment": "seg1"
+  },
+  {
+   "pointIndex": 91,
+   "distM": 1092,
+   "segment": "seg2"
+  },
+  {
+   "pointIndex": 104,
+   "distM": 1248,
+   "segment": "seg2"
+  },
+  {
+   "pointIndex": 117,
+   "distM": 1404,
+   "segment": "seg2"
+  },
+  {
+   "pointIndex": 130,
+   "distM": 1560,
+   "segment": "seg2"
+  },
+  {
+   "pointIndex": 143,
+   "distM": 1716,
+   "segment": "seg2"
+  },
+  {
+   "pointIndex": 157,
+   "distM": 1884,
+   "segment": "seg2"
+  },
+  {
+   "pointIndex": 170,
+   "distM": 2040,
+   "segment": "seg2"
+  },
+  {
+   "pointIndex": 183,
+   "distM": 2196,
+   "segment": "seg2"
+  },
+  {
+   "pointIndex": 196,
+   "distM": 2352,
+   "segment": "seg2"
+  },
+  {
+   "pointIndex": 217,
+   "distM": 2604,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 233,
+   "distM": 2796,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 253,
+   "distM": 3036,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 269,
+   "distM": 3228,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 285,
+   "distM": 3420,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 299,
+   "distM": 3588,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 312,
+   "distM": 3744,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 325,
+   "distM": 3900,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 338,
+   "distM": 4056,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 351,
+   "distM": 4212,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 364,
+   "distM": 4368,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 377,
+   "distM": 4524,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 390,
+   "distM": 4680,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 403,
+   "distM": 4836,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 416,
+   "distM": 4992,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 429,
+   "distM": 5148,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 442,
+   "distM": 5304,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 455,
+   "distM": 5460,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 471,
+   "distM": 5652,
+   "segment": "seg3"
+  },
+  {
+   "pointIndex": 493,
+   "distM": 5916,
+   "segment": "return"
+  },
+  {
+   "pointIndex": 515,
+   "distM": 6180,
+   "segment": "return"
+  },
+  {
+   "pointIndex": 537,
+   "distM": 6444,
+   "segment": "return"
+  },
+  {
+   "pointIndex": 559,
+   "distM": 6708,
+   "segment": "return"
+  },
+  {
+   "pointIndex": 581,
+   "distM": 6972,
+   "segment": "return"
+  },
+  {
+   "pointIndex": 603,
+   "distM": 7236,
+   "segment": "return"
+  }
+ ],
+ "points": [
+  {
+   "i": 0,
+   "lat": 40.71251,
+   "lon": -74.0048,
+   "distM": 0,
+   "segment": "seg1",
+   "bridge": null,
+   "slabX": -0.4221,
+   "slabZ": 0.0607
+  },
+  {
+   "i": 1,
+   "lat": 40.712432,
+   "lon": -74.004804,
+   "distM": 12,
+   "segment": "seg1",
+   "bridge": null,
+   "slabX": -0.4208,
+   "slabZ": 0.0567
+  },
+  {
+   "i": 2,
+   "lat": 40.712347,
+   "lon": -74.004717,
+   "distM": 24,
+   "segment": "seg1",
+   "bridge": null,
+   "slabX": -0.4159,
+   "slabZ": 0.0536
+  },
+  {
+   "i": 3,
+   "lat": 40.712267,
+   "lon": -74.004622,
+   "distM": 36,
+   "segment": "seg1",
+   "bridge": null,
+   "slabX": -0.4109,
+   "slabZ": 0.0509
+  },
+  {
+   "i": 4,
+   "lat": 40.712187,
+   "lon": -74.004527,
+   "distM": 48,
+   "segment": "seg1",
+   "bridge": null,
+   "slabX": -0.4058,
+   "slabZ": 0.0483
+  },
+  {
+   "i": 5,
+   "lat": 40.712109,
+   "lon": -74.004429,
+   "distM": 60,
+   "segment": "seg1",
+   "bridge": null,
+   "slabX": -0.4006,
+   "slabZ": 0.0457
+  },
+  {
+   "i": 6,
+   "lat": 40.712032,
+   "lon": -74.004329,
+   "distM": 72,
+   "segment": "seg1",
+   "bridge": null,
+   "slabX": -0.3954,
+   "slabZ": 0.0432
+  },
+  {
+   "i": 7,
+   "lat": 40.711955,
+   "lon": -74.004229,
+   "distM": 84,
+   "segment": "seg1",
+   "bridge": null,
+   "slabX": -0.3902,
+   "slabZ": 0.0407
+  },
+  {
+   "i": 8,
+   "lat": 40.711878,
+   "lon": -74.004131,
+   "distM": 96,
+   "segment": "seg1",
+   "bridge": null,
+   "slabX": -0.385,
+   "slabZ": 0.0382
+  },
+  {
+   "i": 9,
+   "lat": 40.711798,
+   "lon": -74.004034,
+   "distM": 108,
+   "segment": "seg1",
+   "bridge": null,
+   "slabX": -0.3799,
+   "slabZ": 0.0355
+  },
+  {
+   "i": 10,
+   "lat": 40.711719,
+   "lon": -74.003938,
+   "distM": 120,
+   "segment": "seg1",
+   "bridge": null,
+   "slabX": -0.3748,
+   "slabZ": 0.0329
+  },
+  {
+   "i": 11,
+   "lat": 40.711639,
+   "lon": -74.003843,
+   "distM": 132,
+   "segment": "seg1",
+   "bridge": null,
+   "slabX": -0.3697,
+   "slabZ": 0.0301
+  },
+  {
+   "i": 12,
+   "lat": 40.711561,
+   "lon": -74.003745,
+   "distM": 144,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.3645,
+   "slabZ": 0.0276
+  },
+  {
+   "i": 13,
+   "lat": 40.711485,
+   "lon": -74.003644,
+   "distM": 156,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.3593,
+   "slabZ": 0.0252
+  },
+  {
+   "i": 14,
+   "lat": 40.711407,
+   "lon": -74.003546,
+   "distM": 168,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.3541,
+   "slabZ": 0.0226
+  },
+  {
+   "i": 15,
+   "lat": 40.711329,
+   "lon": -74.003448,
+   "distM": 180,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.349,
+   "slabZ": 0.0201
+  },
+  {
+   "i": 16,
+   "lat": 40.711251,
+   "lon": -74.00335,
+   "distM": 192,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.3438,
+   "slabZ": 0.0175
+  },
+  {
+   "i": 17,
+   "lat": 40.711173,
+   "lon": -74.003252,
+   "distM": 204,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.3386,
+   "slabZ": 0.0149
+  },
+  {
+   "i": 18,
+   "lat": 40.711095,
+   "lon": -74.003154,
+   "distM": 216,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.3335,
+   "slabZ": 0.0124
+  },
+  {
+   "i": 19,
+   "lat": 40.711017,
+   "lon": -74.003056,
+   "distM": 228,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.3283,
+   "slabZ": 0.0098
+  },
+  {
+   "i": 20,
+   "lat": 40.710939,
+   "lon": -74.002958,
+   "distM": 240,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.3231,
+   "slabZ": 0.0072
+  },
+  {
+   "i": 21,
+   "lat": 40.710861,
+   "lon": -74.00286,
+   "distM": 252,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.318,
+   "slabZ": 0.0047
+  },
+  {
+   "i": 22,
+   "lat": 40.710782,
+   "lon": -74.002762,
+   "distM": 264,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.3128,
+   "slabZ": 0.0021
+  },
+  {
+   "i": 23,
+   "lat": 40.710704,
+   "lon": -74.002664,
+   "distM": 276,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.3076,
+   "slabZ": -0.0005
+  },
+  {
+   "i": 24,
+   "lat": 40.710626,
+   "lon": -74.002566,
+   "distM": 288,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.3025,
+   "slabZ": -0.003
+  },
+  {
+   "i": 25,
+   "lat": 40.710548,
+   "lon": -74.002468,
+   "distM": 300,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.2973,
+   "slabZ": -0.0056
+  },
+  {
+   "i": 26,
+   "lat": 40.71047,
+   "lon": -74.00237,
+   "distM": 312,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.2922,
+   "slabZ": -0.0081
+  },
+  {
+   "i": 27,
+   "lat": 40.710392,
+   "lon": -74.002272,
+   "distM": 324,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.287,
+   "slabZ": -0.0107
+  },
+  {
+   "i": 28,
+   "lat": 40.710314,
+   "lon": -74.002174,
+   "distM": 336,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.2818,
+   "slabZ": -0.0133
+  },
+  {
+   "i": 29,
+   "lat": 40.710236,
+   "lon": -74.002076,
+   "distM": 348,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.2767,
+   "slabZ": -0.0158
+  },
+  {
+   "i": 30,
+   "lat": 40.710158,
+   "lon": -74.001978,
+   "distM": 360,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.2715,
+   "slabZ": -0.0184
+  },
+  {
+   "i": 31,
+   "lat": 40.71008,
+   "lon": -74.001879,
+   "distM": 372,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.2663,
+   "slabZ": -0.021
+  },
+  {
+   "i": 32,
+   "lat": 40.710002,
+   "lon": -74.001781,
+   "distM": 384,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.2612,
+   "slabZ": -0.0235
+  },
+  {
+   "i": 33,
+   "lat": 40.709923,
+   "lon": -74.001683,
+   "distM": 396,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.256,
+   "slabZ": -0.0261
+  },
+  {
+   "i": 34,
+   "lat": 40.709845,
+   "lon": -74.001585,
+   "distM": 408,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.2508,
+   "slabZ": -0.0287
+  },
+  {
+   "i": 35,
+   "lat": 40.709767,
+   "lon": -74.001487,
+   "distM": 420,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.2457,
+   "slabZ": -0.0312
+  },
+  {
+   "i": 36,
+   "lat": 40.709689,
+   "lon": -74.001389,
+   "distM": 432,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.2405,
+   "slabZ": -0.0338
+  },
+  {
+   "i": 37,
+   "lat": 40.709611,
+   "lon": -74.001291,
+   "distM": 444,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.2353,
+   "slabZ": -0.0364
+  },
+  {
+   "i": 38,
+   "lat": 40.709534,
+   "lon": -74.001191,
+   "distM": 456,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.2301,
+   "slabZ": -0.0388
+  },
+  {
+   "i": 39,
+   "lat": 40.709458,
+   "lon": -74.001091,
+   "distM": 468,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.2249,
+   "slabZ": -0.0413
+  },
+  {
+   "i": 40,
+   "lat": 40.709381,
+   "lon": -74.000991,
+   "distM": 480,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.2197,
+   "slabZ": -0.0438
+  },
+  {
+   "i": 41,
+   "lat": 40.709304,
+   "lon": -74.000892,
+   "distM": 492,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.2145,
+   "slabZ": -0.0463
+  },
+  {
+   "i": 42,
+   "lat": 40.709226,
+   "lon": -74.000794,
+   "distM": 504,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.2093,
+   "slabZ": -0.0488
+  },
+  {
+   "i": 43,
+   "lat": 40.709148,
+   "lon": -74.000695,
+   "distM": 516,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.2042,
+   "slabZ": -0.0514
+  },
+  {
+   "i": 44,
+   "lat": 40.709071,
+   "lon": -74.000597,
+   "distM": 528,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.199,
+   "slabZ": -0.0539
+  },
+  {
+   "i": 45,
+   "lat": 40.708993,
+   "lon": -74.000498,
+   "distM": 540,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.1938,
+   "slabZ": -0.0564
+  },
+  {
+   "i": 46,
+   "lat": 40.708916,
+   "lon": -74.000398,
+   "distM": 552,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.1886,
+   "slabZ": -0.0589
+  },
+  {
+   "i": 47,
+   "lat": 40.708839,
+   "lon": -74.000299,
+   "distM": 564,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.1834,
+   "slabZ": -0.0614
+  },
+  {
+   "i": 48,
+   "lat": 40.708762,
+   "lon": -74.0002,
+   "distM": 576,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.1782,
+   "slabZ": -0.0639
+  },
+  {
+   "i": 49,
+   "lat": 40.708684,
+   "lon": -74.000101,
+   "distM": 588,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.173,
+   "slabZ": -0.0665
+  },
+  {
+   "i": 50,
+   "lat": 40.708607,
+   "lon": -74.000002,
+   "distM": 600,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.1678,
+   "slabZ": -0.069
+  },
+  {
+   "i": 51,
+   "lat": 40.70853,
+   "lon": -73.999903,
+   "distM": 612,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.1626,
+   "slabZ": -0.0715
+  },
+  {
+   "i": 52,
+   "lat": 40.708451,
+   "lon": -73.999806,
+   "distM": 624,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.1575,
+   "slabZ": -0.0741
+  },
+  {
+   "i": 53,
+   "lat": 40.708372,
+   "lon": -73.999709,
+   "distM": 636,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.1524,
+   "slabZ": -0.0767
+  },
+  {
+   "i": 54,
+   "lat": 40.708293,
+   "lon": -73.999612,
+   "distM": 648,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.1472,
+   "slabZ": -0.0793
+  },
+  {
+   "i": 55,
+   "lat": 40.708214,
+   "lon": -73.999515,
+   "distM": 660,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.1421,
+   "slabZ": -0.082
+  },
+  {
+   "i": 56,
+   "lat": 40.708135,
+   "lon": -73.999419,
+   "distM": 672,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.137,
+   "slabZ": -0.0846
+  },
+  {
+   "i": 57,
+   "lat": 40.708056,
+   "lon": -73.999322,
+   "distM": 684,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.1319,
+   "slabZ": -0.0872
+  },
+  {
+   "i": 58,
+   "lat": 40.707977,
+   "lon": -73.999225,
+   "distM": 696,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.1267,
+   "slabZ": -0.0899
+  },
+  {
+   "i": 59,
+   "lat": 40.707898,
+   "lon": -73.999129,
+   "distM": 708,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.1216,
+   "slabZ": -0.0925
+  },
+  {
+   "i": 60,
+   "lat": 40.707819,
+   "lon": -73.999032,
+   "distM": 720,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.1165,
+   "slabZ": -0.0951
+  },
+  {
+   "i": 61,
+   "lat": 40.70774,
+   "lon": -73.998935,
+   "distM": 732,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.1113,
+   "slabZ": -0.0978
+  },
+  {
+   "i": 62,
+   "lat": 40.707661,
+   "lon": -73.998839,
+   "distM": 744,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.1062,
+   "slabZ": -0.1004
+  },
+  {
+   "i": 63,
+   "lat": 40.707581,
+   "lon": -73.998742,
+   "distM": 756,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.1011,
+   "slabZ": -0.103
+  },
+  {
+   "i": 64,
+   "lat": 40.707502,
+   "lon": -73.998645,
+   "distM": 768,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.0959,
+   "slabZ": -0.1057
+  },
+  {
+   "i": 65,
+   "lat": 40.707428,
+   "lon": -73.998542,
+   "distM": 780,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.0907,
+   "slabZ": -0.108
+  },
+  {
+   "i": 66,
+   "lat": 40.707364,
+   "lon": -73.998431,
+   "distM": 792,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.0853,
+   "slabZ": -0.1097
+  },
+  {
+   "i": 67,
+   "lat": 40.707307,
+   "lon": -73.998316,
+   "distM": 804,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.0798,
+   "slabZ": -0.1109
+  },
+  {
+   "i": 68,
+   "lat": 40.707226,
+   "lon": -73.998228,
+   "distM": 816,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.075,
+   "slabZ": -0.1138
+  },
+  {
+   "i": 69,
+   "lat": 40.707133,
+   "lon": -73.998173,
+   "distM": 828,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.0712,
+   "slabZ": -0.1177
+  },
+  {
+   "i": 70,
+   "lat": 40.707055,
+   "lon": -73.998075,
+   "distM": 840,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.066,
+   "slabZ": -0.1203
+  },
+  {
+   "i": 71,
+   "lat": 40.706977,
+   "lon": -73.997977,
+   "distM": 852,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.0609,
+   "slabZ": -0.1228
+  },
+  {
+   "i": 72,
+   "lat": 40.706898,
+   "lon": -73.997879,
+   "distM": 864,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.0557,
+   "slabZ": -0.1254
+  },
+  {
+   "i": 73,
+   "lat": 40.70682,
+   "lon": -73.997781,
+   "distM": 876,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.0505,
+   "slabZ": -0.128
+  },
+  {
+   "i": 74,
+   "lat": 40.706742,
+   "lon": -73.997683,
+   "distM": 888,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.0454,
+   "slabZ": -0.1305
+  },
+  {
+   "i": 75,
+   "lat": 40.706664,
+   "lon": -73.997585,
+   "distM": 900,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.0402,
+   "slabZ": -0.1331
+  },
+  {
+   "i": 76,
+   "lat": 40.706586,
+   "lon": -73.997487,
+   "distM": 912,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.035,
+   "slabZ": -0.1357
+  },
+  {
+   "i": 77,
+   "lat": 40.706508,
+   "lon": -73.997389,
+   "distM": 924,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.0299,
+   "slabZ": -0.1382
+  },
+  {
+   "i": 78,
+   "lat": 40.70643,
+   "lon": -73.997291,
+   "distM": 936,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.0247,
+   "slabZ": -0.1408
+  },
+  {
+   "i": 79,
+   "lat": 40.706352,
+   "lon": -73.997193,
+   "distM": 948,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.0195,
+   "slabZ": -0.1434
+  },
+  {
+   "i": 80,
+   "lat": 40.706274,
+   "lon": -73.997094,
+   "distM": 960,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.0144,
+   "slabZ": -0.1459
+  },
+  {
+   "i": 81,
+   "lat": 40.706196,
+   "lon": -73.996996,
+   "distM": 972,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.0092,
+   "slabZ": -0.1485
+  },
+  {
+   "i": 82,
+   "lat": 40.706118,
+   "lon": -73.996898,
+   "distM": 984,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": -0.004,
+   "slabZ": -0.151
+  },
+  {
+   "i": 83,
+   "lat": 40.70604,
+   "lon": -73.9968,
+   "distM": 996,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0011,
+   "slabZ": -0.1536
+  },
+  {
+   "i": 84,
+   "lat": 40.705962,
+   "lon": -73.996702,
+   "distM": 1008,
+   "segment": "seg1",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0063,
+   "slabZ": -0.1562
+  },
+  {
+   "i": 85,
+   "lat": 40.705884,
+   "lon": -73.996604,
+   "distM": 1020,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0114,
+   "slabZ": -0.1587
+  },
+  {
+   "i": 86,
+   "lat": 40.705805,
+   "lon": -73.996506,
+   "distM": 1032,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0166,
+   "slabZ": -0.1613
+  },
+  {
+   "i": 87,
+   "lat": 40.705727,
+   "lon": -73.996408,
+   "distM": 1044,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0218,
+   "slabZ": -0.1639
+  },
+  {
+   "i": 88,
+   "lat": 40.705649,
+   "lon": -73.99631,
+   "distM": 1056,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0269,
+   "slabZ": -0.1664
+  },
+  {
+   "i": 89,
+   "lat": 40.705571,
+   "lon": -73.996212,
+   "distM": 1068,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0321,
+   "slabZ": -0.169
+  },
+  {
+   "i": 90,
+   "lat": 40.705493,
+   "lon": -73.996114,
+   "distM": 1080,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0373,
+   "slabZ": -0.1716
+  },
+  {
+   "i": 91,
+   "lat": 40.705415,
+   "lon": -73.996016,
+   "distM": 1092,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0424,
+   "slabZ": -0.1741
+  },
+  {
+   "i": 92,
+   "lat": 40.705337,
+   "lon": -73.995918,
+   "distM": 1104,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0476,
+   "slabZ": -0.1767
+  },
+  {
+   "i": 93,
+   "lat": 40.705259,
+   "lon": -73.99582,
+   "distM": 1116,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0528,
+   "slabZ": -0.1793
+  },
+  {
+   "i": 94,
+   "lat": 40.705181,
+   "lon": -73.995722,
+   "distM": 1128,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0579,
+   "slabZ": -0.1818
+  },
+  {
+   "i": 95,
+   "lat": 40.705103,
+   "lon": -73.995624,
+   "distM": 1140,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0631,
+   "slabZ": -0.1844
+  },
+  {
+   "i": 96,
+   "lat": 40.705025,
+   "lon": -73.995526,
+   "distM": 1152,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0683,
+   "slabZ": -0.187
+  },
+  {
+   "i": 97,
+   "lat": 40.704947,
+   "lon": -73.995427,
+   "distM": 1164,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0734,
+   "slabZ": -0.1895
+  },
+  {
+   "i": 98,
+   "lat": 40.704869,
+   "lon": -73.995329,
+   "distM": 1176,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0786,
+   "slabZ": -0.1921
+  },
+  {
+   "i": 99,
+   "lat": 40.704791,
+   "lon": -73.995231,
+   "distM": 1188,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0838,
+   "slabZ": -0.1946
+  },
+  {
+   "i": 100,
+   "lat": 40.704712,
+   "lon": -73.995133,
+   "distM": 1200,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0889,
+   "slabZ": -0.1972
+  },
+  {
+   "i": 101,
+   "lat": 40.704635,
+   "lon": -73.995035,
+   "distM": 1212,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0941,
+   "slabZ": -0.1997
+  },
+  {
+   "i": 102,
+   "lat": 40.704557,
+   "lon": -73.994936,
+   "distM": 1224,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.0993,
+   "slabZ": -0.2023
+  },
+  {
+   "i": 103,
+   "lat": 40.70448,
+   "lon": -73.994837,
+   "distM": 1236,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.1045,
+   "slabZ": -0.2048
+  },
+  {
+   "i": 104,
+   "lat": 40.704403,
+   "lon": -73.994737,
+   "distM": 1248,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.1097,
+   "slabZ": -0.2073
+  },
+  {
+   "i": 105,
+   "lat": 40.704326,
+   "lon": -73.994638,
+   "distM": 1260,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.1149,
+   "slabZ": -0.2098
+  },
+  {
+   "i": 106,
+   "lat": 40.704248,
+   "lon": -73.994539,
+   "distM": 1272,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.1201,
+   "slabZ": -0.2123
+  },
+  {
+   "i": 107,
+   "lat": 40.70419,
+   "lon": -73.994423,
+   "distM": 1284,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.1255,
+   "slabZ": -0.2136
+  },
+  {
+   "i": 108,
+   "lat": 40.704125,
+   "lon": -73.994313,
+   "distM": 1296,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.1309,
+   "slabZ": -0.2154
+  },
+  {
+   "i": 109,
+   "lat": 40.704039,
+   "lon": -73.994235,
+   "distM": 1308,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.1355,
+   "slabZ": -0.2186
+  },
+  {
+   "i": 110,
+   "lat": 40.703951,
+   "lon": -73.994159,
+   "distM": 1320,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.14,
+   "slabZ": -0.2219
+  },
+  {
+   "i": 111,
+   "lat": 40.703874,
+   "lon": -73.99406,
+   "distM": 1332,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.1452,
+   "slabZ": -0.2245
+  },
+  {
+   "i": 112,
+   "lat": 40.703796,
+   "lon": -73.993962,
+   "distM": 1344,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.1503,
+   "slabZ": -0.227
+  },
+  {
+   "i": 113,
+   "lat": 40.703718,
+   "lon": -73.993863,
+   "distM": 1356,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.1555,
+   "slabZ": -0.2296
+  },
+  {
+   "i": 114,
+   "lat": 40.70364,
+   "lon": -73.993765,
+   "distM": 1368,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.1607,
+   "slabZ": -0.2321
+  },
+  {
+   "i": 115,
+   "lat": 40.703562,
+   "lon": -73.993666,
+   "distM": 1380,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.1659,
+   "slabZ": -0.2347
+  },
+  {
+   "i": 116,
+   "lat": 40.703484,
+   "lon": -73.993568,
+   "distM": 1392,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.171,
+   "slabZ": -0.2372
+  },
+  {
+   "i": 117,
+   "lat": 40.703406,
+   "lon": -73.993471,
+   "distM": 1404,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.1762,
+   "slabZ": -0.2398
+  },
+  {
+   "i": 118,
+   "lat": 40.703327,
+   "lon": -73.993373,
+   "distM": 1416,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.1813,
+   "slabZ": -0.2424
+  },
+  {
+   "i": 119,
+   "lat": 40.703249,
+   "lon": -73.993276,
+   "distM": 1428,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.1865,
+   "slabZ": -0.245
+  },
+  {
+   "i": 120,
+   "lat": 40.70317,
+   "lon": -73.993179,
+   "distM": 1440,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.1916,
+   "slabZ": -0.2476
+  },
+  {
+   "i": 121,
+   "lat": 40.703092,
+   "lon": -73.993081,
+   "distM": 1452,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.1968,
+   "slabZ": -0.2502
+  },
+  {
+   "i": 122,
+   "lat": 40.703013,
+   "lon": -73.992984,
+   "distM": 1464,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.2019,
+   "slabZ": -0.2528
+  },
+  {
+   "i": 123,
+   "lat": 40.702935,
+   "lon": -73.992887,
+   "distM": 1476,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.2071,
+   "slabZ": -0.2554
+  },
+  {
+   "i": 124,
+   "lat": 40.702856,
+   "lon": -73.992789,
+   "distM": 1488,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.2122,
+   "slabZ": -0.258
+  },
+  {
+   "i": 125,
+   "lat": 40.702778,
+   "lon": -73.992692,
+   "distM": 1500,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.2174,
+   "slabZ": -0.2606
+  },
+  {
+   "i": 126,
+   "lat": 40.702699,
+   "lon": -73.992594,
+   "distM": 1512,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.2225,
+   "slabZ": -0.2632
+  },
+  {
+   "i": 127,
+   "lat": 40.70262,
+   "lon": -73.992497,
+   "distM": 1524,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.2277,
+   "slabZ": -0.2658
+  },
+  {
+   "i": 128,
+   "lat": 40.702542,
+   "lon": -73.9924,
+   "distM": 1536,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.2328,
+   "slabZ": -0.2684
+  },
+  {
+   "i": 129,
+   "lat": 40.702463,
+   "lon": -73.992302,
+   "distM": 1548,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.2379,
+   "slabZ": -0.271
+  },
+  {
+   "i": 130,
+   "lat": 40.702385,
+   "lon": -73.992205,
+   "distM": 1560,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.2431,
+   "slabZ": -0.2736
+  },
+  {
+   "i": 131,
+   "lat": 40.702306,
+   "lon": -73.992107,
+   "distM": 1572,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.2482,
+   "slabZ": -0.2762
+  },
+  {
+   "i": 132,
+   "lat": 40.702228,
+   "lon": -73.992009,
+   "distM": 1584,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.2534,
+   "slabZ": -0.2788
+  },
+  {
+   "i": 133,
+   "lat": 40.702151,
+   "lon": -73.99191,
+   "distM": 1596,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.2586,
+   "slabZ": -0.2813
+  },
+  {
+   "i": 134,
+   "lat": 40.702073,
+   "lon": -73.991811,
+   "distM": 1608,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.2638,
+   "slabZ": -0.2838
+  },
+  {
+   "i": 135,
+   "lat": 40.701996,
+   "lon": -73.991712,
+   "distM": 1620,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.269,
+   "slabZ": -0.2863
+  },
+  {
+   "i": 136,
+   "lat": 40.701919,
+   "lon": -73.991613,
+   "distM": 1632,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.2742,
+   "slabZ": -0.2888
+  },
+  {
+   "i": 137,
+   "lat": 40.701841,
+   "lon": -73.991514,
+   "distM": 1644,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.2794,
+   "slabZ": -0.2913
+  },
+  {
+   "i": 138,
+   "lat": 40.701764,
+   "lon": -73.991415,
+   "distM": 1656,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.2845,
+   "slabZ": -0.2938
+  },
+  {
+   "i": 139,
+   "lat": 40.701686,
+   "lon": -73.991317,
+   "distM": 1668,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.2897,
+   "slabZ": -0.2964
+  },
+  {
+   "i": 140,
+   "lat": 40.701608,
+   "lon": -73.991218,
+   "distM": 1680,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.2949,
+   "slabZ": -0.2989
+  },
+  {
+   "i": 141,
+   "lat": 40.70153,
+   "lon": -73.991121,
+   "distM": 1692,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.3,
+   "slabZ": -0.3015
+  },
+  {
+   "i": 142,
+   "lat": 40.701451,
+   "lon": -73.991024,
+   "distM": 1704,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.3052,
+   "slabZ": -0.3042
+  },
+  {
+   "i": 143,
+   "lat": 40.701372,
+   "lon": -73.990927,
+   "distM": 1716,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.3103,
+   "slabZ": -0.3068
+  },
+  {
+   "i": 144,
+   "lat": 40.701294,
+   "lon": -73.99083,
+   "distM": 1728,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.3155,
+   "slabZ": -0.3094
+  },
+  {
+   "i": 145,
+   "lat": 40.701215,
+   "lon": -73.990732,
+   "distM": 1740,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.3206,
+   "slabZ": -0.312
+  },
+  {
+   "i": 146,
+   "lat": 40.701137,
+   "lon": -73.990634,
+   "distM": 1752,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.3258,
+   "slabZ": -0.3146
+  },
+  {
+   "i": 147,
+   "lat": 40.701071,
+   "lon": -73.990522,
+   "distM": 1764,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.3313,
+   "slabZ": -0.3163
+  },
+  {
+   "i": 148,
+   "lat": 40.700995,
+   "lon": -73.990422,
+   "distM": 1776,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.3365,
+   "slabZ": -0.3187
+  },
+  {
+   "i": 149,
+   "lat": 40.700918,
+   "lon": -73.990322,
+   "distM": 1788,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.3417,
+   "slabZ": -0.3212
+  },
+  {
+   "i": 150,
+   "lat": 40.700841,
+   "lon": -73.990222,
+   "distM": 1800,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.3469,
+   "slabZ": -0.3237
+  },
+  {
+   "i": 151,
+   "lat": 40.700766,
+   "lon": -73.99012,
+   "distM": 1812,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.3522,
+   "slabZ": -0.3261
+  },
+  {
+   "i": 152,
+   "lat": 40.700691,
+   "lon": -73.990018,
+   "distM": 1824,
+   "segment": "seg2",
+   "bridge": "brooklyn_bridge",
+   "slabX": 0.3574,
+   "slabZ": -0.3284
+  },
+  {
+   "i": 153,
+   "lat": 40.700617,
+   "lon": -73.989915,
+   "distM": 1836,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3627,
+   "slabZ": -0.3307
+  },
+  {
+   "i": 154,
+   "lat": 40.700634,
+   "lon": -73.989848,
+   "distM": 1848,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3649,
+   "slabZ": -0.3289
+  },
+  {
+   "i": 155,
+   "lat": 40.70074,
+   "lon": -73.98983,
+   "distM": 1860,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3637,
+   "slabZ": -0.3233
+  },
+  {
+   "i": 156,
+   "lat": 40.700848,
+   "lon": -73.989825,
+   "distM": 1872,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3619,
+   "slabZ": -0.3179
+  },
+  {
+   "i": 157,
+   "lat": 40.700955,
+   "lon": -73.989816,
+   "distM": 1884,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3603,
+   "slabZ": -0.3123
+  },
+  {
+   "i": 158,
+   "lat": 40.701063,
+   "lon": -73.989807,
+   "distM": 1896,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3587,
+   "slabZ": -0.3068
+  },
+  {
+   "i": 159,
+   "lat": 40.701171,
+   "lon": -73.989798,
+   "distM": 1908,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.357,
+   "slabZ": -0.3012
+  },
+  {
+   "i": 160,
+   "lat": 40.701278,
+   "lon": -73.98979,
+   "distM": 1920,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3554,
+   "slabZ": -0.2957
+  },
+  {
+   "i": 161,
+   "lat": 40.701386,
+   "lon": -73.98979,
+   "distM": 1932,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3534,
+   "slabZ": -0.2903
+  },
+  {
+   "i": 162,
+   "lat": 40.701494,
+   "lon": -73.989786,
+   "distM": 1944,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3516,
+   "slabZ": -0.2848
+  },
+  {
+   "i": 163,
+   "lat": 40.701601,
+   "lon": -73.98978,
+   "distM": 1956,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3498,
+   "slabZ": -0.2793
+  },
+  {
+   "i": 164,
+   "lat": 40.701708,
+   "lon": -73.989758,
+   "distM": 1968,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3487,
+   "slabZ": -0.2737
+  },
+  {
+   "i": 165,
+   "lat": 40.701815,
+   "lon": -73.989751,
+   "distM": 1980,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.347,
+   "slabZ": -0.2682
+  },
+  {
+   "i": 166,
+   "lat": 40.701923,
+   "lon": -73.989745,
+   "distM": 1992,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3453,
+   "slabZ": -0.2627
+  },
+  {
+   "i": 167,
+   "lat": 40.702031,
+   "lon": -73.989738,
+   "distM": 2004,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3436,
+   "slabZ": -0.2572
+  },
+  {
+   "i": 168,
+   "lat": 40.702138,
+   "lon": -73.989731,
+   "distM": 2016,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3419,
+   "slabZ": -0.2517
+  },
+  {
+   "i": 169,
+   "lat": 40.702246,
+   "lon": -73.989724,
+   "distM": 2028,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3402,
+   "slabZ": -0.2462
+  },
+  {
+   "i": 170,
+   "lat": 40.702354,
+   "lon": -73.989717,
+   "distM": 2040,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3384,
+   "slabZ": -0.2407
+  },
+  {
+   "i": 171,
+   "lat": 40.702461,
+   "lon": -73.989711,
+   "distM": 2052,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3367,
+   "slabZ": -0.2352
+  },
+  {
+   "i": 172,
+   "lat": 40.702532,
+   "lon": -73.989771,
+   "distM": 2064,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3331,
+   "slabZ": -0.2325
+  },
+  {
+   "i": 173,
+   "lat": 40.702536,
+   "lon": -73.989913,
+   "distM": 2076,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3276,
+   "slabZ": -0.2342
+  },
+  {
+   "i": 174,
+   "lat": 40.702541,
+   "lon": -73.990055,
+   "distM": 2088,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3221,
+   "slabZ": -0.2359
+  },
+  {
+   "i": 175,
+   "lat": 40.702546,
+   "lon": -73.990197,
+   "distM": 2100,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3166,
+   "slabZ": -0.2377
+  },
+  {
+   "i": 176,
+   "lat": 40.70255,
+   "lon": -73.990339,
+   "distM": 2112,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3111,
+   "slabZ": -0.2394
+  },
+  {
+   "i": 177,
+   "lat": 40.702555,
+   "lon": -73.990481,
+   "distM": 2124,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3056,
+   "slabZ": -0.2411
+  },
+  {
+   "i": 178,
+   "lat": 40.70256,
+   "lon": -73.990623,
+   "distM": 2136,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.3001,
+   "slabZ": -0.2429
+  },
+  {
+   "i": 179,
+   "lat": 40.702663,
+   "lon": -73.990627,
+   "distM": 2148,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2981,
+   "slabZ": -0.2377
+  },
+  {
+   "i": 180,
+   "lat": 40.702771,
+   "lon": -73.990622,
+   "distM": 2160,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2964,
+   "slabZ": -0.2323
+  },
+  {
+   "i": 181,
+   "lat": 40.702878,
+   "lon": -73.990616,
+   "distM": 2172,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2946,
+   "slabZ": -0.2268
+  },
+  {
+   "i": 182,
+   "lat": 40.702986,
+   "lon": -73.990611,
+   "distM": 2184,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2928,
+   "slabZ": -0.2213
+  },
+  {
+   "i": 183,
+   "lat": 40.703094,
+   "lon": -73.990605,
+   "distM": 2196,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2911,
+   "slabZ": -0.2158
+  },
+  {
+   "i": 184,
+   "lat": 40.703192,
+   "lon": -73.990615,
+   "distM": 2208,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2889,
+   "slabZ": -0.211
+  },
+  {
+   "i": 185,
+   "lat": 40.703265,
+   "lon": -73.990667,
+   "distM": 2220,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2856,
+   "slabZ": -0.208
+  },
+  {
+   "i": 186,
+   "lat": 40.703372,
+   "lon": -73.990656,
+   "distM": 2232,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.284,
+   "slabZ": -0.2025
+  },
+  {
+   "i": 187,
+   "lat": 40.70348,
+   "lon": -73.99065,
+   "distM": 2244,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2823,
+   "slabZ": -0.197
+  },
+  {
+   "i": 188,
+   "lat": 40.703588,
+   "lon": -73.990644,
+   "distM": 2256,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2805,
+   "slabZ": -0.1915
+  },
+  {
+   "i": 189,
+   "lat": 40.703695,
+   "lon": -73.990638,
+   "distM": 2268,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2788,
+   "slabZ": -0.186
+  },
+  {
+   "i": 190,
+   "lat": 40.703803,
+   "lon": -73.990633,
+   "distM": 2280,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2771,
+   "slabZ": -0.1805
+  },
+  {
+   "i": 191,
+   "lat": 40.703868,
+   "lon": -73.990705,
+   "distM": 2292,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2731,
+   "slabZ": -0.1782
+  },
+  {
+   "i": 192,
+   "lat": 40.70392,
+   "lon": -73.990828,
+   "distM": 2304,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2675,
+   "slabZ": -0.1774
+  },
+  {
+   "i": 193,
+   "lat": 40.703935,
+   "lon": -73.990968,
+   "distM": 2316,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2619,
+   "slabZ": -0.1785
+  },
+  {
+   "i": 194,
+   "lat": 40.703943,
+   "lon": -73.991109,
+   "distM": 2328,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2563,
+   "slabZ": -0.1801
+  },
+  {
+   "i": 195,
+   "lat": 40.703948,
+   "lon": -73.991251,
+   "distM": 2340,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2508,
+   "slabZ": -0.1818
+  },
+  {
+   "i": 196,
+   "lat": 40.703952,
+   "lon": -73.991393,
+   "distM": 2352,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2453,
+   "slabZ": -0.1835
+  },
+  {
+   "i": 197,
+   "lat": 40.703957,
+   "lon": -73.991536,
+   "distM": 2364,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2398,
+   "slabZ": -0.1853
+  },
+  {
+   "i": 198,
+   "lat": 40.70397,
+   "lon": -73.991676,
+   "distM": 2376,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2342,
+   "slabZ": -0.1866
+  },
+  {
+   "i": 199,
+   "lat": 40.70402,
+   "lon": -73.9918,
+   "distM": 2388,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2286,
+   "slabZ": -0.1858
+  },
+  {
+   "i": 200,
+   "lat": 40.704091,
+   "lon": -73.991906,
+   "distM": 2400,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2232,
+   "slabZ": -0.1837
+  },
+  {
+   "i": 201,
+   "lat": 40.704163,
+   "lon": -73.992013,
+   "distM": 2412,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2179,
+   "slabZ": -0.1816
+  },
+  {
+   "i": 202,
+   "lat": 40.70425,
+   "lon": -73.992095,
+   "distM": 2424,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2132,
+   "slabZ": -0.1783
+  },
+  {
+   "i": 203,
+   "lat": 40.7043,
+   "lon": -73.992198,
+   "distM": 2436,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2083,
+   "slabZ": -0.1772
+  },
+  {
+   "i": 204,
+   "lat": 40.7043,
+   "lon": -73.99234,
+   "distM": 2448,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.2029,
+   "slabZ": -0.1792
+  },
+  {
+   "i": 205,
+   "lat": 40.7043,
+   "lon": -73.992482,
+   "distM": 2460,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.1975,
+   "slabZ": -0.1812
+  },
+  {
+   "i": 206,
+   "lat": 40.704378,
+   "lon": -73.992571,
+   "distM": 2472,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.1927,
+   "slabZ": -0.1785
+  },
+  {
+   "i": 207,
+   "lat": 40.704465,
+   "lon": -73.992655,
+   "distM": 2484,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.1879,
+   "slabZ": -0.1753
+  },
+  {
+   "i": 208,
+   "lat": 40.704537,
+   "lon": -73.992757,
+   "distM": 2496,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.1826,
+   "slabZ": -0.1731
+  },
+  {
+   "i": 209,
+   "lat": 40.704592,
+   "lon": -73.99288,
+   "distM": 2508,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.177,
+   "slabZ": -0.172
+  },
+  {
+   "i": 210,
+   "lat": 40.704595,
+   "lon": -73.993019,
+   "distM": 2520,
+   "segment": "seg2",
+   "bridge": null,
+   "slabX": 0.1716,
+   "slabZ": -0.1738
+  },
+  {
+   "i": 211,
+   "lat": 40.704582,
+   "lon": -73.993155,
+   "distM": 2532,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.1667,
+   "slabZ": -0.1763
+  },
+  {
+   "i": 212,
+   "lat": 40.704535,
+   "lon": -73.993184,
+   "distM": 2544,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.1664,
+   "slabZ": -0.1791
+  },
+  {
+   "i": 213,
+   "lat": 40.704592,
+   "lon": -73.993088,
+   "distM": 2556,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.1691,
+   "slabZ": -0.1749
+  },
+  {
+   "i": 214,
+   "lat": 40.704598,
+   "lon": -73.992946,
+   "distM": 2568,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.1744,
+   "slabZ": -0.1726
+  },
+  {
+   "i": 215,
+   "lat": 40.704565,
+   "lon": -73.992816,
+   "distM": 2580,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.1799,
+   "slabZ": -0.1725
+  },
+  {
+   "i": 216,
+   "lat": 40.704504,
+   "lon": -73.992698,
+   "distM": 2592,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.1855,
+   "slabZ": -0.1739
+  },
+  {
+   "i": 217,
+   "lat": 40.70442,
+   "lon": -73.99261,
+   "distM": 2604,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.1904,
+   "slabZ": -0.1769
+  },
+  {
+   "i": 218,
+   "lat": 40.704324,
+   "lon": -73.992545,
+   "distM": 2616,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.1946,
+   "slabZ": -0.1808
+  },
+  {
+   "i": 219,
+   "lat": 40.7043,
+   "lon": -73.992423,
+   "distM": 2628,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.1997,
+   "slabZ": -0.1804
+  },
+  {
+   "i": 220,
+   "lat": 40.7043,
+   "lon": -73.992281,
+   "distM": 2640,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.2051,
+   "slabZ": -0.1784
+  },
+  {
+   "i": 221,
+   "lat": 40.7043,
+   "lon": -73.992139,
+   "distM": 2652,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.2106,
+   "slabZ": -0.1764
+  },
+  {
+   "i": 222,
+   "lat": 40.704213,
+   "lon": -73.992063,
+   "distM": 2664,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.215,
+   "slabZ": -0.1797
+  },
+  {
+   "i": 223,
+   "lat": 40.704133,
+   "lon": -73.991969,
+   "distM": 2676,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.2201,
+   "slabZ": -0.1825
+  },
+  {
+   "i": 224,
+   "lat": 40.704062,
+   "lon": -73.991862,
+   "distM": 2688,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.2255,
+   "slabZ": -0.1846
+  },
+  {
+   "i": 225,
+   "lat": 40.703993,
+   "lon": -73.991753,
+   "distM": 2700,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.2309,
+   "slabZ": -0.1865
+  },
+  {
+   "i": 226,
+   "lat": 40.70396,
+   "lon": -73.991619,
+   "distM": 2712,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.2366,
+   "slabZ": -0.1863
+  },
+  {
+   "i": 227,
+   "lat": 40.703955,
+   "lon": -73.991477,
+   "distM": 2724,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.2421,
+   "slabZ": -0.1846
+  },
+  {
+   "i": 228,
+   "lat": 40.70395,
+   "lon": -73.991335,
+   "distM": 2736,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.2476,
+   "slabZ": -0.1828
+  },
+  {
+   "i": 229,
+   "lat": 40.703945,
+   "lon": -73.991193,
+   "distM": 2748,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.2531,
+   "slabZ": -0.1811
+  },
+  {
+   "i": 230,
+   "lat": 40.703941,
+   "lon": -73.991051,
+   "distM": 2760,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.2586,
+   "slabZ": -0.1794
+  },
+  {
+   "i": 231,
+   "lat": 40.703924,
+   "lon": -73.99091,
+   "distM": 2772,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.2643,
+   "slabZ": -0.1783
+  },
+  {
+   "i": 232,
+   "lat": 40.70391,
+   "lon": -73.99077,
+   "distM": 2784,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.2699,
+   "slabZ": -0.177
+  },
+  {
+   "i": 233,
+   "lat": 40.70393,
+   "lon": -73.990633,
+   "distM": 2796,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.2747,
+   "slabZ": -0.1741
+  },
+  {
+   "i": 234,
+   "lat": 40.703939,
+   "lon": -73.990493,
+   "distM": 2808,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.2799,
+   "slabZ": -0.1717
+  },
+  {
+   "i": 235,
+   "lat": 40.703936,
+   "lon": -73.990351,
+   "distM": 2820,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.2853,
+   "slabZ": -0.1699
+  },
+  {
+   "i": 236,
+   "lat": 40.703933,
+   "lon": -73.990209,
+   "distM": 2832,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.2908,
+   "slabZ": -0.1681
+  },
+  {
+   "i": 237,
+   "lat": 40.70393,
+   "lon": -73.990067,
+   "distM": 2844,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.2963,
+   "slabZ": -0.1663
+  },
+  {
+   "i": 238,
+   "lat": 40.703926,
+   "lon": -73.989925,
+   "distM": 2856,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3018,
+   "slabZ": -0.1645
+  },
+  {
+   "i": 239,
+   "lat": 40.703923,
+   "lon": -73.989783,
+   "distM": 2868,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3072,
+   "slabZ": -0.1627
+  },
+  {
+   "i": 240,
+   "lat": 40.70392,
+   "lon": -73.98964,
+   "distM": 2880,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3127,
+   "slabZ": -0.1609
+  },
+  {
+   "i": 241,
+   "lat": 40.703912,
+   "lon": -73.989499,
+   "distM": 2892,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3183,
+   "slabZ": -0.1593
+  },
+  {
+   "i": 242,
+   "lat": 40.703905,
+   "lon": -73.989357,
+   "distM": 2904,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3238,
+   "slabZ": -0.1577
+  },
+  {
+   "i": 243,
+   "lat": 40.703898,
+   "lon": -73.989215,
+   "distM": 2916,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3293,
+   "slabZ": -0.1561
+  },
+  {
+   "i": 244,
+   "lat": 40.703891,
+   "lon": -73.989073,
+   "distM": 2928,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3349,
+   "slabZ": -0.1544
+  },
+  {
+   "i": 245,
+   "lat": 40.703889,
+   "lon": -73.988931,
+   "distM": 2940,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3403,
+   "slabZ": -0.1526
+  },
+  {
+   "i": 246,
+   "lat": 40.703885,
+   "lon": -73.988789,
+   "distM": 2952,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3458,
+   "slabZ": -0.1508
+  },
+  {
+   "i": 247,
+   "lat": 40.703882,
+   "lon": -73.988647,
+   "distM": 2964,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3513,
+   "slabZ": -0.149
+  },
+  {
+   "i": 248,
+   "lat": 40.70387,
+   "lon": -73.988506,
+   "distM": 2976,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3569,
+   "slabZ": -0.1476
+  },
+  {
+   "i": 249,
+   "lat": 40.703867,
+   "lon": -73.988364,
+   "distM": 2988,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3623,
+   "slabZ": -0.1458
+  },
+  {
+   "i": 250,
+   "lat": 40.703854,
+   "lon": -73.988228,
+   "distM": 3000,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3678,
+   "slabZ": -0.1446
+  },
+  {
+   "i": 251,
+   "lat": 40.703755,
+   "lon": -73.988172,
+   "distM": 3012,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3717,
+   "slabZ": -0.1488
+  },
+  {
+   "i": 252,
+   "lat": 40.703655,
+   "lon": -73.988119,
+   "distM": 3024,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3755,
+   "slabZ": -0.1531
+  },
+  {
+   "i": 253,
+   "lat": 40.703555,
+   "lon": -73.988066,
+   "distM": 3036,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3794,
+   "slabZ": -0.1573
+  },
+  {
+   "i": 254,
+   "lat": 40.703455,
+   "lon": -73.988012,
+   "distM": 3048,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3833,
+   "slabZ": -0.1616
+  },
+  {
+   "i": 255,
+   "lat": 40.703356,
+   "lon": -73.987959,
+   "distM": 3060,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3871,
+   "slabZ": -0.1659
+  },
+  {
+   "i": 256,
+   "lat": 40.703289,
+   "lon": -73.988002,
+   "distM": 3072,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3867,
+   "slabZ": -0.1699
+  },
+  {
+   "i": 257,
+   "lat": 40.703193,
+   "lon": -73.987936,
+   "distM": 3084,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.391,
+   "slabZ": -0.1738
+  },
+  {
+   "i": 258,
+   "lat": 40.703096,
+   "lon": -73.987877,
+   "distM": 3096,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.395,
+   "slabZ": -0.1778
+  },
+  {
+   "i": 259,
+   "lat": 40.702992,
+   "lon": -73.987838,
+   "distM": 3108,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.3984,
+   "slabZ": -0.1825
+  },
+  {
+   "i": 260,
+   "lat": 40.702889,
+   "lon": -73.987798,
+   "distM": 3120,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4018,
+   "slabZ": -0.1872
+  },
+  {
+   "i": 261,
+   "lat": 40.702785,
+   "lon": -73.987759,
+   "distM": 3132,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4052,
+   "slabZ": -0.1918
+  },
+  {
+   "i": 262,
+   "lat": 40.702682,
+   "lon": -73.98772,
+   "distM": 3144,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4086,
+   "slabZ": -0.1965
+  },
+  {
+   "i": 263,
+   "lat": 40.702576,
+   "lon": -73.987705,
+   "distM": 3156,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4111,
+   "slabZ": -0.2016
+  },
+  {
+   "i": 264,
+   "lat": 40.702468,
+   "lon": -73.98771,
+   "distM": 3168,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4128,
+   "slabZ": -0.2071
+  },
+  {
+   "i": 265,
+   "lat": 40.70241,
+   "lon": -73.987633,
+   "distM": 3180,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4168,
+   "slabZ": -0.2089
+  },
+  {
+   "i": 266,
+   "lat": 40.702305,
+   "lon": -73.987641,
+   "distM": 3192,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4185,
+   "slabZ": -0.2143
+  },
+  {
+   "i": 267,
+   "lat": 40.702197,
+   "lon": -73.987644,
+   "distM": 3204,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4203,
+   "slabZ": -0.2198
+  },
+  {
+   "i": 268,
+   "lat": 40.702089,
+   "lon": -73.987647,
+   "distM": 3216,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4222,
+   "slabZ": -0.2253
+  },
+  {
+   "i": 269,
+   "lat": 40.701981,
+   "lon": -73.987648,
+   "distM": 3228,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4241,
+   "slabZ": -0.2307
+  },
+  {
+   "i": 270,
+   "lat": 40.701875,
+   "lon": -73.987624,
+   "distM": 3240,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4269,
+   "slabZ": -0.2357
+  },
+  {
+   "i": 271,
+   "lat": 40.701769,
+   "lon": -73.987622,
+   "distM": 3252,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.429,
+   "slabZ": -0.241
+  },
+  {
+   "i": 272,
+   "lat": 40.701664,
+   "lon": -73.987653,
+   "distM": 3264,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4297,
+   "slabZ": -0.2467
+  },
+  {
+   "i": 273,
+   "lat": 40.701557,
+   "lon": -73.987671,
+   "distM": 3276,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.431,
+   "slabZ": -0.2523
+  },
+  {
+   "i": 274,
+   "lat": 40.701496,
+   "lon": -73.987621,
+   "distM": 3288,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.434,
+   "slabZ": -0.2547
+  },
+  {
+   "i": 275,
+   "lat": 40.701389,
+   "lon": -73.987635,
+   "distM": 3300,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4355,
+   "slabZ": -0.2603
+  },
+  {
+   "i": 276,
+   "lat": 40.701281,
+   "lon": -73.987641,
+   "distM": 3312,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4372,
+   "slabZ": -0.2658
+  },
+  {
+   "i": 277,
+   "lat": 40.701173,
+   "lon": -73.987647,
+   "distM": 3324,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.439,
+   "slabZ": -0.2713
+  },
+  {
+   "i": 278,
+   "lat": 40.701065,
+   "lon": -73.987652,
+   "distM": 3336,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4407,
+   "slabZ": -0.2768
+  },
+  {
+   "i": 279,
+   "lat": 40.700958,
+   "lon": -73.987658,
+   "distM": 3348,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4425,
+   "slabZ": -0.2823
+  },
+  {
+   "i": 280,
+   "lat": 40.70085,
+   "lon": -73.987664,
+   "distM": 3360,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4442,
+   "slabZ": -0.2878
+  },
+  {
+   "i": 281,
+   "lat": 40.700742,
+   "lon": -73.987669,
+   "distM": 3372,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.446,
+   "slabZ": -0.2933
+  },
+  {
+   "i": 282,
+   "lat": 40.700678,
+   "lon": -73.98761,
+   "distM": 3384,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4494,
+   "slabZ": -0.2957
+  },
+  {
+   "i": 283,
+   "lat": 40.700672,
+   "lon": -73.987468,
+   "distM": 3396,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4549,
+   "slabZ": -0.294
+  },
+  {
+   "i": 284,
+   "lat": 40.700666,
+   "lon": -73.987326,
+   "distM": 3408,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4604,
+   "slabZ": -0.2923
+  },
+  {
+   "i": 285,
+   "lat": 40.700656,
+   "lon": -73.987188,
+   "distM": 3420,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4659,
+   "slabZ": -0.2909
+  },
+  {
+   "i": 286,
+   "lat": 40.700556,
+   "lon": -73.987136,
+   "distM": 3432,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4697,
+   "slabZ": -0.2952
+  },
+  {
+   "i": 287,
+   "lat": 40.700457,
+   "lon": -73.987079,
+   "distM": 3444,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4737,
+   "slabZ": -0.2994
+  },
+  {
+   "i": 288,
+   "lat": 40.700358,
+   "lon": -73.987021,
+   "distM": 3456,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4777,
+   "slabZ": -0.3036
+  },
+  {
+   "i": 289,
+   "lat": 40.700259,
+   "lon": -73.986965,
+   "distM": 3468,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4816,
+   "slabZ": -0.3078
+  },
+  {
+   "i": 290,
+   "lat": 40.700158,
+   "lon": -73.986916,
+   "distM": 3480,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4854,
+   "slabZ": -0.3122
+  },
+  {
+   "i": 291,
+   "lat": 40.700055,
+   "lon": -73.986874,
+   "distM": 3492,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4888,
+   "slabZ": -0.3168
+  },
+  {
+   "i": 292,
+   "lat": 40.699954,
+   "lon": -73.986831,
+   "distM": 3504,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4923,
+   "slabZ": -0.3213
+  },
+  {
+   "i": 293,
+   "lat": 40.699875,
+   "lon": -73.986735,
+   "distM": 3516,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4974,
+   "slabZ": -0.3239
+  },
+  {
+   "i": 294,
+   "lat": 40.699771,
+   "lon": -73.986727,
+   "distM": 3528,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.4996,
+   "slabZ": -0.329
+  },
+  {
+   "i": 295,
+   "lat": 40.699663,
+   "lon": -73.986733,
+   "distM": 3540,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.5014,
+   "slabZ": -0.3345
+  },
+  {
+   "i": 296,
+   "lat": 40.699555,
+   "lon": -73.986738,
+   "distM": 3552,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.5032,
+   "slabZ": -0.34
+  },
+  {
+   "i": 297,
+   "lat": 40.699571,
+   "lon": -73.986723,
+   "distM": 3564,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.5034,
+   "slabZ": -0.339
+  },
+  {
+   "i": 298,
+   "lat": 40.699658,
+   "lon": -73.986653,
+   "distM": 3576,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": 0.5045,
+   "slabZ": -0.3337
+  },
+  {
+   "i": 299,
+   "lat": 40.699754,
+   "lon": -73.98665,
+   "distM": 3588,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.5029,
+   "slabZ": -0.3288
+  },
+  {
+   "i": 300,
+   "lat": 40.699854,
+   "lon": -73.986706,
+   "distM": 3600,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4989,
+   "slabZ": -0.3246
+  },
+  {
+   "i": 301,
+   "lat": 40.699953,
+   "lon": -73.986761,
+   "distM": 3612,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.495,
+   "slabZ": -0.3203
+  },
+  {
+   "i": 302,
+   "lat": 40.700052,
+   "lon": -73.986816,
+   "distM": 3624,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4911,
+   "slabZ": -0.3161
+  },
+  {
+   "i": 303,
+   "lat": 40.700152,
+   "lon": -73.986871,
+   "distM": 3636,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4872,
+   "slabZ": -0.3119
+  },
+  {
+   "i": 304,
+   "lat": 40.700251,
+   "lon": -73.986927,
+   "distM": 3648,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4832,
+   "slabZ": -0.3077
+  },
+  {
+   "i": 305,
+   "lat": 40.70035,
+   "lon": -73.986982,
+   "distM": 3660,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4793,
+   "slabZ": -0.3034
+  },
+  {
+   "i": 306,
+   "lat": 40.70045,
+   "lon": -73.987037,
+   "distM": 3672,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4754,
+   "slabZ": -0.2992
+  },
+  {
+   "i": 307,
+   "lat": 40.700549,
+   "lon": -73.987093,
+   "distM": 3684,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4715,
+   "slabZ": -0.295
+  },
+  {
+   "i": 308,
+   "lat": 40.700648,
+   "lon": -73.987148,
+   "distM": 3696,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4676,
+   "slabZ": -0.2908
+  },
+  {
+   "i": 309,
+   "lat": 40.700748,
+   "lon": -73.987203,
+   "distM": 3708,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4636,
+   "slabZ": -0.2865
+  },
+  {
+   "i": 310,
+   "lat": 40.700847,
+   "lon": -73.987259,
+   "distM": 3720,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4597,
+   "slabZ": -0.2823
+  },
+  {
+   "i": 311,
+   "lat": 40.700946,
+   "lon": -73.987314,
+   "distM": 3732,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4558,
+   "slabZ": -0.2781
+  },
+  {
+   "i": 312,
+   "lat": 40.701045,
+   "lon": -73.987369,
+   "distM": 3744,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4519,
+   "slabZ": -0.2739
+  },
+  {
+   "i": 313,
+   "lat": 40.701145,
+   "lon": -73.987424,
+   "distM": 3756,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4479,
+   "slabZ": -0.2696
+  },
+  {
+   "i": 314,
+   "lat": 40.701244,
+   "lon": -73.98748,
+   "distM": 3768,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.444,
+   "slabZ": -0.2654
+  },
+  {
+   "i": 315,
+   "lat": 40.701343,
+   "lon": -73.987535,
+   "distM": 3780,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4401,
+   "slabZ": -0.2612
+  },
+  {
+   "i": 316,
+   "lat": 40.701443,
+   "lon": -73.98759,
+   "distM": 3792,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4362,
+   "slabZ": -0.257
+  },
+  {
+   "i": 317,
+   "lat": 40.701542,
+   "lon": -73.987646,
+   "distM": 3804,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4322,
+   "slabZ": -0.2527
+  },
+  {
+   "i": 318,
+   "lat": 40.701641,
+   "lon": -73.987701,
+   "distM": 3816,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4283,
+   "slabZ": -0.2485
+  },
+  {
+   "i": 319,
+   "lat": 40.701741,
+   "lon": -73.987756,
+   "distM": 3828,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4244,
+   "slabZ": -0.2443
+  },
+  {
+   "i": 320,
+   "lat": 40.70184,
+   "lon": -73.987812,
+   "distM": 3840,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4205,
+   "slabZ": -0.2401
+  },
+  {
+   "i": 321,
+   "lat": 40.701939,
+   "lon": -73.987867,
+   "distM": 3852,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4165,
+   "slabZ": -0.2358
+  },
+  {
+   "i": 322,
+   "lat": 40.702039,
+   "lon": -73.987922,
+   "distM": 3864,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4126,
+   "slabZ": -0.2316
+  },
+  {
+   "i": 323,
+   "lat": 40.702138,
+   "lon": -73.987977,
+   "distM": 3876,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4087,
+   "slabZ": -0.2274
+  },
+  {
+   "i": 324,
+   "lat": 40.702237,
+   "lon": -73.988033,
+   "distM": 3888,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4048,
+   "slabZ": -0.2232
+  },
+  {
+   "i": 325,
+   "lat": 40.702337,
+   "lon": -73.988088,
+   "distM": 3900,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.4008,
+   "slabZ": -0.2189
+  },
+  {
+   "i": 326,
+   "lat": 40.702436,
+   "lon": -73.988143,
+   "distM": 3912,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3969,
+   "slabZ": -0.2147
+  },
+  {
+   "i": 327,
+   "lat": 40.702535,
+   "lon": -73.988199,
+   "distM": 3924,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.393,
+   "slabZ": -0.2105
+  },
+  {
+   "i": 328,
+   "lat": 40.702634,
+   "lon": -73.988254,
+   "distM": 3936,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3891,
+   "slabZ": -0.2063
+  },
+  {
+   "i": 329,
+   "lat": 40.702734,
+   "lon": -73.988309,
+   "distM": 3948,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3851,
+   "slabZ": -0.202
+  },
+  {
+   "i": 330,
+   "lat": 40.702833,
+   "lon": -73.988365,
+   "distM": 3960,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3812,
+   "slabZ": -0.1978
+  },
+  {
+   "i": 331,
+   "lat": 40.702932,
+   "lon": -73.98842,
+   "distM": 3972,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3773,
+   "slabZ": -0.1936
+  },
+  {
+   "i": 332,
+   "lat": 40.703032,
+   "lon": -73.988475,
+   "distM": 3984,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3734,
+   "slabZ": -0.1894
+  },
+  {
+   "i": 333,
+   "lat": 40.703131,
+   "lon": -73.98853,
+   "distM": 3996,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3694,
+   "slabZ": -0.1851
+  },
+  {
+   "i": 334,
+   "lat": 40.70323,
+   "lon": -73.988586,
+   "distM": 4008,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3655,
+   "slabZ": -0.1809
+  },
+  {
+   "i": 335,
+   "lat": 40.70333,
+   "lon": -73.988641,
+   "distM": 4020,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3616,
+   "slabZ": -0.1767
+  },
+  {
+   "i": 336,
+   "lat": 40.703429,
+   "lon": -73.988696,
+   "distM": 4032,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3577,
+   "slabZ": -0.1725
+  },
+  {
+   "i": 337,
+   "lat": 40.703528,
+   "lon": -73.988752,
+   "distM": 4044,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3538,
+   "slabZ": -0.1682
+  },
+  {
+   "i": 338,
+   "lat": 40.703628,
+   "lon": -73.988807,
+   "distM": 4056,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3498,
+   "slabZ": -0.164
+  },
+  {
+   "i": 339,
+   "lat": 40.703727,
+   "lon": -73.988862,
+   "distM": 4068,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3459,
+   "slabZ": -0.1598
+  },
+  {
+   "i": 340,
+   "lat": 40.703826,
+   "lon": -73.988918,
+   "distM": 4080,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.342,
+   "slabZ": -0.1556
+  },
+  {
+   "i": 341,
+   "lat": 40.703926,
+   "lon": -73.988973,
+   "distM": 4092,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3381,
+   "slabZ": -0.1513
+  },
+  {
+   "i": 342,
+   "lat": 40.704025,
+   "lon": -73.989028,
+   "distM": 4104,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3341,
+   "slabZ": -0.1471
+  },
+  {
+   "i": 343,
+   "lat": 40.704124,
+   "lon": -73.989083,
+   "distM": 4116,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3302,
+   "slabZ": -0.1429
+  },
+  {
+   "i": 344,
+   "lat": 40.704223,
+   "lon": -73.989139,
+   "distM": 4128,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3263,
+   "slabZ": -0.1387
+  },
+  {
+   "i": 345,
+   "lat": 40.704323,
+   "lon": -73.989194,
+   "distM": 4140,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3224,
+   "slabZ": -0.1344
+  },
+  {
+   "i": 346,
+   "lat": 40.704422,
+   "lon": -73.989249,
+   "distM": 4152,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3184,
+   "slabZ": -0.1302
+  },
+  {
+   "i": 347,
+   "lat": 40.704521,
+   "lon": -73.989305,
+   "distM": 4164,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3145,
+   "slabZ": -0.126
+  },
+  {
+   "i": 348,
+   "lat": 40.704621,
+   "lon": -73.98936,
+   "distM": 4176,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3106,
+   "slabZ": -0.1218
+  },
+  {
+   "i": 349,
+   "lat": 40.70472,
+   "lon": -73.989415,
+   "distM": 4188,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3067,
+   "slabZ": -0.1175
+  },
+  {
+   "i": 350,
+   "lat": 40.704819,
+   "lon": -73.989471,
+   "distM": 4200,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.3027,
+   "slabZ": -0.1133
+  },
+  {
+   "i": 351,
+   "lat": 40.704919,
+   "lon": -73.989526,
+   "distM": 4212,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2988,
+   "slabZ": -0.1091
+  },
+  {
+   "i": 352,
+   "lat": 40.705003,
+   "lon": -73.989605,
+   "distM": 4224,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2942,
+   "slabZ": -0.106
+  },
+  {
+   "i": 353,
+   "lat": 40.705097,
+   "lon": -73.98965,
+   "distM": 4236,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2908,
+   "slabZ": -0.1018
+  },
+  {
+   "i": 354,
+   "lat": 40.705199,
+   "lon": -73.989688,
+   "distM": 4248,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2875,
+   "slabZ": -0.0972
+  },
+  {
+   "i": 355,
+   "lat": 40.705298,
+   "lon": -73.989744,
+   "distM": 4260,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2836,
+   "slabZ": -0.093
+  },
+  {
+   "i": 356,
+   "lat": 40.705397,
+   "lon": -73.989799,
+   "distM": 4272,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2796,
+   "slabZ": -0.0888
+  },
+  {
+   "i": 357,
+   "lat": 40.705497,
+   "lon": -73.989854,
+   "distM": 4284,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2757,
+   "slabZ": -0.0846
+  },
+  {
+   "i": 358,
+   "lat": 40.705596,
+   "lon": -73.98991,
+   "distM": 4296,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2718,
+   "slabZ": -0.0804
+  },
+  {
+   "i": 359,
+   "lat": 40.705695,
+   "lon": -73.989965,
+   "distM": 4308,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2679,
+   "slabZ": -0.0761
+  },
+  {
+   "i": 360,
+   "lat": 40.705795,
+   "lon": -73.990021,
+   "distM": 4320,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2639,
+   "slabZ": -0.0719
+  },
+  {
+   "i": 361,
+   "lat": 40.705894,
+   "lon": -73.990076,
+   "distM": 4332,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.26,
+   "slabZ": -0.0677
+  },
+  {
+   "i": 362,
+   "lat": 40.705993,
+   "lon": -73.990131,
+   "distM": 4344,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2561,
+   "slabZ": -0.0635
+  },
+  {
+   "i": 363,
+   "lat": 40.706092,
+   "lon": -73.990187,
+   "distM": 4356,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2522,
+   "slabZ": -0.0592
+  },
+  {
+   "i": 364,
+   "lat": 40.706192,
+   "lon": -73.990242,
+   "distM": 4368,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2482,
+   "slabZ": -0.055
+  },
+  {
+   "i": 365,
+   "lat": 40.706291,
+   "lon": -73.990298,
+   "distM": 4380,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2443,
+   "slabZ": -0.0508
+  },
+  {
+   "i": 366,
+   "lat": 40.70639,
+   "lon": -73.990353,
+   "distM": 4392,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2404,
+   "slabZ": -0.0466
+  },
+  {
+   "i": 367,
+   "lat": 40.70649,
+   "lon": -73.990408,
+   "distM": 4404,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2365,
+   "slabZ": -0.0424
+  },
+  {
+   "i": 368,
+   "lat": 40.706589,
+   "lon": -73.990464,
+   "distM": 4416,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2325,
+   "slabZ": -0.0381
+  },
+  {
+   "i": 369,
+   "lat": 40.706688,
+   "lon": -73.990519,
+   "distM": 4428,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2286,
+   "slabZ": -0.0339
+  },
+  {
+   "i": 370,
+   "lat": 40.706787,
+   "lon": -73.990574,
+   "distM": 4440,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2247,
+   "slabZ": -0.0297
+  },
+  {
+   "i": 371,
+   "lat": 40.706887,
+   "lon": -73.99063,
+   "distM": 4452,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2207,
+   "slabZ": -0.0255
+  },
+  {
+   "i": 372,
+   "lat": 40.706986,
+   "lon": -73.990685,
+   "distM": 4464,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2168,
+   "slabZ": -0.0212
+  },
+  {
+   "i": 373,
+   "lat": 40.707085,
+   "lon": -73.990741,
+   "distM": 4476,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2129,
+   "slabZ": -0.017
+  },
+  {
+   "i": 374,
+   "lat": 40.707185,
+   "lon": -73.990796,
+   "distM": 4488,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.209,
+   "slabZ": -0.0128
+  },
+  {
+   "i": 375,
+   "lat": 40.707284,
+   "lon": -73.990851,
+   "distM": 4500,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.205,
+   "slabZ": -0.0086
+  },
+  {
+   "i": 376,
+   "lat": 40.707383,
+   "lon": -73.990907,
+   "distM": 4512,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.2011,
+   "slabZ": -0.0043
+  },
+  {
+   "i": 377,
+   "lat": 40.707482,
+   "lon": -73.990962,
+   "distM": 4524,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1972,
+   "slabZ": -0.0001
+  },
+  {
+   "i": 378,
+   "lat": 40.707582,
+   "lon": -73.991017,
+   "distM": 4536,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1933,
+   "slabZ": 0.0041
+  },
+  {
+   "i": 379,
+   "lat": 40.707681,
+   "lon": -73.991073,
+   "distM": 4548,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1893,
+   "slabZ": 0.0083
+  },
+  {
+   "i": 380,
+   "lat": 40.70778,
+   "lon": -73.991128,
+   "distM": 4560,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1854,
+   "slabZ": 0.0125
+  },
+  {
+   "i": 381,
+   "lat": 40.70788,
+   "lon": -73.991184,
+   "distM": 4572,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1815,
+   "slabZ": 0.0168
+  },
+  {
+   "i": 382,
+   "lat": 40.707979,
+   "lon": -73.991239,
+   "distM": 4584,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1776,
+   "slabZ": 0.021
+  },
+  {
+   "i": 383,
+   "lat": 40.708078,
+   "lon": -73.991294,
+   "distM": 4596,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1736,
+   "slabZ": 0.0252
+  },
+  {
+   "i": 384,
+   "lat": 40.708177,
+   "lon": -73.99135,
+   "distM": 4608,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1697,
+   "slabZ": 0.0294
+  },
+  {
+   "i": 385,
+   "lat": 40.708277,
+   "lon": -73.991405,
+   "distM": 4620,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1658,
+   "slabZ": 0.0337
+  },
+  {
+   "i": 386,
+   "lat": 40.708376,
+   "lon": -73.99146,
+   "distM": 4632,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1618,
+   "slabZ": 0.0379
+  },
+  {
+   "i": 387,
+   "lat": 40.708475,
+   "lon": -73.991516,
+   "distM": 4644,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1579,
+   "slabZ": 0.0421
+  },
+  {
+   "i": 388,
+   "lat": 40.708575,
+   "lon": -73.991571,
+   "distM": 4656,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.154,
+   "slabZ": 0.0463
+  },
+  {
+   "i": 389,
+   "lat": 40.708674,
+   "lon": -73.991627,
+   "distM": 4668,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1501,
+   "slabZ": 0.0506
+  },
+  {
+   "i": 390,
+   "lat": 40.708756,
+   "lon": -73.991713,
+   "distM": 4680,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1453,
+   "slabZ": 0.0535
+  },
+  {
+   "i": 391,
+   "lat": 40.70886,
+   "lon": -73.991727,
+   "distM": 4692,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1429,
+   "slabZ": 0.0585
+  },
+  {
+   "i": 392,
+   "lat": 40.708959,
+   "lon": -73.991782,
+   "distM": 4704,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1389,
+   "slabZ": 0.0627
+  },
+  {
+   "i": 393,
+   "lat": 40.709058,
+   "lon": -73.991837,
+   "distM": 4716,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.135,
+   "slabZ": 0.067
+  },
+  {
+   "i": 394,
+   "lat": 40.709158,
+   "lon": -73.991893,
+   "distM": 4728,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1311,
+   "slabZ": 0.0712
+  },
+  {
+   "i": 395,
+   "lat": 40.709257,
+   "lon": -73.991948,
+   "distM": 4740,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1271,
+   "slabZ": 0.0754
+  },
+  {
+   "i": 396,
+   "lat": 40.709356,
+   "lon": -73.992004,
+   "distM": 4752,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1232,
+   "slabZ": 0.0796
+  },
+  {
+   "i": 397,
+   "lat": 40.709455,
+   "lon": -73.992059,
+   "distM": 4764,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1193,
+   "slabZ": 0.0838
+  },
+  {
+   "i": 398,
+   "lat": 40.709555,
+   "lon": -73.992115,
+   "distM": 4776,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1154,
+   "slabZ": 0.0881
+  },
+  {
+   "i": 399,
+   "lat": 40.709654,
+   "lon": -73.99217,
+   "distM": 4788,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1114,
+   "slabZ": 0.0923
+  },
+  {
+   "i": 400,
+   "lat": 40.709753,
+   "lon": -73.992226,
+   "distM": 4800,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1075,
+   "slabZ": 0.0965
+  },
+  {
+   "i": 401,
+   "lat": 40.709852,
+   "lon": -73.992281,
+   "distM": 4812,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.1036,
+   "slabZ": 0.1007
+  },
+  {
+   "i": 402,
+   "lat": 40.709952,
+   "lon": -73.992336,
+   "distM": 4824,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0996,
+   "slabZ": 0.1049
+  },
+  {
+   "i": 403,
+   "lat": 40.710051,
+   "lon": -73.992392,
+   "distM": 4836,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0957,
+   "slabZ": 0.1092
+  },
+  {
+   "i": 404,
+   "lat": 40.71015,
+   "lon": -73.992447,
+   "distM": 4848,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0918,
+   "slabZ": 0.1134
+  },
+  {
+   "i": 405,
+   "lat": 40.71025,
+   "lon": -73.992503,
+   "distM": 4860,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0879,
+   "slabZ": 0.1176
+  },
+  {
+   "i": 406,
+   "lat": 40.710349,
+   "lon": -73.992558,
+   "distM": 4872,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0839,
+   "slabZ": 0.1218
+  },
+  {
+   "i": 407,
+   "lat": 40.710448,
+   "lon": -73.992614,
+   "distM": 4884,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.08,
+   "slabZ": 0.126
+  },
+  {
+   "i": 408,
+   "lat": 40.710547,
+   "lon": -73.992669,
+   "distM": 4896,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0761,
+   "slabZ": 0.1303
+  },
+  {
+   "i": 409,
+   "lat": 40.710647,
+   "lon": -73.992724,
+   "distM": 4908,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0721,
+   "slabZ": 0.1345
+  },
+  {
+   "i": 410,
+   "lat": 40.710746,
+   "lon": -73.99278,
+   "distM": 4920,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0682,
+   "slabZ": 0.1387
+  },
+  {
+   "i": 411,
+   "lat": 40.710845,
+   "lon": -73.992835,
+   "distM": 4932,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0643,
+   "slabZ": 0.1429
+  },
+  {
+   "i": 412,
+   "lat": 40.710944,
+   "lon": -73.992891,
+   "distM": 4944,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0604,
+   "slabZ": 0.1472
+  },
+  {
+   "i": 413,
+   "lat": 40.711044,
+   "lon": -73.992946,
+   "distM": 4956,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0564,
+   "slabZ": 0.1514
+  },
+  {
+   "i": 414,
+   "lat": 40.711143,
+   "lon": -73.993002,
+   "distM": 4968,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0525,
+   "slabZ": 0.1556
+  },
+  {
+   "i": 415,
+   "lat": 40.711242,
+   "lon": -73.993057,
+   "distM": 4980,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0486,
+   "slabZ": 0.1598
+  },
+  {
+   "i": 416,
+   "lat": 40.711342,
+   "lon": -73.993112,
+   "distM": 4992,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0446,
+   "slabZ": 0.164
+  },
+  {
+   "i": 417,
+   "lat": 40.711441,
+   "lon": -73.993168,
+   "distM": 5004,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0407,
+   "slabZ": 0.1683
+  },
+  {
+   "i": 418,
+   "lat": 40.71154,
+   "lon": -73.993223,
+   "distM": 5016,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0368,
+   "slabZ": 0.1725
+  },
+  {
+   "i": 419,
+   "lat": 40.711639,
+   "lon": -73.993279,
+   "distM": 5028,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0329,
+   "slabZ": 0.1767
+  },
+  {
+   "i": 420,
+   "lat": 40.711739,
+   "lon": -73.993334,
+   "distM": 5040,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0289,
+   "slabZ": 0.1809
+  },
+  {
+   "i": 421,
+   "lat": 40.711838,
+   "lon": -73.99339,
+   "distM": 5052,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.025,
+   "slabZ": 0.1851
+  },
+  {
+   "i": 422,
+   "lat": 40.711937,
+   "lon": -73.993445,
+   "distM": 5064,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0211,
+   "slabZ": 0.1894
+  },
+  {
+   "i": 423,
+   "lat": 40.712036,
+   "lon": -73.9935,
+   "distM": 5076,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0171,
+   "slabZ": 0.1936
+  },
+  {
+   "i": 424,
+   "lat": 40.712136,
+   "lon": -73.993556,
+   "distM": 5088,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0132,
+   "slabZ": 0.1978
+  },
+  {
+   "i": 425,
+   "lat": 40.712235,
+   "lon": -73.993611,
+   "distM": 5100,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0093,
+   "slabZ": 0.202
+  },
+  {
+   "i": 426,
+   "lat": 40.712334,
+   "lon": -73.993667,
+   "distM": 5112,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0054,
+   "slabZ": 0.2063
+  },
+  {
+   "i": 427,
+   "lat": 40.712433,
+   "lon": -73.993722,
+   "distM": 5124,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": 0.0014,
+   "slabZ": 0.2105
+  },
+  {
+   "i": 428,
+   "lat": 40.712533,
+   "lon": -73.993778,
+   "distM": 5136,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0025,
+   "slabZ": 0.2147
+  },
+  {
+   "i": 429,
+   "lat": 40.712632,
+   "lon": -73.993833,
+   "distM": 5148,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0064,
+   "slabZ": 0.2189
+  },
+  {
+   "i": 430,
+   "lat": 40.712731,
+   "lon": -73.993888,
+   "distM": 5160,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0104,
+   "slabZ": 0.2231
+  },
+  {
+   "i": 431,
+   "lat": 40.712831,
+   "lon": -73.993944,
+   "distM": 5172,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0143,
+   "slabZ": 0.2274
+  },
+  {
+   "i": 432,
+   "lat": 40.71293,
+   "lon": -73.993999,
+   "distM": 5184,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0182,
+   "slabZ": 0.2316
+  },
+  {
+   "i": 433,
+   "lat": 40.713029,
+   "lon": -73.994055,
+   "distM": 5196,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0221,
+   "slabZ": 0.2358
+  },
+  {
+   "i": 434,
+   "lat": 40.713128,
+   "lon": -73.99411,
+   "distM": 5208,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0261,
+   "slabZ": 0.24
+  },
+  {
+   "i": 435,
+   "lat": 40.713228,
+   "lon": -73.994166,
+   "distM": 5220,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.03,
+   "slabZ": 0.2442
+  },
+  {
+   "i": 436,
+   "lat": 40.713327,
+   "lon": -73.994221,
+   "distM": 5232,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0339,
+   "slabZ": 0.2485
+  },
+  {
+   "i": 437,
+   "lat": 40.713426,
+   "lon": -73.994276,
+   "distM": 5244,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0379,
+   "slabZ": 0.2527
+  },
+  {
+   "i": 438,
+   "lat": 40.713525,
+   "lon": -73.994332,
+   "distM": 5256,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0418,
+   "slabZ": 0.2569
+  },
+  {
+   "i": 439,
+   "lat": 40.713625,
+   "lon": -73.994387,
+   "distM": 5268,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0457,
+   "slabZ": 0.2611
+  },
+  {
+   "i": 440,
+   "lat": 40.713724,
+   "lon": -73.994443,
+   "distM": 5280,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0496,
+   "slabZ": 0.2653
+  },
+  {
+   "i": 441,
+   "lat": 40.713823,
+   "lon": -73.994498,
+   "distM": 5292,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0536,
+   "slabZ": 0.2696
+  },
+  {
+   "i": 442,
+   "lat": 40.713923,
+   "lon": -73.994554,
+   "distM": 5304,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0575,
+   "slabZ": 0.2738
+  },
+  {
+   "i": 443,
+   "lat": 40.714022,
+   "lon": -73.994609,
+   "distM": 5316,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0614,
+   "slabZ": 0.278
+  },
+  {
+   "i": 444,
+   "lat": 40.714121,
+   "lon": -73.994665,
+   "distM": 5328,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0654,
+   "slabZ": 0.2822
+  },
+  {
+   "i": 445,
+   "lat": 40.71422,
+   "lon": -73.99472,
+   "distM": 5340,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0693,
+   "slabZ": 0.2865
+  },
+  {
+   "i": 446,
+   "lat": 40.71432,
+   "lon": -73.994776,
+   "distM": 5352,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0732,
+   "slabZ": 0.2907
+  },
+  {
+   "i": 447,
+   "lat": 40.714418,
+   "lon": -73.994832,
+   "distM": 5364,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0772,
+   "slabZ": 0.2949
+  },
+  {
+   "i": 448,
+   "lat": 40.714517,
+   "lon": -73.994889,
+   "distM": 5376,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0812,
+   "slabZ": 0.299
+  },
+  {
+   "i": 449,
+   "lat": 40.714616,
+   "lon": -73.994946,
+   "distM": 5388,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0851,
+   "slabZ": 0.3032
+  },
+  {
+   "i": 450,
+   "lat": 40.714715,
+   "lon": -73.995003,
+   "distM": 5400,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0891,
+   "slabZ": 0.3074
+  },
+  {
+   "i": 451,
+   "lat": 40.714811,
+   "lon": -73.995067,
+   "distM": 5412,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0933,
+   "slabZ": 0.3113
+  },
+  {
+   "i": 452,
+   "lat": 40.714897,
+   "lon": -73.995152,
+   "distM": 5424,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.0981,
+   "slabZ": 0.3145
+  },
+  {
+   "i": 453,
+   "lat": 40.714979,
+   "lon": -73.995244,
+   "distM": 5436,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.1031,
+   "slabZ": 0.3173
+  },
+  {
+   "i": 454,
+   "lat": 40.715061,
+   "lon": -73.995337,
+   "distM": 5448,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.1082,
+   "slabZ": 0.3201
+  },
+  {
+   "i": 455,
+   "lat": 40.715143,
+   "lon": -73.995429,
+   "distM": 5460,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.1132,
+   "slabZ": 0.323
+  },
+  {
+   "i": 456,
+   "lat": 40.715225,
+   "lon": -73.995521,
+   "distM": 5472,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.1182,
+   "slabZ": 0.3258
+  },
+  {
+   "i": 457,
+   "lat": 40.715307,
+   "lon": -73.995614,
+   "distM": 5484,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.1232,
+   "slabZ": 0.3287
+  },
+  {
+   "i": 458,
+   "lat": 40.715388,
+   "lon": -73.995706,
+   "distM": 5496,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.1282,
+   "slabZ": 0.3315
+  },
+  {
+   "i": 459,
+   "lat": 40.71547,
+   "lon": -73.995799,
+   "distM": 5508,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.1333,
+   "slabZ": 0.3343
+  },
+  {
+   "i": 460,
+   "lat": 40.715552,
+   "lon": -73.995891,
+   "distM": 5520,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.1383,
+   "slabZ": 0.3372
+  },
+  {
+   "i": 461,
+   "lat": 40.715634,
+   "lon": -73.995984,
+   "distM": 5532,
+   "segment": "seg3",
+   "bridge": "manhattan_bridge",
+   "slabX": -0.1433,
+   "slabZ": 0.34
+  },
+  {
+   "i": 462,
+   "lat": 40.715662,
+   "lon": -73.996111,
+   "distM": 5544,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1486,
+   "slabZ": 0.3396
+  },
+  {
+   "i": 463,
+   "lat": 40.715613,
+   "lon": -73.996232,
+   "distM": 5556,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1524,
+   "slabZ": 0.3355
+  },
+  {
+   "i": 464,
+   "lat": 40.715524,
+   "lon": -73.996311,
+   "distM": 5568,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1537,
+   "slabZ": 0.3299
+  },
+  {
+   "i": 465,
+   "lat": 40.715428,
+   "lon": -73.996374,
+   "distM": 5580,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1544,
+   "slabZ": 0.3242
+  },
+  {
+   "i": 466,
+   "lat": 40.71533,
+   "lon": -73.996434,
+   "distM": 5592,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1549,
+   "slabZ": 0.3185
+  },
+  {
+   "i": 467,
+   "lat": 40.715232,
+   "lon": -73.996493,
+   "distM": 5604,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1554,
+   "slabZ": 0.3127
+  },
+  {
+   "i": 468,
+   "lat": 40.715134,
+   "lon": -73.996553,
+   "distM": 5616,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1558,
+   "slabZ": 0.307
+  },
+  {
+   "i": 469,
+   "lat": 40.715036,
+   "lon": -73.996612,
+   "distM": 5628,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1563,
+   "slabZ": 0.3012
+  },
+  {
+   "i": 470,
+   "lat": 40.714939,
+   "lon": -73.996674,
+   "distM": 5640,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1569,
+   "slabZ": 0.2955
+  },
+  {
+   "i": 471,
+   "lat": 40.714839,
+   "lon": -73.996726,
+   "distM": 5652,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.157,
+   "slabZ": 0.2897
+  },
+  {
+   "i": 472,
+   "lat": 40.714741,
+   "lon": -73.996784,
+   "distM": 5664,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1575,
+   "slabZ": 0.284
+  },
+  {
+   "i": 473,
+   "lat": 40.714645,
+   "lon": -73.996851,
+   "distM": 5676,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1582,
+   "slabZ": 0.2783
+  },
+  {
+   "i": 474,
+   "lat": 40.71455,
+   "lon": -73.996917,
+   "distM": 5688,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.159,
+   "slabZ": 0.2725
+  },
+  {
+   "i": 475,
+   "lat": 40.714455,
+   "lon": -73.996985,
+   "distM": 5700,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1599,
+   "slabZ": 0.2669
+  },
+  {
+   "i": 476,
+   "lat": 40.714362,
+   "lon": -73.997057,
+   "distM": 5712,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1609,
+   "slabZ": 0.2612
+  },
+  {
+   "i": 477,
+   "lat": 40.714279,
+   "lon": -73.997145,
+   "distM": 5724,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1628,
+   "slabZ": 0.2558
+  },
+  {
+   "i": 478,
+   "lat": 40.714192,
+   "lon": -73.997229,
+   "distM": 5736,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1644,
+   "slabZ": 0.2503
+  },
+  {
+   "i": 479,
+   "lat": 40.714101,
+   "lon": -73.997304,
+   "distM": 5748,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1655,
+   "slabZ": 0.2446
+  },
+  {
+   "i": 480,
+   "lat": 40.7141,
+   "lon": -73.997427,
+   "distM": 5760,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1702,
+   "slabZ": 0.2428
+  },
+  {
+   "i": 481,
+   "lat": 40.714073,
+   "lon": -73.997565,
+   "distM": 5772,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.175,
+   "slabZ": 0.2396
+  },
+  {
+   "i": 482,
+   "lat": 40.714097,
+   "lon": -73.997683,
+   "distM": 5784,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1799,
+   "slabZ": 0.2391
+  },
+  {
+   "i": 483,
+   "lat": 40.714137,
+   "lon": -73.99765,
+   "distM": 5796,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1794,
+   "slabZ": 0.2416
+  },
+  {
+   "i": 484,
+   "lat": 40.714202,
+   "lon": -73.997741,
+   "distM": 5808,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1841,
+   "slabZ": 0.2436
+  },
+  {
+   "i": 485,
+   "lat": 40.71429,
+   "lon": -73.997823,
+   "distM": 5820,
+   "segment": "seg3",
+   "bridge": null,
+   "slabX": -0.1888,
+   "slabZ": 0.2469
+  },
+  {
+   "i": 486,
+   "lat": 40.714365,
+   "lon": -73.997921,
+   "distM": 5832,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.1939,
+   "slabZ": 0.2494
+  },
+  {
+   "i": 487,
+   "lat": 40.714425,
+   "lon": -73.99804,
+   "distM": 5844,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.1995,
+   "slabZ": 0.2507
+  },
+  {
+   "i": 488,
+   "lat": 40.714512,
+   "lon": -73.99809,
+   "distM": 5856,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.203,
+   "slabZ": 0.2544
+  },
+  {
+   "i": 489,
+   "lat": 40.714618,
+   "lon": -73.998073,
+   "distM": 5868,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2043,
+   "slabZ": 0.26
+  },
+  {
+   "i": 490,
+   "lat": 40.714722,
+   "lon": -73.998035,
+   "distM": 5880,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2048,
+   "slabZ": 0.2657
+  },
+  {
+   "i": 491,
+   "lat": 40.714818,
+   "lon": -73.998034,
+   "distM": 5892,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2065,
+   "slabZ": 0.2705
+  },
+  {
+   "i": 492,
+   "lat": 40.714854,
+   "lon": -73.998161,
+   "distM": 5904,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.212,
+   "slabZ": 0.2706
+  },
+  {
+   "i": 493,
+   "lat": 40.714882,
+   "lon": -73.998298,
+   "distM": 5916,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2177,
+   "slabZ": 0.2701
+  },
+  {
+   "i": 494,
+   "lat": 40.714909,
+   "lon": -73.998436,
+   "distM": 5928,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2235,
+   "slabZ": 0.2695
+  },
+  {
+   "i": 495,
+   "lat": 40.714937,
+   "lon": -73.998573,
+   "distM": 5940,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2292,
+   "slabZ": 0.269
+  },
+  {
+   "i": 496,
+   "lat": 40.714964,
+   "lon": -73.998711,
+   "distM": 5952,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.235,
+   "slabZ": 0.2685
+  },
+  {
+   "i": 497,
+   "lat": 40.715018,
+   "lon": -73.9988,
+   "distM": 5964,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2393,
+   "slabZ": 0.27
+  },
+  {
+   "i": 498,
+   "lat": 40.715117,
+   "lon": -73.998742,
+   "distM": 5976,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2389,
+   "slabZ": 0.2757
+  },
+  {
+   "i": 499,
+   "lat": 40.715215,
+   "lon": -73.998683,
+   "distM": 5988,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2385,
+   "slabZ": 0.2815
+  },
+  {
+   "i": 500,
+   "lat": 40.715313,
+   "lon": -73.998624,
+   "distM": 6000,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.238,
+   "slabZ": 0.2872
+  },
+  {
+   "i": 501,
+   "lat": 40.715411,
+   "lon": -73.998565,
+   "distM": 6012,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2376,
+   "slabZ": 0.293
+  },
+  {
+   "i": 502,
+   "lat": 40.715509,
+   "lon": -73.998507,
+   "distM": 6024,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2371,
+   "slabZ": 0.2987
+  },
+  {
+   "i": 503,
+   "lat": 40.715606,
+   "lon": -73.998443,
+   "distM": 6036,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2365,
+   "slabZ": 0.3044
+  },
+  {
+   "i": 504,
+   "lat": 40.715657,
+   "lon": -73.998561,
+   "distM": 6048,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2419,
+   "slabZ": 0.3054
+  },
+  {
+   "i": 505,
+   "lat": 40.715642,
+   "lon": -73.998665,
+   "distM": 6060,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2456,
+   "slabZ": 0.3032
+  },
+  {
+   "i": 506,
+   "lat": 40.715686,
+   "lon": -73.998795,
+   "distM": 6072,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2514,
+   "slabZ": 0.3036
+  },
+  {
+   "i": 507,
+   "lat": 40.71573,
+   "lon": -73.998925,
+   "distM": 6084,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2571,
+   "slabZ": 0.304
+  },
+  {
+   "i": 508,
+   "lat": 40.715774,
+   "lon": -73.999055,
+   "distM": 6096,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2629,
+   "slabZ": 0.3044
+  },
+  {
+   "i": 509,
+   "lat": 40.715818,
+   "lon": -73.999185,
+   "distM": 6108,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2686,
+   "slabZ": 0.3048
+  },
+  {
+   "i": 510,
+   "lat": 40.71586,
+   "lon": -73.999315,
+   "distM": 6120,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2744,
+   "slabZ": 0.3051
+  },
+  {
+   "i": 511,
+   "lat": 40.715795,
+   "lon": -73.999385,
+   "distM": 6132,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2758,
+   "slabZ": 0.3009
+  },
+  {
+   "i": 512,
+   "lat": 40.715693,
+   "lon": -73.999432,
+   "distM": 6144,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2758,
+   "slabZ": 0.2951
+  },
+  {
+   "i": 513,
+   "lat": 40.715591,
+   "lon": -73.999478,
+   "distM": 6156,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2757,
+   "slabZ": 0.2894
+  },
+  {
+   "i": 514,
+   "lat": 40.715489,
+   "lon": -73.999523,
+   "distM": 6168,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2755,
+   "slabZ": 0.2836
+  },
+  {
+   "i": 515,
+   "lat": 40.715387,
+   "lon": -73.999568,
+   "distM": 6180,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2754,
+   "slabZ": 0.2778
+  },
+  {
+   "i": 516,
+   "lat": 40.715285,
+   "lon": -73.999614,
+   "distM": 6192,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2752,
+   "slabZ": 0.2721
+  },
+  {
+   "i": 517,
+   "lat": 40.71518,
+   "lon": -73.999644,
+   "distM": 6204,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2744,
+   "slabZ": 0.2664
+  },
+  {
+   "i": 518,
+   "lat": 40.715072,
+   "lon": -73.999644,
+   "distM": 6216,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2725,
+   "slabZ": 0.261
+  },
+  {
+   "i": 519,
+   "lat": 40.714965,
+   "lon": -73.999634,
+   "distM": 6228,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2701,
+   "slabZ": 0.2557
+  },
+  {
+   "i": 520,
+   "lat": 40.714857,
+   "lon": -73.999624,
+   "distM": 6240,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2678,
+   "slabZ": 0.2505
+  },
+  {
+   "i": 521,
+   "lat": 40.71475,
+   "lon": -73.999613,
+   "distM": 6252,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2654,
+   "slabZ": 0.2452
+  },
+  {
+   "i": 522,
+   "lat": 40.714642,
+   "lon": -73.999603,
+   "distM": 6264,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2631,
+   "slabZ": 0.2399
+  },
+  {
+   "i": 523,
+   "lat": 40.714535,
+   "lon": -73.999594,
+   "distM": 6276,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2608,
+   "slabZ": 0.2346
+  },
+  {
+   "i": 524,
+   "lat": 40.714427,
+   "lon": -73.99959,
+   "distM": 6288,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2586,
+   "slabZ": 0.2293
+  },
+  {
+   "i": 525,
+   "lat": 40.714365,
+   "lon": -73.999646,
+   "distM": 6300,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2596,
+   "slabZ": 0.2254
+  },
+  {
+   "i": 526,
+   "lat": 40.714257,
+   "lon": -73.999636,
+   "distM": 6312,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2573,
+   "slabZ": 0.2201
+  },
+  {
+   "i": 527,
+   "lat": 40.714149,
+   "lon": -73.999627,
+   "distM": 6324,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.255,
+   "slabZ": 0.2148
+  },
+  {
+   "i": 528,
+   "lat": 40.714047,
+   "lon": -73.99961,
+   "distM": 6336,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2524,
+   "slabZ": 0.2099
+  },
+  {
+   "i": 529,
+   "lat": 40.713964,
+   "lon": -73.999567,
+   "distM": 6348,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2493,
+   "slabZ": 0.2063
+  },
+  {
+   "i": 530,
+   "lat": 40.713983,
+   "lon": -73.999665,
+   "distM": 6360,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2534,
+   "slabZ": 0.2059
+  },
+  {
+   "i": 531,
+   "lat": 40.714042,
+   "lon": -73.999784,
+   "distM": 6372,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.259,
+   "slabZ": 0.2073
+  },
+  {
+   "i": 532,
+   "lat": 40.7141,
+   "lon": -73.999904,
+   "distM": 6384,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2646,
+   "slabZ": 0.2085
+  },
+  {
+   "i": 533,
+   "lat": 40.714156,
+   "lon": -74.000025,
+   "distM": 6396,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2703,
+   "slabZ": 0.2096
+  },
+  {
+   "i": 534,
+   "lat": 40.714211,
+   "lon": -74.000147,
+   "distM": 6408,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2759,
+   "slabZ": 0.2107
+  },
+  {
+   "i": 535,
+   "lat": 40.714275,
+   "lon": -74.000261,
+   "distM": 6420,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2814,
+   "slabZ": 0.2124
+  },
+  {
+   "i": 536,
+   "lat": 40.714332,
+   "lon": -74.000382,
+   "distM": 6432,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.287,
+   "slabZ": 0.2135
+  },
+  {
+   "i": 537,
+   "lat": 40.714397,
+   "lon": -74.000495,
+   "distM": 6444,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2926,
+   "slabZ": 0.2152
+  },
+  {
+   "i": 538,
+   "lat": 40.714449,
+   "lon": -74.000619,
+   "distM": 6456,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.2982,
+   "slabZ": 0.2161
+  },
+  {
+   "i": 539,
+   "lat": 40.714506,
+   "lon": -74.000739,
+   "distM": 6468,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.3039,
+   "slabZ": 0.2173
+  },
+  {
+   "i": 540,
+   "lat": 40.714564,
+   "lon": -74.00086,
+   "distM": 6480,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.3095,
+   "slabZ": 0.2185
+  },
+  {
+   "i": 541,
+   "lat": 40.714621,
+   "lon": -74.00098,
+   "distM": 6492,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.3152,
+   "slabZ": 0.2198
+  },
+  {
+   "i": 542,
+   "lat": 40.714678,
+   "lon": -74.001101,
+   "distM": 6504,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.3208,
+   "slabZ": 0.221
+  },
+  {
+   "i": 543,
+   "lat": 40.714735,
+   "lon": -74.001221,
+   "distM": 6516,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.3264,
+   "slabZ": 0.2222
+  },
+  {
+   "i": 544,
+   "lat": 40.714793,
+   "lon": -74.001342,
+   "distM": 6528,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.3321,
+   "slabZ": 0.2234
+  },
+  {
+   "i": 545,
+   "lat": 40.71485,
+   "lon": -74.001462,
+   "distM": 6540,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.3377,
+   "slabZ": 0.2246
+  },
+  {
+   "i": 546,
+   "lat": 40.714907,
+   "lon": -74.001583,
+   "distM": 6552,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.3433,
+   "slabZ": 0.2258
+  },
+  {
+   "i": 547,
+   "lat": 40.714964,
+   "lon": -74.001703,
+   "distM": 6564,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.349,
+   "slabZ": 0.227
+  },
+  {
+   "i": 548,
+   "lat": 40.715022,
+   "lon": -74.001824,
+   "distM": 6576,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.3546,
+   "slabZ": 0.2282
+  },
+  {
+   "i": 549,
+   "lat": 40.715079,
+   "lon": -74.001944,
+   "distM": 6588,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.3603,
+   "slabZ": 0.2294
+  },
+  {
+   "i": 550,
+   "lat": 40.715139,
+   "lon": -74.002062,
+   "distM": 6600,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.3659,
+   "slabZ": 0.2308
+  },
+  {
+   "i": 551,
+   "lat": 40.715196,
+   "lon": -74.002183,
+   "distM": 6612,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.3715,
+   "slabZ": 0.232
+  },
+  {
+   "i": 552,
+   "lat": 40.715251,
+   "lon": -74.002305,
+   "distM": 6624,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.3772,
+   "slabZ": 0.233
+  },
+  {
+   "i": 553,
+   "lat": 40.715308,
+   "lon": -74.002426,
+   "distM": 6636,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.3828,
+   "slabZ": 0.2342
+  },
+  {
+   "i": 554,
+   "lat": 40.715364,
+   "lon": -74.002547,
+   "distM": 6648,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.3884,
+   "slabZ": 0.2354
+  },
+  {
+   "i": 555,
+   "lat": 40.715421,
+   "lon": -74.002668,
+   "distM": 6660,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.3941,
+   "slabZ": 0.2366
+  },
+  {
+   "i": 556,
+   "lat": 40.715478,
+   "lon": -74.002789,
+   "distM": 6672,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.3997,
+   "slabZ": 0.2378
+  },
+  {
+   "i": 557,
+   "lat": 40.715534,
+   "lon": -74.00291,
+   "distM": 6684,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4054,
+   "slabZ": 0.2389
+  },
+  {
+   "i": 558,
+   "lat": 40.715587,
+   "lon": -74.003034,
+   "distM": 6696,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4111,
+   "slabZ": 0.2399
+  },
+  {
+   "i": 559,
+   "lat": 40.715653,
+   "lon": -74.003127,
+   "distM": 6708,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4158,
+   "slabZ": 0.2419
+  },
+  {
+   "i": 560,
+   "lat": 40.715732,
+   "lon": -74.003187,
+   "distM": 6720,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4196,
+   "slabZ": 0.245
+  },
+  {
+   "i": 561,
+   "lat": 40.71579,
+   "lon": -74.003308,
+   "distM": 6732,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4252,
+   "slabZ": 0.2463
+  },
+  {
+   "i": 562,
+   "lat": 40.715848,
+   "lon": -74.003428,
+   "distM": 6744,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4309,
+   "slabZ": 0.2475
+  },
+  {
+   "i": 563,
+   "lat": 40.715906,
+   "lon": -74.003548,
+   "distM": 6756,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4365,
+   "slabZ": 0.2487
+  },
+  {
+   "i": 564,
+   "lat": 40.715963,
+   "lon": -74.003668,
+   "distM": 6768,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4421,
+   "slabZ": 0.25
+  },
+  {
+   "i": 565,
+   "lat": 40.716021,
+   "lon": -74.003788,
+   "distM": 6780,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4477,
+   "slabZ": 0.2512
+  },
+  {
+   "i": 566,
+   "lat": 40.716079,
+   "lon": -74.003908,
+   "distM": 6792,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4534,
+   "slabZ": 0.2525
+  },
+  {
+   "i": 567,
+   "lat": 40.716136,
+   "lon": -74.004028,
+   "distM": 6804,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.459,
+   "slabZ": 0.2537
+  },
+  {
+   "i": 568,
+   "lat": 40.716193,
+   "lon": -74.004149,
+   "distM": 6816,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4647,
+   "slabZ": 0.2549
+  },
+  {
+   "i": 569,
+   "lat": 40.716251,
+   "lon": -74.004269,
+   "distM": 6828,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4703,
+   "slabZ": 0.2561
+  },
+  {
+   "i": 570,
+   "lat": 40.716306,
+   "lon": -74.004391,
+   "distM": 6840,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.476,
+   "slabZ": 0.2572
+  },
+  {
+   "i": 571,
+   "lat": 40.716222,
+   "lon": -74.004463,
+   "distM": 6852,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4771,
+   "slabZ": 0.252
+  },
+  {
+   "i": 572,
+   "lat": 40.716132,
+   "lon": -74.004541,
+   "distM": 6864,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4785,
+   "slabZ": 0.2463
+  },
+  {
+   "i": 573,
+   "lat": 40.716042,
+   "lon": -74.004619,
+   "distM": 6876,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4798,
+   "slabZ": 0.2407
+  },
+  {
+   "i": 574,
+   "lat": 40.715952,
+   "lon": -74.004698,
+   "distM": 6888,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4812,
+   "slabZ": 0.2351
+  },
+  {
+   "i": 575,
+   "lat": 40.715863,
+   "lon": -74.004777,
+   "distM": 6900,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4825,
+   "slabZ": 0.2295
+  },
+  {
+   "i": 576,
+   "lat": 40.715772,
+   "lon": -74.004854,
+   "distM": 6912,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4838,
+   "slabZ": 0.2239
+  },
+  {
+   "i": 577,
+   "lat": 40.715681,
+   "lon": -74.004929,
+   "distM": 6924,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.485,
+   "slabZ": 0.2183
+  },
+  {
+   "i": 578,
+   "lat": 40.71559,
+   "lon": -74.005005,
+   "distM": 6936,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4862,
+   "slabZ": 0.2126
+  },
+  {
+   "i": 579,
+   "lat": 40.715498,
+   "lon": -74.005081,
+   "distM": 6948,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4875,
+   "slabZ": 0.207
+  },
+  {
+   "i": 580,
+   "lat": 40.715407,
+   "lon": -74.005157,
+   "distM": 6960,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4887,
+   "slabZ": 0.2014
+  },
+  {
+   "i": 581,
+   "lat": 40.715316,
+   "lon": -74.005233,
+   "distM": 6972,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4899,
+   "slabZ": 0.1957
+  },
+  {
+   "i": 582,
+   "lat": 40.715225,
+   "lon": -74.005309,
+   "distM": 6984,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4912,
+   "slabZ": 0.1901
+  },
+  {
+   "i": 583,
+   "lat": 40.715136,
+   "lon": -74.005389,
+   "distM": 6996,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4926,
+   "slabZ": 0.1845
+  },
+  {
+   "i": 584,
+   "lat": 40.715044,
+   "lon": -74.005464,
+   "distM": 7008,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4937,
+   "slabZ": 0.1789
+  },
+  {
+   "i": 585,
+   "lat": 40.714953,
+   "lon": -74.005539,
+   "distM": 7020,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4949,
+   "slabZ": 0.1732
+  },
+  {
+   "i": 586,
+   "lat": 40.714862,
+   "lon": -74.005615,
+   "distM": 7032,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4962,
+   "slabZ": 0.1676
+  },
+  {
+   "i": 587,
+   "lat": 40.714771,
+   "lon": -74.005691,
+   "distM": 7044,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4974,
+   "slabZ": 0.162
+  },
+  {
+   "i": 588,
+   "lat": 40.71468,
+   "lon": -74.005767,
+   "distM": 7056,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4986,
+   "slabZ": 0.1563
+  },
+  {
+   "i": 589,
+   "lat": 40.714587,
+   "lon": -74.00584,
+   "distM": 7068,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4997,
+   "slabZ": 0.1507
+  },
+  {
+   "i": 590,
+   "lat": 40.714496,
+   "lon": -74.005916,
+   "distM": 7080,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.5009,
+   "slabZ": 0.145
+  },
+  {
+   "i": 591,
+   "lat": 40.714404,
+   "lon": -74.005991,
+   "distM": 7092,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.5021,
+   "slabZ": 0.1394
+  },
+  {
+   "i": 592,
+   "lat": 40.714313,
+   "lon": -74.006067,
+   "distM": 7104,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.5033,
+   "slabZ": 0.1337
+  },
+  {
+   "i": 593,
+   "lat": 40.714222,
+   "lon": -74.006142,
+   "distM": 7116,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.5045,
+   "slabZ": 0.1281
+  },
+  {
+   "i": 594,
+   "lat": 40.714156,
+   "lon": -74.006068,
+   "distM": 7128,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.5005,
+   "slabZ": 0.1259
+  },
+  {
+   "i": 595,
+   "lat": 40.714101,
+   "lon": -74.005946,
+   "distM": 7140,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4949,
+   "slabZ": 0.1248
+  },
+  {
+   "i": 596,
+   "lat": 40.714046,
+   "lon": -74.005824,
+   "distM": 7152,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4892,
+   "slabZ": 0.1237
+  },
+  {
+   "i": 597,
+   "lat": 40.71399,
+   "lon": -74.005702,
+   "distM": 7164,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4835,
+   "slabZ": 0.1226
+  },
+  {
+   "i": 598,
+   "lat": 40.713935,
+   "lon": -74.00558,
+   "distM": 7176,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4779,
+   "slabZ": 0.1215
+  },
+  {
+   "i": 599,
+   "lat": 40.713879,
+   "lon": -74.005458,
+   "distM": 7188,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4722,
+   "slabZ": 0.1204
+  },
+  {
+   "i": 600,
+   "lat": 40.713824,
+   "lon": -74.005336,
+   "distM": 7200,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4666,
+   "slabZ": 0.1193
+  },
+  {
+   "i": 601,
+   "lat": 40.713768,
+   "lon": -74.005214,
+   "distM": 7212,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4609,
+   "slabZ": 0.1182
+  },
+  {
+   "i": 602,
+   "lat": 40.713713,
+   "lon": -74.005092,
+   "distM": 7224,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4552,
+   "slabZ": 0.1171
+  },
+  {
+   "i": 603,
+   "lat": 40.713657,
+   "lon": -74.00497,
+   "distM": 7236,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4496,
+   "slabZ": 0.116
+  },
+  {
+   "i": 604,
+   "lat": 40.713602,
+   "lon": -74.004848,
+   "distM": 7248,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4439,
+   "slabZ": 0.1149
+  },
+  {
+   "i": 605,
+   "lat": 40.713535,
+   "lon": -74.004779,
+   "distM": 7260,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.44,
+   "slabZ": 0.1125
+  },
+  {
+   "i": 606,
+   "lat": 40.713457,
+   "lon": -74.00477,
+   "distM": 7272,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4383,
+   "slabZ": 0.1087
+  },
+  {
+   "i": 607,
+   "lat": 40.713401,
+   "lon": -74.004648,
+   "distM": 7284,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4326,
+   "slabZ": 0.1076
+  },
+  {
+   "i": 608,
+   "lat": 40.713345,
+   "lon": -74.004527,
+   "distM": 7296,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4269,
+   "slabZ": 0.1065
+  },
+  {
+   "i": 609,
+   "lat": 40.713289,
+   "lon": -74.004405,
+   "distM": 7308,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4213,
+   "slabZ": 0.1053
+  },
+  {
+   "i": 610,
+   "lat": 40.713233,
+   "lon": -74.004284,
+   "distM": 7320,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4156,
+   "slabZ": 0.1042
+  },
+  {
+   "i": 611,
+   "lat": 40.713174,
+   "lon": -74.004215,
+   "distM": 7332,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4119,
+   "slabZ": 0.1022
+  },
+  {
+   "i": 612,
+   "lat": 40.713097,
+   "lon": -74.004227,
+   "distM": 7344,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.411,
+   "slabZ": 0.0981
+  },
+  {
+   "i": 613,
+   "lat": 40.713008,
+   "lon": -74.004293,
+   "distM": 7356,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4118,
+   "slabZ": 0.0927
+  },
+  {
+   "i": 614,
+   "lat": 40.712918,
+   "lon": -74.004372,
+   "distM": 7368,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4132,
+   "slabZ": 0.0871
+  },
+  {
+   "i": 615,
+   "lat": 40.712829,
+   "lon": -74.004451,
+   "distM": 7380,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4146,
+   "slabZ": 0.0815
+  },
+  {
+   "i": 616,
+   "lat": 40.71274,
+   "lon": -74.004531,
+   "distM": 7392,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.416,
+   "slabZ": 0.076
+  },
+  {
+   "i": 617,
+   "lat": 40.712658,
+   "lon": -74.004624,
+   "distM": 7404,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4181,
+   "slabZ": 0.0706
+  },
+  {
+   "i": 618,
+   "lat": 40.712578,
+   "lon": -74.004719,
+   "distM": 7416,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4202,
+   "slabZ": 0.0652
+  },
+  {
+   "i": 619,
+   "lat": 40.7125,
+   "lon": -74.00481,
+   "distM": 7427.6,
+   "segment": "return",
+   "bridge": null,
+   "slabX": -0.4223,
+   "slabZ": 0.06
+  }
+ ]
+}

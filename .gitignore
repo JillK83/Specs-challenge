@@ -1,0 +1,5 @@
+Cache/
+.DS_Store
+*.lock
+.virtual-scene.json
+spk_debug_key.pem

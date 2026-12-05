@@ -1,0 +1,849 @@
+import {Interactable} from 'SpectaclesInteractionKit.lspkg/Components/Interaction/Interactable/Interactable';
+import {RunLogic, RunState, RUNNER_SPEED} from './RunLogic';
+import {EVENTS, STOPS, WAYPOINTS, COINS} from './RouteData';
+
+// ─── build flags ───────────────────────────────────────────────────────────
+const SELF_TEST = true;
+const SHOW_SAFE_FRAME = true;
+const HEAD_LOCK = false; // set true if content is out of frame
+
+// ─── layout (all in LayoutRoot space, cm) ──────────────────────────────────
+const L = {
+  MAP_X: 0, MAP_Y: 1, MAP_Z: -120,
+  MAP_TILT: 55 * (Math.PI / 180), // X-rotation in radians
+  SLAB_W: 42, SLAB_D: 28, SLAB_T: 1,
+  ROUTE_SCALE: 35,
+  COIN_Y: 0.8, COIN_R: 0.6, COIN_T: 0.3, // half-radius as box half-size
+  RUNNER_Y: 1.2, RUNNER_S: 0.8, // half-size
+  RIB_W: 0.4, // half-width of ribbon
+  RIB_Y_LAND: 0.4, RIB_Y_BRIDGE: 1.0,
+  PIN_BALL: 0.7, PIN_STEM_W: 0.15, PIN_H: 2.5,
+  HUD_L_X: -31, HUD_L_Y: 8, HUD_L_Z: -120,
+  HUD_R_X: 31, HUD_R_Y: 8, HUD_R_Z: -120,
+  STOP_X: 31, STOP_Y: -4, STOP_Z: -118,
+  CTRL_Y: -13, CTRL_Z: -110,
+  BTN_W: 8, BTN_H: 3, BTN_T: 0.4,
+  BTN_XS: [-13.5, -4.5, 4.5, 13.5] as number[],
+  SAFE_W: 87.4, SAFE_H: 33.8,
+};
+
+// ─── colors ────────────────────────────────────────────────────────────────
+function c4(r: number, g: number, b: number, a: number = 1): vec4 {
+  return new vec4(r, g, b, a);
+}
+const C = {
+  SLAB_TOP: c4(0.85, 0.83, 0.78),
+  SLAB_EDGE: c4(0.60, 0.60, 0.62),
+  RIB: c4(0.55, 0.00, 0.45),
+  RIB_BRIDGE: c4(0.05, 0.15, 0.55),
+  COIN: c4(1.00, 0.65, 0.00),
+  RUNNER: c4(0.85, 0.05, 0.10),
+  PIN: [c4(0.85, 0.60, 0.00), c4(0.00, 0.50, 0.50), c4(0.75, 0.05, 0.05)] as vec4[],
+  PIN_COLLECTED: c4(0.20, 0.80, 0.20),
+  MAP_TEXT: c4(0.08, 0.08, 0.10),
+  HUD_TEXT: c4(1, 1, 1),
+  STATE_TEXT: c4(0.6, 0.6, 0.6),
+  BTN_FILL: c4(0.12, 0.14, 0.18),
+  BTN_PRIMARY: c4(0.00, 0.45, 0.50),
+  BTN_LABEL: c4(1, 1, 1),
+  BTN_DIM: c4(0.3, 0.3, 0.3),
+  SAFE: c4(1, 0, 1),
+  TOKEN: [c4(0.85, 0.60, 0.00), c4(0.00, 0.50, 0.50), c4(0.75, 0.05, 0.05)] as vec4[],
+};
+
+// ─── text sizes (size / 43.886 ≈ cap height cm) ────────────────────────────
+const TS = {
+  HUD: 62,       // ≈1.4 cm
+  HUD_STATE: 40, // ≈0.9 cm
+  MAP_LBL: 44,   // ≈1.0 cm
+  TAG: 53,       // ≈1.2 cm
+  BTN: 48,       // ≈1.1 cm
+};
+
+// ─── ui string registry (all ≤6 words) ────────────────────────────────────
+const UI_STRINGS = [
+  'Start run', 'Collect', 'Go', 'Running', 'Run again',
+  'Next stop', 'Wait 60 s', 'Reset',
+  'Start', 'Brooklyn Bridge', 'DUMBO', 'Doyers St',
+  'Stairs · slow down', 'Crossing · look up', 'Tour stop',
+  'Done', 'Run complete', 'ROUTE: fallback used',
+  'READY', 'RUN_FORWARD', 'STOP_PAUSED', 'RUN_COMPLETE',
+  'Brooklyn Bridge', 'opened 1883',
+  'DUMBO', 'factories to lofts',
+  'Doyers Street', 'Nom Wah since 1920',
+  'Rested · 1x', 'Rested · 2x', 'Rested · 3x',
+];
+
+// ─── material from bootstrap ───────────────────────────────────────────────
+const BASE_MAT = requireAsset('../Materials/BridgeFlat.mat') as Material | null;
+
+// ─── material cache ────────────────────────────────────────────────────────
+const matCache: {[key: string]: Material} = {};
+function mat(key: string, r: number, g: number, b: number): Material | null {
+  if (!BASE_MAT) return null;
+  if (!matCache[key]) {
+    const m = BASE_MAT.clone();
+    m.mainPass.baseColor = new vec4(r, g, b, 1);
+    m.mainPass.blendMode = BlendMode.Disabled;
+    m.mainPass.twoSided = true;
+    m.mainPass.depthTest = true;
+    m.mainPass.depthWrite = true;
+    matCache[key] = m;
+  }
+  return matCache[key];
+}
+function matFromVec(key: string, col: vec4): Material | null {
+  return mat(key, col.x, col.y, col.z);
+}
+
+// ─── mesh helpers ─────────────────────────────────────────────────────────
+function buildBox(hw: number, hh: number, hd: number): RenderMesh {
+  const mb = new MeshBuilder([{name: 'position', components: 3}]);
+  mb.topology = MeshTopology.Triangles;
+  mb.indexType = MeshIndexType.UInt16;
+  mb.appendVerticesInterleaved([
+    // front (+Z)
+    -hw, -hh,  hd,  hw, -hh,  hd,  hw,  hh,  hd, -hw,  hh,  hd,
+    // back (-Z)
+    -hw, -hh, -hd,  hw, -hh, -hd,  hw,  hh, -hd, -hw,  hh, -hd,
+    // top (+Y)
+    -hw,  hh, -hd,  hw,  hh, -hd,  hw,  hh,  hd, -hw,  hh,  hd,
+    // bottom (-Y)
+    -hw, -hh, -hd,  hw, -hh, -hd,  hw, -hh,  hd, -hw, -hh,  hd,
+    // left (-X)
+    -hw, -hh, -hd, -hw,  hh, -hd, -hw,  hh,  hd, -hw, -hh,  hd,
+    // right (+X)
+     hw, -hh, -hd,  hw,  hh, -hd,  hw,  hh,  hd,  hw, -hh,  hd,
+  ]);
+  mb.appendIndices([
+    0,1,2, 0,2,3,
+    4,6,5, 4,7,6,
+    8,9,10, 8,10,11,
+    12,14,13, 12,15,14,
+    16,17,18, 16,18,19,
+    20,22,21, 20,23,22,
+  ]);
+  mb.updateMesh();
+  return mb.getMesh();
+}
+
+function addBox(
+  parent: SceneObject, name: string,
+  x: number, y: number, z: number,
+  hw: number, hh: number, hd: number,
+  color: vec4, renderOrder: number
+): SceneObject {
+  const obj = global.scene.createSceneObject(name);
+  obj.setParent(parent);
+  obj.getTransform().setLocalPosition(new vec3(x, y, z));
+  const vis = obj.createComponent('RenderMeshVisual') as RenderMeshVisual;
+  vis.mesh = buildBox(hw, hh, hd);
+  const m = matFromVec(color.x + ',' + color.y + ',' + color.z, color);
+  if (m) vis.mainMaterial = m;
+  vis.setRenderOrder(renderOrder);
+  return obj;
+}
+
+// ─── route ribbon builder ─────────────────────────────────────────────────
+function buildRibbon(parent: SceneObject): void {
+  const wps = WAYPOINTS;
+  const normalVerts: number[] = [];
+  const normalIdx: number[] = [];
+  const bridgeVerts: number[] = [];
+  const bridgeIdx: number[] = [];
+
+  for (let i = 0; i + 1 < wps.length; i += 2) {
+    const p0 = wps[i], p1 = wps[i + 1];
+    const x0 = p0.slabX * L.ROUTE_SCALE, z0 = -p0.slabZ * L.ROUTE_SCALE;
+    const x1 = p1.slabX * L.ROUTE_SCALE, z1 = -p1.slabZ * L.ROUTE_SCALE;
+    const y0 = p0.bridge ? L.RIB_Y_BRIDGE : L.RIB_Y_LAND;
+    const y1 = p1.bridge ? L.RIB_Y_BRIDGE : L.RIB_Y_LAND;
+    const dx = x1 - x0, dz = z1 - z0;
+    const len = Math.sqrt(dx * dx + dz * dz);
+    if (len < 0.001) continue;
+    const px = -dz / len * L.RIB_W, pz = dx / len * L.RIB_W;
+
+    const isBridge = p0.bridge || p1.bridge;
+    const vArr = isBridge ? bridgeVerts : normalVerts;
+    const iArr = isBridge ? bridgeIdx : normalIdx;
+    const base = vArr.length / 3; // vertices already flattened
+    vArr.push(
+      x0 + px, y0, z0 + pz,
+      x0 - px, y0, z0 - pz,
+      x1 + px, y1, z1 + pz,
+      x1 - px, y1, z1 - pz,
+    );
+    iArr.push(base, base+1, base+2, base+1, base+3, base+2);
+  }
+
+  function makeMesh(verts: number[], indices: number[]): RenderMesh | null {
+    if (!verts.length) return null;
+    const mb = new MeshBuilder([{name: 'position', components: 3}]);
+    mb.topology = MeshTopology.Triangles;
+    mb.indexType = MeshIndexType.UInt16;
+    mb.appendVerticesInterleaved(verts);
+    mb.appendIndices(indices);
+    mb.updateMesh();
+    return mb.getMesh();
+  }
+
+  if (normalVerts.length) {
+    const rib = global.scene.createSceneObject('Ribbon');
+    rib.setParent(parent);
+    const vis = rib.createComponent('RenderMeshVisual') as RenderMeshVisual;
+    vis.mesh = makeMesh(normalVerts, normalIdx)!;
+    const m = mat('rib', C.RIB.x, C.RIB.y, C.RIB.z);
+    if (m) vis.mainMaterial = m;
+    vis.setRenderOrder(10);
+  }
+  if (bridgeVerts.length) {
+    const rib = global.scene.createSceneObject('RibbonBridge');
+    rib.setParent(parent);
+    const vis = rib.createComponent('RenderMeshVisual') as RenderMeshVisual;
+    vis.mesh = makeMesh(bridgeVerts, bridgeIdx)!;
+    const m = mat('ribB', C.RIB_BRIDGE.x, C.RIB_BRIDGE.y, C.RIB_BRIDGE.z);
+    if (m) vis.mainMaterial = m;
+    vis.setRenderOrder(10);
+  }
+}
+
+// ─── text helper ──────────────────────────────────────────────────────────
+function makeText(
+  parent: SceneObject, name: string,
+  x: number, y: number, z: number,
+  content: string, size: number, color: vec4,
+  renderOrder: number
+): Text {
+  const obj = global.scene.createSceneObject(name);
+  obj.setParent(parent);
+  const tr = obj.getTransform();
+  tr.setLocalPosition(new vec3(x, y, z));
+  // rotate 180° on Y so text faces the camera (-Z)
+  tr.setLocalRotation(quat.fromEulerVec(new vec3(0, Math.PI, 0)));
+  const t = obj.createComponent('Text') as Text;
+  t.text = content;
+  t.size = size;
+  t.textFill.color = color;
+  t.setRenderOrder(renderOrder);
+  return t;
+}
+
+@component
+export class BridgeRun extends BaseScriptComponent {
+  private runLogic = new RunLogic();
+  private frameCount = 0;
+  private initialized = false;
+  private camera: Camera | null = null;
+
+  private layoutRoot: SceneObject | null = null;
+  private mapPivot: SceneObject | null = null;
+
+  private runnerObj: SceneObject | null = null;
+  private coinObjs: SceneObject[] = [];
+  private pinBalls: SceneObject[] = [];
+
+  private hudScore: Text | null = null;
+  private hudMult: Text | null = null;
+  private hudStops: Text | null = null;
+  private hudNextStop: Text | null = null;
+  private hudCaution: Text | null = null;
+  private hudState: Text | null = null;
+
+  private stopPanelRoot: SceneObject | null = null;
+  private stopTokenObj: SceneObject | null = null;
+  private stopTag1: Text | null = null;
+  private stopTag2: Text | null = null;
+
+  private btnPrimary: SceneObject | null = null;
+  private btnPrimaryLabel: Text | null = null;
+  private btnWait: SceneObject | null = null;
+  private btnWaitLabel: Text | null = null;
+
+  onAwake(): void {
+    this.createEvent('UpdateEvent').bind(this.onUpdate.bind(this));
+    if (SELF_TEST) this.runSelfTest();
+  }
+
+  private onUpdate(): void {
+    this.frameCount++;
+    if (!this.initialized && this.frameCount >= 3) {
+      this.initialize();
+    }
+    if (!this.initialized) return;
+    if (
+      this.runLogic.state === RunState.RUN_FORWARD ||
+      this.runLogic.state === RunState.STOP_PAUSED
+    ) {
+      this.runLogic.update(getDeltaTime());
+    }
+    this.updateView();
+  }
+
+  private initialize(): void {
+    this.initialized = true;
+    this.camera = this.findCamera();
+    this.buildScene();
+    this.printLayoutReport();
+  }
+
+  private findCamera(): Camera | null {
+    for (let i = 0; i < global.scene.getRootObjectsCount(); i++) {
+      const root = global.scene.getRootObject(i);
+      const cam = root.getComponent('Camera') as Camera | null;
+      if (cam) return cam;
+      for (let j = 0; j < root.getChildrenCount(); j++) {
+        const c = root.getChild(j).getComponent('Camera') as Camera | null;
+        if (c) return c;
+      }
+    }
+    return null;
+  }
+
+  // ── scene construction ───────────────────────────────────────────────────
+
+  private buildScene(): void {
+    // LayoutRoot: snapshotted to camera pose
+    this.layoutRoot = global.scene.createSceneObject('LayoutRoot');
+    if (this.camera && !HEAD_LOCK) {
+      const ct = this.camera.getSceneObject().getTransform();
+      const lt = this.layoutRoot.getTransform();
+      lt.setWorldPosition(ct.getWorldPosition());
+      lt.setWorldRotation(ct.getWorldRotation());
+    }
+
+    // Safe frame (debug)
+    if (SHOW_SAFE_FRAME) this.buildSafeFrame(this.layoutRoot);
+
+    // Map pivot (tilted slab)
+    this.mapPivot = global.scene.createSceneObject('MapPivot');
+    this.mapPivot.setParent(this.layoutRoot);
+    const pt = this.mapPivot.getTransform();
+    pt.setLocalPosition(new vec3(L.MAP_X, L.MAP_Y, L.MAP_Z));
+    pt.setLocalRotation(quat.fromEulerVec(new vec3(L.MAP_TILT, 0, 0)));
+
+    // Slab
+    addBox(this.mapPivot, 'Slab',
+      0, -L.SLAB_T / 2, 0,
+      L.SLAB_W / 2, L.SLAB_T / 2, L.SLAB_D / 2,
+      C.SLAB_TOP, 0
+    );
+
+    // Route ribbon
+    buildRibbon(this.mapPivot);
+
+    // Coins
+    this.buildCoins(this.mapPivot);
+
+    // Runner
+    this.runnerObj = addBox(this.mapPivot, 'Runner',
+      0, L.RUNNER_Y, 0,
+      L.RUNNER_S, L.RUNNER_S, L.RUNNER_S,
+      C.RUNNER, 20
+    );
+
+    // Stop pins
+    this.buildPins(this.mapPivot);
+
+    // Start pin label
+    makeText(this.mapPivot, 'LblStart', 0, L.PIN_H + 0.5, 0,
+      'Start', TS.MAP_LBL, C.MAP_TEXT, 30);
+
+    // HUD
+    this.buildHUD(this.layoutRoot);
+
+    // Controls strip
+    this.buildControls(this.layoutRoot);
+
+    // Stop panel (hidden initially)
+    this.buildStopPanel(this.layoutRoot);
+
+    // Initial view update
+    this.updateView();
+  }
+
+  private buildSafeFrame(root: SceneObject): void {
+    const hw = L.SAFE_W / 2, hh = L.SAFE_H / 2, t = 0.1;
+    const z = -120;
+    addBox(root, 'SFTop',    0,  hh + t, z, hw + t, t, t, C.SAFE, 50);
+    addBox(root, 'SFBottom', 0, -hh - t, z, hw + t, t, t, C.SAFE, 50);
+    addBox(root, 'SFLeft',  -hw - t, 0, z, t, hh + t, t, C.SAFE, 50);
+    addBox(root, 'SFRight',  hw + t, 0, z, t, hh + t, t, C.SAFE, 50);
+  }
+
+  private buildCoins(parent: SceneObject): void {
+    this.coinObjs = [];
+    for (let i = 0; i < COINS.length; i++) {
+      const c = COINS[i];
+      const x = c.slabX * L.ROUTE_SCALE;
+      const z = -c.slabZ * L.ROUTE_SCALE;
+      const obj = addBox(parent, 'Coin' + i,
+        x, L.COIN_Y, z,
+        L.COIN_R, L.COIN_T, L.COIN_R,
+        C.COIN, 20
+      );
+      this.coinObjs.push(obj);
+    }
+  }
+
+  private buildPins(parent: SceneObject): void {
+    this.pinBalls = [];
+    const stopEvents = EVENTS.filter(e => e.type === 'stop');
+    const labels = ['Brooklyn Bridge', 'DUMBO', 'Doyers St'];
+    for (let i = 0; i < stopEvents.length; i++) {
+      const ev = stopEvents[i];
+      const rp = this.runLogic.interpolateRoute(ev.distM);
+      const x = rp.slabX * L.ROUTE_SCALE;
+      const z = -rp.slabZ * L.ROUTE_SCALE;
+
+      // Stem
+      addBox(parent, 'PinStem' + i,
+        x, L.PIN_H / 2, z,
+        0.15, L.PIN_H / 2, 0.15,
+        C.MAP_TEXT, 20
+      );
+
+      // Ball
+      const ball = addBox(parent, 'PinBall' + i,
+        x, L.PIN_H, z,
+        L.PIN_BALL, L.PIN_BALL, L.PIN_BALL,
+        C.PIN[i], 20
+      );
+      this.pinBalls.push(ball);
+
+      // Label (shifted toward slab center to avoid edge hang)
+      const lx = x > 0 ? x - 2 : x + 2;
+      const lbl = makeText(parent, 'PinLbl' + i, lx, L.PIN_H + 1.5, z,
+        labels[i], TS.MAP_LBL, C.MAP_TEXT, 30);
+      lbl.getSceneObject().getTransform().setLocalRotation(
+        quat.fromEulerVec(new vec3(-L.MAP_TILT + Math.PI, 0, 0))
+      );
+    }
+  }
+
+  private buildHUD(root: SceneObject): void {
+    const lx = L.HUD_L_X, ly = L.HUD_L_Y, lz = L.HUD_L_Z;
+    this.hudScore = makeText(root, 'HudScore', lx, ly, lz, '◎ 0', TS.HUD, C.HUD_TEXT, 30);
+    this.hudMult = makeText(root, 'HudMult', lx, ly - 2.2, lz, '1x', TS.HUD, C.HUD_TEXT, 30);
+    this.hudStops = makeText(root, 'HudStops', lx, ly - 4.4, lz, '★ 0/3', TS.HUD, C.HUD_TEXT, 30);
+
+    const rx = L.HUD_R_X, ry = L.HUD_R_Y, rz = L.HUD_R_Z;
+    this.hudNextStop = makeText(root, 'HudNext', rx, ry, rz, 'Next: Brooklyn Bridge', TS.HUD, C.HUD_TEXT, 30);
+    this.hudCaution = makeText(root, 'HudCaution', rx, ry - 2.2, rz, '', TS.HUD, C.HUD_TEXT, 30);
+    this.hudState = makeText(root, 'HudState', rx, ry - 4.4, rz, 'READY', TS.HUD_STATE, C.STATE_TEXT, 30);
+  }
+
+  private buildControls(root: SceneObject): void {
+    const labels = ['Start run', 'Next stop', 'Wait 60 s', 'Reset'];
+    const callbacks = [
+      () => { this.runLogic.start(); },
+      () => { this.runLogic.nextStop(); },
+      () => { this.runLogic.wait60s(); },
+      () => { this.runLogic.reset(); this.rebuildAfterReset(); },
+    ];
+    const ctrlRoot = global.scene.createSceneObject('ControlsStrip');
+    ctrlRoot.setParent(root);
+    ctrlRoot.getTransform().setLocalPosition(new vec3(0, L.CTRL_Y, L.CTRL_Z));
+
+    for (let i = 0; i < 4; i++) {
+      const btn = addBox(ctrlRoot, 'Btn' + i,
+        L.BTN_XS[i], 0, 0,
+        L.BTN_W / 2, L.BTN_H / 2, L.BTN_T / 2,
+        i === 0 ? C.BTN_PRIMARY : C.BTN_FILL, 40
+      );
+
+      // Collider for SIK interaction
+      const col = btn.createComponent('ColliderComponent') as ColliderComponent;
+      const shape = Shape.createBoxShape();
+      shape.size = new vec3(L.BTN_W, L.BTN_H, L.BTN_T);
+      col.shape = shape;
+
+      // SIK Interactable
+      const cb = callbacks[i];
+      const ia = btn.createComponent(Interactable.getTypeName()) as Interactable;
+      ia.onTriggerEnd.add(() => cb());
+
+      // Label
+      const lbl = makeText(btn, 'BtnLbl' + i, 0, 0, L.BTN_T / 2 + 0.1,
+        labels[i], TS.BTN, C.BTN_LABEL, 45);
+
+      if (i === 0) {
+        this.btnPrimary = btn;
+        this.btnPrimaryLabel = lbl;
+      }
+      if (i === 2) {
+        this.btnWait = btn;
+        this.btnWaitLabel = lbl;
+      }
+    }
+  }
+
+  private buildStopPanel(root: SceneObject): void {
+    this.stopPanelRoot = global.scene.createSceneObject('StopPanel');
+    this.stopPanelRoot.setParent(root);
+    this.stopPanelRoot.getTransform().setLocalPosition(new vec3(L.STOP_X, L.STOP_Y, L.STOP_Z));
+    this.stopPanelRoot.enabled = false;
+
+    // Token disc (pinchable)
+    this.stopTokenObj = addBox(this.stopPanelRoot, 'Token',
+      0, 1, 0, 3, 0.3, 3, C.TOKEN[0], 20
+    );
+    const col = this.stopTokenObj.createComponent('ColliderComponent') as ColliderComponent;
+    const shape = Shape.createBoxShape();
+    shape.size = new vec3(6, 0.6, 6);
+    col.shape = shape;
+    const ia = this.stopTokenObj.createComponent(Interactable.getTypeName()) as Interactable;
+    ia.onTriggerEnd.add(() => this.runLogic.collectToken());
+
+    // Tag lines
+    this.stopTag1 = makeText(this.stopPanelRoot, 'Tag1', 0, -4, 0, '', TS.TAG, C.HUD_TEXT, 30);
+    this.stopTag2 = makeText(this.stopPanelRoot, 'Tag2', 0, -6, 0, '', TS.TAG, C.STATE_TEXT, 30);
+  }
+
+  // ── view update ───────────────────────────────────────────────────────────
+
+  private updateView(): void {
+    if (!this.initialized) return;
+    const rl = this.runLogic;
+
+    // Runner position
+    if (this.runnerObj) {
+      const rp = rl.interpolateRoute(rl.distM);
+      const x = rp.slabX * L.ROUTE_SCALE;
+      const z = -rp.slabZ * L.ROUTE_SCALE;
+      this.runnerObj.getTransform().setLocalPosition(new vec3(x, L.RUNNER_Y, z));
+    }
+
+    // Coins
+    for (let i = 0; i < this.coinObjs.length; i++) {
+      const co = this.coinObjs[i];
+      const cs = rl.coins[i];
+      if (!cs.collected) {
+        co.enabled = true;
+        // Dim coins ahead of active caution
+        const vis = co.getComponent('RenderMeshVisual') as RenderMeshVisual | null;
+        if (vis) {
+          const dimmed = rl.activeCautionIdx >= 0 &&
+            COINS[i].distM > rl.getCautionEndDist();
+          vis.mainPassOverrides.baseColor = dimmed
+            ? new vec4(C.COIN.x * 0.3, C.COIN.y * 0.3, C.COIN.z * 0.3, 1)
+            : C.COIN;
+        }
+        // Pop scale
+        if (cs.popping) {
+          const s = 1 + (1 - cs.popTimer / 0.3) * 0.5;
+          co.getTransform().setLocalScale(new vec3(s, s, s));
+        }
+      } else {
+        co.enabled = false;
+      }
+    }
+
+    // Pin collected state
+    for (let i = 0; i < this.pinBalls.length; i++) {
+      const s = rl.stops[i];
+      if (s && s.collected) {
+        const vis = this.pinBalls[i].getComponent('RenderMeshVisual') as RenderMeshVisual | null;
+        if (vis) vis.mainPassOverrides.baseColor = C.PIN_COLLECTED;
+      }
+    }
+
+    // HUD left
+    if (this.hudScore) this.hudScore.text = '◎ ' + rl.score;
+    if (this.hudMult) this.hudMult.text = rl.multiplier + 'x';
+    if (this.hudStops) this.hudStops.text = '★ ' + rl.stopsCollected + '/3';
+
+    // HUD right
+    if (this.hudNextStop) this.hudNextStop.text = rl.nextStopLabel;
+    if (this.hudCaution) {
+      this.hudCaution.text = rl.rested || rl.hudCautionLabel;
+    }
+    if (this.hudState) {
+      this.hudState.text = rl.warningMsg || rl.state;
+    }
+
+    // Primary button label
+    if (this.btnPrimaryLabel) {
+      const lbl = this.getPrimaryLabel();
+      this.btnPrimaryLabel.text = lbl;
+      const vis = this.btnPrimary ? (this.btnPrimary.getComponent('RenderMeshVisual') as RenderMeshVisual | null) : null;
+      const dim = rl.state === RunState.RUN_FORWARD;
+      if (vis) {
+        vis.mainPassOverrides.baseColor = dim ? C.BTN_DIM : C.BTN_PRIMARY;
+      }
+      if (this.btnPrimaryLabel) this.btnPrimaryLabel.textFill.color = dim ? C.BTN_DIM : C.BTN_LABEL;
+    }
+    // Wait 60 s button: dimmed outside stops
+    if (this.btnWait) {
+      const vis = this.btnWait.getComponent('RenderMeshVisual') as RenderMeshVisual | null;
+      const enabled = rl.state === RunState.STOP_PAUSED && rl.activeStopIdx >= 0 &&
+        !rl.stops[rl.activeStopIdx].waitApplied;
+      if (vis) vis.mainPassOverrides.baseColor = enabled ? C.BTN_FILL : C.BTN_DIM;
+      if (this.btnWaitLabel) this.btnWaitLabel.textFill.color = enabled ? C.BTN_LABEL : C.BTN_DIM;
+    }
+
+    // Stop panel
+    this.updateStopPanel();
+  }
+
+  private getPrimaryLabel(): string {
+    const rl = this.runLogic;
+    if (rl.state === RunState.READY) return 'Start run';
+    if (rl.state === RunState.RUN_FORWARD) return 'Running';
+    if (rl.state === RunState.RUN_COMPLETE) return 'Run again';
+    if (rl.state === RunState.STOP_PAUSED) {
+      if (rl.activeCautionIdx >= 0) return 'Go';
+      if (rl.activeStopIdx >= 0) {
+        return rl.stops[rl.activeStopIdx].collected ? 'Go' : 'Collect';
+      }
+    }
+    return 'Go';
+  }
+
+  private updateStopPanel(): void {
+    const rl = this.runLogic;
+    const show = rl.state === RunState.STOP_PAUSED && rl.activeStopIdx >= 0
+      || rl.state === RunState.RUN_COMPLETE;
+    if (this.stopPanelRoot) this.stopPanelRoot.enabled = show;
+    if (!show) return;
+
+    if (rl.state === RunState.RUN_COMPLETE) {
+      // Summary
+      if (this.stopTag1) this.stopTag1.text = 'Run complete';
+      if (this.stopTag2) this.stopTag2.text = '◎ ' + rl.score + '  ★ 3/3  Best ' + rl.bestMultiplier + 'x';
+      if (this.stopTokenObj) {
+        const vis = this.stopTokenObj.getComponent('RenderMeshVisual') as RenderMeshVisual | null;
+        if (vis) vis.mainPassOverrides.baseColor = C.PIN_COLLECTED;
+      }
+      return;
+    }
+
+    const si = rl.activeStopIdx;
+    const sInfo = STOPS[si];
+    if (!sInfo) return;
+    if (this.stopTokenObj) {
+      const vis = this.stopTokenObj.getComponent('RenderMeshVisual') as RenderMeshVisual | null;
+      if (vis) vis.mainPassOverrides.baseColor = sInfo.tokenColor as unknown as vec4 ?? C.TOKEN[si];
+    }
+
+    const s = rl.stops[si];
+    if (s.collected && s.tagTimer > 0) {
+      if (this.stopTag1) this.stopTag1.text = sInfo.tagLine1;
+      if (this.stopTag2) this.stopTag2.text = sInfo.tagLine2;
+    } else {
+      if (this.stopTag1) this.stopTag1.text = '';
+      if (this.stopTag2) this.stopTag2.text = '';
+    }
+  }
+
+  private rebuildAfterReset(): void {
+    // Re-enable all coins and reset their scale
+    for (let i = 0; i < this.coinObjs.length; i++) {
+      this.coinObjs[i].enabled = true;
+      this.coinObjs[i].getTransform().setLocalScale(new vec3(1, 1, 1));
+    }
+    // Reset pin ball colors
+    for (let i = 0; i < this.pinBalls.length; i++) {
+      const vis = this.pinBalls[i].getComponent('RenderMeshVisual') as RenderMeshVisual | null;
+      if (vis) vis.mainPassOverrides.baseColor = C.PIN[i];
+    }
+    // Re-snapshot LayoutRoot to camera
+    if (this.layoutRoot && this.camera && !HEAD_LOCK) {
+      const ct = this.camera.getSceneObject().getTransform();
+      const lt = this.layoutRoot.getTransform();
+      lt.setWorldPosition(ct.getWorldPosition());
+      lt.setWorldRotation(ct.getWorldRotation());
+    }
+  }
+
+  // ── layout report (frame 5+) ──────────────────────────────────────────────
+
+  private printLayoutReport(): void {
+    if (!this.camera) {
+      print('[BridgeRun] LAYOUT: no camera found');
+      return;
+    }
+    const cam = this.camera;
+    function screenBounds(obj: SceneObject): string {
+      if (!obj) return 'null';
+      const tr = obj.getTransform();
+      const wp = tr.getWorldPosition();
+      const sp = cam.worldSpaceToScreenSpace(wp);
+      return 'screen(' + sp.x.toFixed(2) + ',' + sp.y.toFixed(2) + ')';
+    }
+    if (this.mapPivot) print('[BridgeRun] MapPivot ' + screenBounds(this.mapPivot));
+    if (this.runnerObj) print('[BridgeRun] Runner ' + screenBounds(this.runnerObj));
+    if (this.hudScore) print('[BridgeRun] HudLeft ' + screenBounds(this.hudScore.getSceneObject()));
+    if (this.hudNextStop) print('[BridgeRun] HudRight ' + screenBounds(this.hudNextStop.getSceneObject()));
+    if (this.stopPanelRoot) print('[BridgeRun] StopPanel ' + screenBounds(this.stopPanelRoot));
+  }
+
+  // ── self-test ─────────────────────────────────────────────────────────────
+
+  private runSelfTest(): void {
+    const results: string[] = [];
+
+    function pass(name: string, cond: boolean, msg: string): void {
+      if (cond) {
+        print('SELFTEST PASS (' + name + '): ' + msg);
+      } else {
+        print('SELFTEST FAIL: (' + name + '): ' + msg);
+      }
+      results.push(cond ? 'PASS' : 'FAIL');
+    }
+
+    function advance(l: RunLogic, targetDist: number, autoHandle: boolean = true): void {
+      let guard = 0;
+      while (l.distM < targetDist && l.state !== RunState.RUN_COMPLETE && guard < 2000) {
+        guard++;
+        if (l.state === RunState.STOP_PAUSED && autoHandle) {
+          if (l.activeCautionIdx >= 0) {
+            l.update(CAUTION_AUTO_S + 0.1);
+          } else if (l.activeStopIdx >= 0) {
+            l.collectToken();
+            l.go();
+          } else {
+            l.go();
+          }
+        } else {
+          l.update(0.5);
+        }
+      }
+      // If distM overshot targetDist and triggered a stop/caution on the last step,
+      // flush it now so the caller gets a clean RUN_FORWARD state.
+      if (autoHandle && l.state === RunState.STOP_PAUSED) {
+        if (l.activeCautionIdx >= 0) {
+          l.update(CAUTION_AUTO_S + 0.1);
+        } else if (l.activeStopIdx >= 0) {
+          l.collectToken();
+          l.go();
+        } else {
+          l.go();
+        }
+      }
+    }
+
+    const CAUTION_AUTO_S = 3.1;
+
+    // (a) start → RUN_FORWARD
+    {
+      const l = new RunLogic();
+      l.start();
+      pass('a', l.state === RunState.RUN_FORWARD, 'start → RUN_FORWARD');
+    }
+
+    // (b) first coin adds 10
+    {
+      const l = new RunLogic();
+      l.start();
+      const firstCoinDist = COINS[0].distM;
+      advance(l, firstCoinDist + 1, false);
+      pass('b', l.score === 10, 'first coin adds 10, got ' + l.score);
+    }
+
+    // (c) caution at 1836 pauses, multiplier holds, auto-resumes after 3s
+    {
+      const l = new RunLogic();
+      l.start();
+      // Advance to Stop 1 and collect it
+      advance(l, EVENTS[1].distM + 1, true);
+      // Now advance to caution zone
+      advance(l, 1797, false); // enter zone
+      const wasForward = l.state === RunState.STOP_PAUSED;
+      const multBefore = l.multiplier;
+      // Advance 3.1 s to trigger auto-resume
+      l.update(CAUTION_AUTO_S);
+      pass('c',
+        wasForward && l.state === RunState.RUN_FORWARD && l.multiplier === multBefore,
+        'caution pauses and auto-resumes, mult=' + l.multiplier);
+    }
+
+    // (d) Stop 1 collect → 2x ★ 1/3
+    {
+      const l = new RunLogic();
+      l.start();
+      advance(l, EVENTS[1].distM + 1, false); // reach Stop 1 without auto-handling
+      // Should be at stop
+      const atStop = l.state === RunState.STOP_PAUSED && l.activeStopIdx === 0;
+      l.collectToken();
+      pass('d',
+        atStop && l.multiplier === 2 && l.stopsCollected === 1,
+        'Stop1 collect → 2x ★1/3, mult=' + l.multiplier + ' stops=' + l.stopsCollected);
+    }
+
+    // (e) wait60s at a stop → one step down only
+    {
+      const l = new RunLogic();
+      l.start();
+      advance(l, EVENTS[1].distM + 1, false);
+      l.collectToken(); // now 2x
+      l.wait60s(); // should drop to 1x
+      const after1 = l.multiplier;
+      l.wait60s(); // second call should not change (once per stop)
+      const after2 = l.multiplier;
+      pass('e', after1 === 1 && after2 === 1, 'wait60s drops once: ' + after1 + '→' + after2);
+    }
+
+    // (f) stops 2 and 3 → 3x, held at cap
+    {
+      const l = new RunLogic();
+      l.start();
+      // Collect all 3 stops
+      for (let si = 0; si < 3; si++) {
+        advance(l, EVENTS[1 + si * 2].distM + 1, false);
+        l.collectToken();
+        l.go();
+      }
+      pass('f', l.multiplier === 3,
+        'after 3 stops mult=' + l.multiplier + ' (cap 3)');
+    }
+
+    // (g) end of route → RUN_COMPLETE ★ 3/3
+    {
+      const l = new RunLogic();
+      l.start();
+      advance(l, EVENTS[5].distM + 1); // past stop 3
+      l.go(); // resume from stop 3 if still there
+      advance(l, 7430);
+      pass('g',
+        l.state === RunState.RUN_COMPLETE && l.stopsCollected === 3,
+        'end → RUN_COMPLETE ★3/3, state=' + l.state + ' stops=' + l.stopsCollected);
+    }
+
+    // (h) corrupted route → fallback, still completes 3/3
+    {
+      const l = new RunLogic([]);
+      const hasWarning = l.warningMsg === 'ROUTE: fallback used';
+      l.start();
+      let guard = 0;
+      while (l.state !== RunState.RUN_COMPLETE && guard < 400) {
+        guard++;
+        if (l.state === RunState.STOP_PAUSED) {
+          if (l.activeStopIdx >= 0) l.collectToken();
+          l.go();
+        }
+        l.update(1.0);
+      }
+      pass('h',
+        hasWarning && l.state === RunState.RUN_COMPLETE && l.stopsCollected === 3,
+        'fallback: warning=' + hasWarning + ' complete=' + (l.state === RunState.RUN_COMPLETE) + ' stops=' + l.stopsCollected);
+    }
+
+    // (i) all ui strings ≤ 6 words
+    {
+      let allOk = true;
+      let bad = '';
+      for (const s of UI_STRINGS) {
+        const words = s.trim().split(/\s+/).length;
+        if (words > 6) {
+          allOk = false;
+          bad = s + '(' + words + ')';
+          break;
+        }
+      }
+      pass('i', allOk, 'all strings ≤6 words' + (bad ? ' FAIL: ' + bad : ''));
+    }
+
+    const passed = results.filter(r => r === 'PASS').length;
+    print('[BridgeRun] SELF-TEST ' + passed + '/' + results.length + ' PASS');
+  }
+}
