@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__lens-studio",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\('Total waypoints:', len\\(d['waypoints']\\)\\); print\\('First 3:', d['waypoints'][:3]\\); print\\('Last 3:', d['waypoints'][-3:]\\); print\\('Events:', len\\(d['events']\\)\\); print\\('Coins:', len\\(d.get\\('coins',[]\\)\\) if 'coins' in d else 'no coins key'\\)\")",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); keys=list\\(d.keys\\(\\)\\); print\\('Keys:', keys\\)\")",
+      "Bash(python3 -c ' *)",
+      "Bash(grep -n \"declare class Material\\\\b\\\\|Material {$\\\\|\\\\\"Material\\\\\":\" \"/Users/jilliankrebsbach/Documents/builder-sandbox/SPECS/Run Base/Support/StudioLib.d.ts\")",
+      "Bash(python3 *)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "lens-studio"
+  ]
+}

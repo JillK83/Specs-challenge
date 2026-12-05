@@ -32,14 +32,15 @@ function c4(r: number, g: number, b: number, a: number = 1): vec4 {
   return new vec4(r, g, b, a);
 }
 const C = {
-  SLAB_TOP: c4(0.85, 0.83, 0.78),
-  SLAB_EDGE: c4(0.60, 0.60, 0.62),
-  RIB: c4(0.55, 0.00, 0.45),
-  RIB_BRIDGE: c4(0.05, 0.15, 0.55),
-  COIN: c4(1.00, 0.65, 0.00),
-  RUNNER: c4(0.85, 0.05, 0.10),
-  PIN: [c4(0.85, 0.60, 0.00), c4(0.00, 0.50, 0.50), c4(0.75, 0.05, 0.05)] as vec4[],
-  PIN_COLLECTED: c4(0.20, 0.80, 0.20),
+  SLAB_TOP: c4(0.90, 0.88, 0.82),
+  SLAB_EDGE: c4(0.72, 0.70, 0.65),
+  RIVER: c4(0.52, 0.76, 0.92),
+  RIB: c4(0.52, 0.00, 0.85),
+  RIB_BRIDGE: c4(0.52, 0.00, 0.85),
+  COIN: c4(1.00, 0.72, 0.05),
+  RUNNER: c4(0.95, 0.10, 0.15),
+  PIN: [c4(0.95, 0.55, 0.00), c4(0.00, 0.62, 0.72), c4(0.85, 0.10, 0.10)] as vec4[],
+  PIN_COLLECTED: c4(0.20, 0.85, 0.30),
   MAP_TEXT: c4(0.08, 0.08, 0.10),
   HUD_TEXT: c4(1, 1, 1),
   STATE_TEXT: c4(0.6, 0.6, 0.6),
@@ -48,7 +49,7 @@ const C = {
   BTN_LABEL: c4(1, 1, 1),
   BTN_DIM: c4(0.3, 0.3, 0.3),
   SAFE: c4(1, 0, 1),
-  TOKEN: [c4(0.85, 0.60, 0.00), c4(0.00, 0.50, 0.50), c4(0.75, 0.05, 0.05)] as vec4[],
+  TOKEN: [c4(0.95, 0.55, 0.00), c4(0.00, 0.62, 0.72), c4(0.85, 0.10, 0.10)] as vec4[],
 };
 
 // ─── text sizes (size / 43.886 ≈ cap height cm) ────────────────────────────
@@ -324,6 +325,13 @@ export class BridgeRun extends BaseScriptComponent {
       0, -L.SLAB_T / 2, 0,
       L.SLAB_W / 2, L.SLAB_T / 2, L.SLAB_D / 2,
       C.SLAB_TOP, 0
+    );
+
+    // River band — light blue stripe across slab (East River)
+    addBox(this.mapPivot, 'River',
+      0, 0.12, -2,
+      L.SLAB_W / 2, 0.12, 2.5,
+      C.RIVER, 1
     );
 
     // Route ribbon
