@@ -20,7 +20,7 @@ const L = {
   PIN_BALL: 0.7, PIN_STEM_W: 0.15, PIN_H: 2.5,
   HUD_L_X: -31, HUD_L_Y: 8, HUD_L_Z: -120,
   HUD_R_X: 31, HUD_R_Y: 8, HUD_R_Z: -120,
-  STOP_X: 31, STOP_Y: -4, STOP_Z: -118,
+  STOP_X: 29, STOP_Y: 0, STOP_Z: -120,
   CTRL_Y: -13, CTRL_Z: -110,
   BTN_W: 8, BTN_H: 3, BTN_T: 0.4,
   BTN_XS: [-13.5, -4.5, 4.5, 13.5] as number[],
@@ -218,8 +218,6 @@ function makeText(
   obj.setParent(parent);
   const tr = obj.getTransform();
   tr.setLocalPosition(new vec3(x, y, z));
-  // rotate 180° on Y so text faces the camera (-Z)
-  tr.setLocalRotation(quat.fromEulerVec(new vec3(0, Math.PI, 0)));
   const t = obj.createComponent('Text') as Text;
   t.text = content;
   t.size = size;
@@ -435,7 +433,20 @@ export class BridgeRun extends BaseScriptComponent {
   private buildControls(root: SceneObject): void {
     const labels = ['Start run', 'Next stop', 'Wait 60 s', 'Reset'];
     const callbacks = [
-      () => { this.runLogic.start(); },
+      () => {
+        const rl = this.runLogic;
+        if (rl.state === RunState.READY) {
+          rl.start();
+        } else if (rl.state === RunState.RUN_COMPLETE) {
+          rl.reset(); this.rebuildAfterReset();
+        } else if (rl.state === RunState.STOP_PAUSED) {
+          if (rl.activeStopIdx >= 0 && !rl.stops[rl.activeStopIdx].collected) {
+            rl.collectToken();
+          } else {
+            rl.go();
+          }
+        }
+      },
       () => { this.runLogic.nextStop(); },
       () => { this.runLogic.wait60s(); },
       () => { this.runLogic.reset(); this.rebuildAfterReset(); },
@@ -482,21 +493,22 @@ export class BridgeRun extends BaseScriptComponent {
     this.stopPanelRoot.setParent(root);
     this.stopPanelRoot.getTransform().setLocalPosition(new vec3(L.STOP_X, L.STOP_Y, L.STOP_Z));
     this.stopPanelRoot.enabled = false;
+    this.stopPanelRoot.getTransform().setLocalScale(new vec3(0, 0, 0));
 
-    // Token disc (pinchable)
+    // Token disc (pinchable) — 8×8 cm face-on square, 1 cm deep
     this.stopTokenObj = addBox(this.stopPanelRoot, 'Token',
-      0, 1, 0, 3, 0.3, 3, C.TOKEN[0], 20
+      0, 0, 0, 4, 4, 0.5, C.TOKEN[0], 20
     );
     const col = this.stopTokenObj.createComponent('ColliderComponent') as ColliderComponent;
     const shape = Shape.createBoxShape();
-    shape.size = new vec3(6, 0.6, 6);
+    shape.size = new vec3(8, 8, 1);
     col.shape = shape;
     const ia = this.stopTokenObj.createComponent(Interactable.getTypeName()) as Interactable;
     ia.onTriggerEnd.add(() => this.runLogic.collectToken());
 
-    // Tag lines
-    this.stopTag1 = makeText(this.stopPanelRoot, 'Tag1', 0, -4, 0, '', TS.TAG, C.HUD_TEXT, 30);
-    this.stopTag2 = makeText(this.stopPanelRoot, 'Tag2', 0, -6, 0, '', TS.TAG, C.STATE_TEXT, 30);
+    // Tag lines sit below the token
+    this.stopTag1 = makeText(this.stopPanelRoot, 'Tag1', 0, -5.5, 0, '', TS.TAG, C.HUD_TEXT, 30);
+    this.stopTag2 = makeText(this.stopPanelRoot, 'Tag2', 0, -7.5, 0, '', TS.TAG, C.STATE_TEXT, 30);
   }
 
   // ── view update ───────────────────────────────────────────────────────────
@@ -519,6 +531,7 @@ export class BridgeRun extends BaseScriptComponent {
       const cs = rl.coins[i];
       if (!cs.collected) {
         co.enabled = true;
+        co.getTransform().setLocalScale(new vec3(1, 1, 1));
         // Dim coins ahead of active caution
         const vis = co.getComponent('RenderMeshVisual') as RenderMeshVisual | null;
         if (vis) {
@@ -535,6 +548,7 @@ export class BridgeRun extends BaseScriptComponent {
         }
       } else {
         co.enabled = false;
+        co.getTransform().setLocalScale(new vec3(0, 0, 0));
       }
     }
 
@@ -603,7 +617,11 @@ export class BridgeRun extends BaseScriptComponent {
     const rl = this.runLogic;
     const show = rl.state === RunState.STOP_PAUSED && rl.activeStopIdx >= 0
       || rl.state === RunState.RUN_COMPLETE;
-    if (this.stopPanelRoot) this.stopPanelRoot.enabled = show;
+    if (this.stopPanelRoot) {
+      this.stopPanelRoot.enabled = show;
+      const s = show ? 1 : 0;
+      this.stopPanelRoot.getTransform().setLocalScale(new vec3(s, s, s));
+    }
     if (!show) return;
 
     if (rl.state === RunState.RUN_COMPLETE) {
