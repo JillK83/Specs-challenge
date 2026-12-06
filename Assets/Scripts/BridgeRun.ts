@@ -45,7 +45,7 @@ const C = {
   COIN: c4(1.00, 0.72, 0.05),
   RUNNER: c4(1.0, 0.231, 0.188),
   WHITE: c4(1, 1, 1),
-  PIN: [c4(0.95, 0.55, 0.00), c4(0.00, 0.62, 0.72), c4(0.85, 0.10, 0.10)] as vec4[],
+  PIN: [c4(0.95, 0.55, 0.00), c4(0.00, 0.62, 0.72), c4(0.90, 0.25, 0.65)] as vec4[],
   PIN_COLLECTED: c4(0.20, 0.85, 0.30),
   MAP_TEXT: c4(0.08, 0.08, 0.10),
   HUD_TEXT: c4(1, 1, 1),
@@ -53,10 +53,10 @@ const C = {
   BTN_FILL: c4(0.12, 0.14, 0.18),
   BTN_PRIMARY: c4(0.00, 0.45, 0.50),
   BTN_LABEL: c4(1, 1, 1),
-  BTN_DIM: c4(0.3, 0.3, 0.3),
+  BTN_DIM: c4(0.42, 0.42, 0.48),
   BTN_TEXT_DIM: c4(1, 1, 1, 0.45),
   SAFE: c4(1, 0, 1),
-  TOKEN: [c4(0.95, 0.55, 0.00), c4(0.00, 0.62, 0.72), c4(0.85, 0.10, 0.10)] as vec4[],
+  TOKEN: [c4(0.95, 0.55, 0.00), c4(0.00, 0.62, 0.72), c4(0.90, 0.25, 0.65)] as vec4[],
 };
 
 // ─── text sizes (size / 43.886 ≈ cap height cm) ────────────────────────────
@@ -74,8 +74,8 @@ const UI_STRINGS = [
   'Next stop', 'Wait 60 s', 'Reset',
   'Start', 'BK Bridge', 'DUMBO', 'Doyers St',
   'Stairs · slow down', 'Crossing · look up',
-  'Done', 'Run complete', 'Run complete!', 'ROUTE: fallback used',
-  'Cross Brooklyn Bridge', 'Through DUMBO', 'Cross Manhattan Bridge', 'Into Chinatown',
+  'Run complete', 'Run complete!', 'ROUTE: fallback used',
+  'Cross Brooklyn Bridge', 'Toward DUMBO', 'Cross Manhattan Bridge', 'Toward Doyers St',
   'Finish at City Hall',
   'Near: BK Bridge', 'Near: DUMBO', 'Near: Doyers St',
   'BK Bridge', 'opened 1883',
@@ -610,12 +610,12 @@ export class BridgeRun extends BaseScriptComponent {
 
   private buildHUD(root: SceneObject): void {
     const lz = L.HUD_L_Z;
-    // Single row above map top edge (map top ~14 cm at MAP_TILT 55°; 2 cm clear → Y 17)
-    const hudRowY = 17;
+    // Single row above map top edge (map top ~14 cm at MAP_TILT 55°; 2 cm clear → Y 15)
+    const hudRowY = 15;
     this.hudScore = makeText(root, 'HudScore', -26, hudRowY, lz, '◎ 0', TS.HUD, C.HUD_TEXT, 30);
     this.hudMult = makeText(root, 'HudMult', -17, hudRowY, lz, '1x', TS.HUD, C.HUD_TEXT, 30);
     this.hudStops = makeText(root, 'HudStops', -9, hudRowY, lz, '★ 0/3', TS.HUD, C.HUD_TEXT, 30);
-    this.hudDist = makeText(root, 'HudDist', -1, hudRowY, lz, '0.0 / ' + TOTAL_MI + ' mi', TS.HUD_STATE, C.HUD_TEXT, 30);
+    this.hudDist = makeText(root, 'HudDist', -1, hudRowY, lz, '0.0 / ' + TOTAL_MI + ' mi', TS.HUD, C.HUD_TEXT, 30);
 
     const rx = L.HUD_R_X, ry = L.HUD_R_Y, rz = L.HUD_R_Z;
     this.hudNextStop = makeText(root, 'HudNext', rx, ry, rz, 'Next: BK Bridge', TS.HUD, C.HUD_TEXT, 30);
@@ -700,7 +700,7 @@ export class BridgeRun extends BaseScriptComponent {
 
     // Token disc — 60 % of original radius, shifted 1.5 cm down
     const DISC_Y = -1.5;
-    this.stopTokenObj = addDisc(this.stopPanelRoot, 'Token', 0, DISC_Y, 0, 2.4, C.COIN, 20);
+    this.stopTokenObj = addDisc(this.stopPanelRoot, 'Token', 0, DISC_Y, 0, 2.4, C.PIN[0], 20);
     const col = this.stopTokenObj.createComponent('ColliderComponent') as ColliderComponent;
     const shape = Shape.createBoxShape();
     shape.size = new vec3(5, 5, 1);
@@ -712,8 +712,8 @@ export class BridgeRun extends BaseScriptComponent {
     this.stopTag1 = makeText(this.stopPanelRoot, 'Tag1', 0, -5.2, 0, '', TS.TAG, C.HUD_TEXT, 30);
     this.stopTag2 = makeText(this.stopPanelRoot, 'Tag2', 0, -7.1, 0, '', TS.TAG, C.HUD_TEXT, 30);
 
-    // Icon text 1 cm in front of the disc
-    this.stopIconText = makeText(this.stopPanelRoot, 'TokenIcon', 0, DISC_Y, 1, '', TS.HUD, C.HUD_TEXT, 25);
+    // Icon text 1 cm in front of the disc — large and dark so number is readable
+    this.stopIconText = makeText(this.stopPanelRoot, 'TokenIcon', 0, DISC_Y, 1, '', 100, C.MAP_TEXT, 25);
   }
 
   // ── view update ───────────────────────────────────────────────────────────
@@ -740,11 +740,7 @@ export class BridgeRun extends BaseScriptComponent {
         co.getTransform().setLocalScale(new vec3(1, 1, 1));
         const vis = co.getComponent('RenderMeshVisual') as RenderMeshVisual | null;
         if (vis) {
-          const dimmed = rl.activeCautionIdx >= 0 &&
-            COINS[li].distM > rl.getCautionEndDist();
-          vis.mainPassOverrides.baseColor = dimmed
-            ? new vec4(C.COIN.x * 0.3, C.COIN.y * 0.3, C.COIN.z * 0.3, 1)
-            : C.COIN;
+          vis.mainPassOverrides.baseColor = C.COIN;
         }
         if (cs.popping) {
           const s = 1 + (1 - cs.popTimer / 0.3) * 0.5;
@@ -756,24 +752,28 @@ export class BridgeRun extends BaseScriptComponent {
       }
     }
 
-    // Pin collected state
-    for (let i = 0; i < this.pinBalls.length; i++) {
-      const s = rl.stops[i];
-      if (s && s.collected) {
-        const vis = this.pinBalls[i].getComponent('RenderMeshVisual') as RenderMeshVisual | null;
-        if (vis) vis.mainPassOverrides.baseColor = C.PIN_COLLECTED;
-      }
-    }
-
     // HUD left
     if (this.hudScore) this.hudScore.text = '◎ ' + rl.score;
     if (this.hudMult) this.hudMult.text = rl.multiplier + 'x';
     if (this.hudStops) this.hudStops.text = '★ ' + rl.stopsCollected + '/3';
 
     // HUD right
-    if (this.hudNextStop) this.hudNextStop.text = rl.nextStopLabel.replace('Brooklyn Bridge', 'BK Bridge');
+    if (this.hudNextStop) {
+      const rawLabel = rl.nextStopLabel;
+      if (rl.state === RunState.RUN_COMPLETE) {
+        this.hudNextStop.text = '';
+        this.hudNextStop.textFill.color = C.HUD_TEXT;
+      } else if (rawLabel === 'Done') {
+        this.hudNextStop.text = '';
+      } else {
+        this.hudNextStop.text = rawLabel.replace('Brooklyn Bridge', 'BK Bridge');
+        const nextIdx = rl.stops.findIndex(s => !s.collected);
+        this.hudNextStop.textFill.color = nextIdx >= 0 ? C.PIN[nextIdx] : C.HUD_TEXT;
+      }
+    }
     if (this.hudCaution) {
-      this.hudCaution.text = rl.rested || rl.hudCautionLabel;
+      const cautionText = rl.hudCautionLabel === 'Tour stop' ? '' : rl.hudCautionLabel;
+      this.hudCaution.text = rl.rested || cautionText;
     }
     if (this.hudState) {
       this.hudState.text = this.getFriendlyState();
@@ -789,7 +789,7 @@ export class BridgeRun extends BaseScriptComponent {
 
     // Progress ribbon: rebuild covered segment every 15 frames
     if (this.frameCount % 15 === 0 && this.ribbonDoneVis) {
-      const covIdx = Math.min(Math.floor(rl.distM / 24), WAYPOINTS.length - 2);
+      const covIdx = Math.min(Math.floor(rl.distM / 12), WAYPOINTS.length - 2);
       if (covIdx !== this.lastCoveredIdx) {
         this.lastCoveredIdx = covIdx;
         const data = buildRibbonVerts(this.waypointPts, covIdx);
@@ -801,13 +801,20 @@ export class BridgeRun extends BaseScriptComponent {
     if (this.btnPrimaryLabel) {
       this.btnPrimaryLabel.text = this.getPrimaryLabel();
       const vis = this.btnPrimary ? (this.btnPrimary.getComponent('RenderMeshVisual') as RenderMeshVisual | null) : null;
-      const dim = rl.state === RunState.RUN_FORWARD;
+      const isRunning = rl.state === RunState.RUN_FORWARD;
+      const isCollect = rl.state === RunState.STOP_PAUSED && rl.activeStopIdx >= 0 &&
+        !rl.stops[rl.activeStopIdx].collected;
       if (vis) {
-        vis.mainPassOverrides.baseColor = dim
-          ? new vec4(0.12, 0.14, 0.18, 0.4)
-          : new vec4(0.12, 0.14, 0.18, 0.80);
+        if (isCollect) {
+          const pulse = 0.5 + 0.5 * Math.sin(rl.simTime * Math.PI * 1.2);
+          vis.mainPassOverrides.baseColor = new vec4(0.00, 0.45, 0.50, 0.85 + 0.15 * pulse);
+        } else if (isRunning) {
+          vis.mainPassOverrides.baseColor = new vec4(0.12, 0.14, 0.18, 0.55);
+        } else {
+          vis.mainPassOverrides.baseColor = new vec4(0.12, 0.14, 0.18, 0.90);
+        }
       }
-      if (this.btnPrimaryLabel) this.btnPrimaryLabel.textFill.color = dim ? C.BTN_TEXT_DIM : C.BTN_LABEL;
+      if (this.btnPrimaryLabel) this.btnPrimaryLabel.textFill.color = isRunning ? C.BTN_TEXT_DIM : C.BTN_LABEL;
     }
     // Wait 60 s button: dimmed outside stops
     if (this.btnWait) {
@@ -853,7 +860,8 @@ export class BridgeRun extends BaseScriptComponent {
       if (this.stopIconText) this.stopIconText.text = '★';
       if (this.stopTokenObj) {
         const vis = this.stopTokenObj.getComponent('RenderMeshVisual') as RenderMeshVisual | null;
-        if (vis) vis.mainPassOverrides.baseColor = C.PIN_COLLECTED;
+        if (vis) vis.mainPassOverrides.baseColor = C.COIN;
+        this.stopTokenObj.getTransform().setLocalScale(new vec3(1, 1, 1));
       }
       return;
     }
@@ -863,7 +871,15 @@ export class BridgeRun extends BaseScriptComponent {
     if (!sInfo) return;
     if (this.stopTokenObj) {
       const vis = this.stopTokenObj.getComponent('RenderMeshVisual') as RenderMeshVisual | null;
-      if (vis) vis.mainPassOverrides.baseColor = C.COIN;
+      if (vis) vis.mainPassOverrides.baseColor = C.PIN[si];
+      // Pulse scale when uncollected
+      if (!rl.stops[si].collected) {
+        const pulse = 0.5 + 0.5 * Math.sin(rl.simTime * Math.PI * 1.2);
+        const ds = 1.0 + 0.08 * pulse;
+        this.stopTokenObj.getTransform().setLocalScale(new vec3(ds, ds, ds));
+      } else {
+        this.stopTokenObj.getTransform().setLocalScale(new vec3(1, 1, 1));
+      }
     }
 
     const shortTagNames = ['BK Bridge', 'DUMBO', 'Doyers St'];
@@ -890,19 +906,19 @@ export class BridgeRun extends BaseScriptComponent {
   }
 
   private getPillText(): string {
-    const d = this.runLogic.distM;
-    if (d >= 5832) return 'Finish at City Hall';
-    if (d >= 4800) return 'Into Chinatown';
-    if (d >= 2532) return 'Cross Manhattan Bridge';
-    if (d >= 1020) return 'Through DUMBO';
-    return 'Cross Brooklyn Bridge';
+    const rl = this.runLogic;
+    const stops = rl.stops;
+    if (!stops[0].collected) return 'Cross Brooklyn Bridge';
+    if (!stops[1].collected) return 'Toward DUMBO';
+    if (!stops[2].collected) return rl.distM >= 5540 ? 'Toward Doyers St' : 'Cross Manhattan Bridge';
+    return 'Finish at City Hall';
   }
 
   private getFriendlyState(): string {
     const rl = this.runLogic;
-    if (rl.state === RunState.RUN_COMPLETE) return 'Run complete!';
+    if (rl.state === RunState.RUN_COMPLETE) return '';
     if (rl.state === RunState.STOP_PAUSED && rl.activeStopIdx >= 0) return '';
-    if (rl.state === RunState.STOP_PAUSED && rl.activeCautionIdx >= 0) return rl.hudCautionLabel || '';
+    if (rl.state === RunState.STOP_PAUSED && rl.activeCautionIdx >= 0) return '';
     if (rl.state === RunState.RUN_FORWARD) {
       const near = this.getNearbyStop();
       if (near) return near;
