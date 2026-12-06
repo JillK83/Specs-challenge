@@ -60,8 +60,8 @@ Expected frame (what the preview should show):
 
 Map contents (children of `MapPivot`, local coords, slab top at y = 0):
 - **Route to map:** `x = slabX × 35`, `z = -slabZ × 35` (slabZ points away from the user, which is -Z). The route then spans about 35 × 24 cm, inside the 42 × 28 slab.
-- **Route ribbon:** 0.8 cm wide, at y +0.4 (y +1.0 on points tagged `bridge`). Build it with `MeshBuilder` as one quad strip from every 2nd point. Fallback: thin box segments.
-- **Coins:** 40 flat discs, 1.2 cm across, 0.3 thick, at y +0.8.
+- **Route ribbon:** 0.8 cm wide, at y +0.4 (y +1.0 on points tagged `bridge`). Build it with `MeshBuilder` as one quad strip from every 3rd point. Offset overlapping return-path segments 1 cm sideways. Fallback: thin box segments.
+- **Coins:** ~20 flat discs, 1.2 cm across, 0.3 thick, at y +0.8. Evenly spaced, each at least 2 cm from other coins and stop pins.
 - **Runner:** sphere 1.6 cm across, at y +1.2.
 - **Stop pins:** a 1.4 cm ball on a 0.3 cm stem, 3 cm tall along local +Y. Colors gold, teal, red. A check mark (or the ball turning green) after the token is collected.
 - **Pin labels:** `Brooklyn Bridge`, `DUMBO`, `Doyers St`, plus `Start` at point 0. Cap height 1.0. Offset 2 cm toward the slab center, so no label hangs off the edge. Give each label a local rotation of X = -55° so it faces the camera, not the sky.
@@ -179,7 +179,7 @@ If it still fails after pass 3, stop changing layout and report the layout lines
 - (i) Every in-lens string is 6 words or fewer.
 
 ## Done criteria (checked in the preview)
-1. On start, the preview shows the expected frame: the whole tilted map, the magenta route, 3 labeled pins, 40 coins, the runner at Start, the controls strip below the map, and the HUD at both upper corners. The layout report passes.
+1. On start, the preview shows the expected frame: the whole tilted map, the magenta route, 3 labeled pins, ~20 coins, the runner at Start, the controls strip below the map, and the HUD at both upper corners. The layout report passes.
 2. Clicking `Start run` moves the runner. Each coin it passes pops and adds 10 × the multiplier. The HUD updates `◎`, `Nx`, `★ 0/3` and `Next: Brooklyn Bridge`.
 3. At the stairs caution zone, the runner pauses, coins ahead dim, the HUD shows `Stairs · slow down`, and the multiplier holds. `Go` (or 3 s) resumes.
 4. At each pin, the StopPanel shows the token. `Collect` (button or token) shows the tag for 4 s, updates `★`, and raises the multiplier (1x → 2x → 3x, then holds). `Go` resumes, and the pin shows as collected.

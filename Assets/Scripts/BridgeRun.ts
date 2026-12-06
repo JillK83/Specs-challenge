@@ -13,13 +13,13 @@ const L = {
   MAP_TILT: 55 * (Math.PI / 180), // X-rotation in radians
   SLAB_W: 42, SLAB_D: 28, SLAB_T: 1,
   ROUTE_SCALE: 35,
-  COIN_Y: 0.8, COIN_R: 0.6, COIN_T: 0.3, // half-radius as box half-size
+  COIN_Y: 0.8, COIN_R: 0.5, COIN_T: 0.3,
   RUNNER_Y: 1.2, RUNNER_S: 0.8, // half-size
-  RIB_W: 0.4, // half-width of ribbon
+  RIB_W: 0.3,
   RIB_Y_LAND: 0.4, RIB_Y_BRIDGE: 1.0,
   PIN_BALL: 0.7, PIN_STEM_W: 0.15, PIN_H: 2.5,
   HUD_L_X: -31, HUD_L_Y: 8, HUD_L_Z: -120,
-  HUD_R_X: 31, HUD_R_Y: 8, HUD_R_Z: -120,
+  HUD_R_X: 25, HUD_R_Y: 8, HUD_R_Z: -120,
   STOP_X: 29, STOP_Y: 0, STOP_Z: -120,
   CTRL_Y: -13, CTRL_Z: -110,
   BTN_W: 8, BTN_H: 3, BTN_T: 0.4,
@@ -48,6 +48,7 @@ const C = {
   BTN_PRIMARY: c4(0.00, 0.45, 0.50),
   BTN_LABEL: c4(1, 1, 1),
   BTN_DIM: c4(0.3, 0.3, 0.3),
+  BTN_TEXT_DIM: c4(1, 1, 1, 0.45),
   SAFE: c4(1, 0, 1),
   TOKEN: [c4(0.95, 0.55, 0.00), c4(0.00, 0.62, 0.72), c4(0.85, 0.10, 0.10)] as vec4[],
 };
@@ -65,11 +66,11 @@ const TS = {
 const UI_STRINGS = [
   'Start run', 'Collect', 'Go', 'Running', 'Run again',
   'Next stop', 'Wait 60 s', 'Reset',
-  'Start', 'Brooklyn Bridge', 'DUMBO', 'Doyers St',
+  'Start', 'BK Bridge', 'DUMBO', 'Doyers St',
   'Stairs · slow down', 'Crossing · look up', 'Tour stop',
   'Done', 'Run complete', 'ROUTE: fallback used',
   'READY', 'RUN_FORWARD', 'STOP_PAUSED', 'RUN_COMPLETE',
-  'Brooklyn Bridge', 'opened 1883',
+  'BK Bridge', 'opened 1883',
   'DUMBO', 'factories to lofts',
   'Doyers Street', 'Nom Wah since 1920',
   'Rested · 1x', 'Rested · 2x', 'Rested · 3x',
@@ -145,29 +146,126 @@ function addBox(
   return obj;
 }
 
+// ─── disc mesh helper ─────────────────────────────────────────────────────
+function buildDisc(r: number, segments: number = 24): RenderMesh {
+  const mb = new MeshBuilder([{name: 'position', components: 3}]);
+  mb.topology = MeshTopology.Triangles;
+  mb.indexType = MeshIndexType.UInt16;
+  const verts: number[] = [0, 0, 0];
+  for (let i = 0; i < segments; i++) {
+    const a = (i / segments) * 2 * Math.PI;
+    verts.push(r * Math.cos(a), r * Math.sin(a), 0);
+  }
+  mb.appendVerticesInterleaved(verts);
+  const idx: number[] = [];
+  for (let i = 0; i < segments; i++) {
+    idx.push(0, 1 + i, 1 + (i + 1) % segments);
+  }
+  mb.appendIndices(idx);
+  mb.updateMesh();
+  return mb.getMesh();
+}
+
+function addDisc(
+  parent: SceneObject, name: string,
+  x: number, y: number, z: number,
+  r: number, color: vec4, renderOrder: number
+): SceneObject {
+  const obj = global.scene.createSceneObject(name);
+  obj.setParent(parent);
+  obj.getTransform().setLocalPosition(new vec3(x, y, z));
+  const vis = obj.createComponent('RenderMeshVisual') as RenderMeshVisual;
+  vis.mesh = buildDisc(r, 24);
+  const m = matFromVec(color.x + ',' + color.y + ',' + color.z, color);
+  if (m) vis.mainMaterial = m;
+  vis.setRenderOrder(renderOrder);
+  return obj;
+}
+
+// ─── flat slab disc helper (XZ plane, facing +Y) ──────────────────────────
+function buildDiscFlat(r: number, segments: number = 24): RenderMesh {
+  const mb = new MeshBuilder([{name: 'position', components: 3}]);
+  mb.topology = MeshTopology.Triangles;
+  mb.indexType = MeshIndexType.UInt16;
+  const verts: number[] = [0, 0, 0];
+  for (let i = 0; i < segments; i++) {
+    const a = (i / segments) * 2 * Math.PI;
+    verts.push(r * Math.cos(a), 0, r * Math.sin(a));
+  }
+  mb.appendVerticesInterleaved(verts);
+  const idx: number[] = [];
+  for (let i = 0; i < segments; i++) {
+    idx.push(0, 1 + i, 1 + (i + 1) % segments);
+  }
+  mb.appendIndices(idx);
+  mb.updateMesh();
+  return mb.getMesh();
+}
+
+function addDiscFlat(
+  parent: SceneObject, name: string,
+  x: number, y: number, z: number,
+  r: number, color: vec4, renderOrder: number
+): SceneObject {
+  const obj = global.scene.createSceneObject(name);
+  obj.setParent(parent);
+  obj.getTransform().setLocalPosition(new vec3(x, y, z));
+  const vis = obj.createComponent('RenderMeshVisual') as RenderMeshVisual;
+  vis.mesh = buildDiscFlat(r, 24);
+  const m = matFromVec(color.x + ',' + color.y + ',' + color.z, color);
+  if (m) vis.mainMaterial = m;
+  vis.setRenderOrder(renderOrder);
+  return obj;
+}
+
 // ─── route ribbon builder ─────────────────────────────────────────────────
 function buildRibbon(parent: SceneObject): void {
   const wps = WAYPOINTS;
+  const halfIdx = Math.floor(wps.length / 2);
+
+  // Pre-compute outbound slab positions for overlap detection (all waypoints, first half)
+  const outX: number[] = [];
+  const outZ: number[] = [];
+  for (let i = 0; i < halfIdx; i++) {
+    outX.push(wps[i].slabX * L.ROUTE_SCALE);
+    outZ.push(-wps[i].slabZ * L.ROUTE_SCALE);
+  }
+
   const normalVerts: number[] = [];
   const normalIdx: number[] = [];
   const bridgeVerts: number[] = [];
   const bridgeIdx: number[] = [];
 
-  for (let i = 0; i + 1 < wps.length; i += 2) {
-    const p0 = wps[i], p1 = wps[i + 1];
-    const x0 = p0.slabX * L.ROUTE_SCALE, z0 = -p0.slabZ * L.ROUTE_SCALE;
-    const x1 = p1.slabX * L.ROUTE_SCALE, z1 = -p1.slabZ * L.ROUTE_SCALE;
+  for (let i = 0; i + 3 < wps.length; i += 3) {
+    const p0 = wps[i], p1 = wps[i + 3];
+    let x0 = p0.slabX * L.ROUTE_SCALE, z0 = -p0.slabZ * L.ROUTE_SCALE;
+    let x1 = p1.slabX * L.ROUTE_SCALE, z1 = -p1.slabZ * L.ROUTE_SCALE;
     const y0 = p0.bridge ? L.RIB_Y_BRIDGE : L.RIB_Y_LAND;
     const y1 = p1.bridge ? L.RIB_Y_BRIDGE : L.RIB_Y_LAND;
     const dx = x1 - x0, dz = z1 - z0;
     const len = Math.sqrt(dx * dx + dz * dz);
     if (len < 0.001) continue;
-    const px = -dz / len * L.RIB_W, pz = dx / len * L.RIB_W;
+    const nx = -dz / len, nz = dx / len; // unit perpendicular
+    const px = nx * L.RIB_W, pz = nz * L.RIB_W;
+
+    // Offset return-path segments that overlap the outbound path
+    if (i >= halfIdx) {
+      const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
+      let overlaps = false;
+      for (let j = 0; j < outX.length; j++) {
+        const ddx = mx - outX[j], ddz = mz - outZ[j];
+        if (ddx * ddx + ddz * ddz < 4) { overlaps = true; break; }
+      }
+      if (overlaps) {
+        x0 += nx; z0 += nz;
+        x1 += nx; z1 += nz;
+      }
+    }
 
     const isBridge = p0.bridge || p1.bridge;
     const vArr = isBridge ? bridgeVerts : normalVerts;
     const iArr = isBridge ? bridgeIdx : normalIdx;
-    const base = vArr.length / 3; // vertices already flattened
+    const base = vArr.length / 3;
     vArr.push(
       x0 + px, y0, z0 + pz,
       x0 - px, y0, z0 - pz,
@@ -206,6 +304,35 @@ function buildRibbon(parent: SceneObject): void {
     if (m) vis.mainMaterial = m;
     vis.setRenderOrder(10);
   }
+
+  // Joint discs at every used waypoint — fill the gaps between segments
+  const JSEGS = 16;
+  const jVerts: number[] = [];
+  const jIdx: number[] = [];
+  for (let i = 0; i < wps.length; i += 3) {
+    const wp = wps[i];
+    const cx = wp.slabX * L.ROUTE_SCALE;
+    const cz = -wp.slabZ * L.ROUTE_SCALE;
+    const cy = wp.bridge ? L.RIB_Y_BRIDGE : L.RIB_Y_LAND;
+    const base = jVerts.length / 3;
+    jVerts.push(cx, cy, cz);
+    for (let s = 0; s < JSEGS; s++) {
+      const a = (s / JSEGS) * 2 * Math.PI;
+      jVerts.push(cx + L.RIB_W * Math.cos(a), cy, cz + L.RIB_W * Math.sin(a));
+    }
+    for (let s = 0; s < JSEGS; s++) {
+      jIdx.push(base, base + 1 + s, base + 1 + (s + 1) % JSEGS);
+    }
+  }
+  if (jVerts.length) {
+    const j = global.scene.createSceneObject('RibbonJoints');
+    j.setParent(parent);
+    const vis = j.createComponent('RenderMeshVisual') as RenderMeshVisual;
+    vis.mesh = makeMesh(jVerts, jIdx)!;
+    const m = mat('rib', C.RIB.x, C.RIB.y, C.RIB.z);
+    if (m) vis.mainMaterial = m;
+    vis.setRenderOrder(10);
+  }
 }
 
 // ─── text helper ──────────────────────────────────────────────────────────
@@ -239,6 +366,7 @@ export class BridgeRun extends BaseScriptComponent {
 
   private runnerObj: SceneObject | null = null;
   private coinObjs: SceneObject[] = [];
+  private coinLogicIdx: number[] = [];
   private pinBalls: SceneObject[] = [];
 
   private hudScore: Text | null = null;
@@ -350,8 +478,10 @@ export class BridgeRun extends BaseScriptComponent {
     // Stop pins
     this.buildPins(this.mapPivot);
 
-    // Start pin label
-    makeText(this.mapPivot, 'LblStart', 0, L.PIN_H + 0.5, 0,
+    // Start label next to route start position
+    const startX = WAYPOINTS[0].slabX * L.ROUTE_SCALE;
+    const startZ = -WAYPOINTS[0].slabZ * L.ROUTE_SCALE;
+    makeText(this.mapPivot, 'LblStart', startX + 1.5, L.PIN_H + 0.5, startZ,
       'Start', TS.MAP_LBL, C.MAP_TEXT, 30);
 
     // HUD
@@ -378,47 +508,66 @@ export class BridgeRun extends BaseScriptComponent {
 
   private buildCoins(parent: SceneObject): void {
     this.coinObjs = [];
-    for (let i = 0; i < COINS.length; i++) {
-      const c = COINS[i];
-      const x = c.slabX * L.ROUTE_SCALE;
-      const z = -c.slabZ * L.ROUTE_SCALE;
-      const obj = addBox(parent, 'Coin' + i,
-        x, L.COIN_Y, z,
-        L.COIN_R, L.COIN_T, L.COIN_R,
-        C.COIN, 20
+    this.coinLogicIdx = [];
+
+    // Compute stop pin positions in slab space for proximity filtering
+    const stopEvs = EVENTS.filter(e => e.type === 'stop');
+    const pinPos: Array<{x: number; z: number}> = stopEvs.map(ev => {
+      const rp = this.runLogic.interpolateRoute(ev.distM);
+      return {x: rp.slabX * L.ROUTE_SCALE, z: -rp.slabZ * L.ROUTE_SCALE};
+    });
+
+    // Pick up to 20 coins, each at least 2 cm from other selected coins and pins
+    const selected: number[] = [];
+    for (let i = 0; i < COINS.length && selected.length < 20; i++) {
+      const cx = COINS[i].slabX * L.ROUTE_SCALE;
+      const cz = -COINS[i].slabZ * L.ROUTE_SCALE;
+      let tooClose = false;
+      for (const j of selected) {
+        const dx = cx - COINS[j].slabX * L.ROUTE_SCALE;
+        const dz = cz - (-COINS[j].slabZ * L.ROUTE_SCALE);
+        if (dx * dx + dz * dz < 4) { tooClose = true; break; }
+      }
+      if (!tooClose) {
+        for (const pp of pinPos) {
+          const dx = cx - pp.x, dz = cz - pp.z;
+          if (dx * dx + dz * dz < 4) { tooClose = true; break; }
+        }
+      }
+      if (tooClose) continue;
+      selected.push(i);
+      const obj = addDisc(parent, 'Coin' + i,
+        cx, L.COIN_Y, cz,
+        L.COIN_R, C.COIN, 20
+      );
+      // Counter-rotate to cancel slab tilt so the disc faces the camera
+      obj.getTransform().setLocalRotation(
+        quat.fromEulerVec(new vec3(-L.MAP_TILT, 0, 0))
       );
       this.coinObjs.push(obj);
+      this.coinLogicIdx.push(i);
     }
   }
 
   private buildPins(parent: SceneObject): void {
     this.pinBalls = [];
     const stopEvents = EVENTS.filter(e => e.type === 'stop');
-    const labels = ['Brooklyn Bridge', 'DUMBO', 'Doyers St'];
+    const labels = ['BK Bridge', 'DUMBO', 'Doyers St'];
     for (let i = 0; i < stopEvents.length; i++) {
       const ev = stopEvents[i];
       const rp = this.runLogic.interpolateRoute(ev.distM);
       const x = rp.slabX * L.ROUTE_SCALE;
       const z = -rp.slabZ * L.ROUTE_SCALE;
 
-      // Stem
-      addBox(parent, 'PinStem' + i,
-        x, L.PIN_H / 2, z,
-        0.15, L.PIN_H / 2, 0.15,
-        C.MAP_TEXT, 20
+      // Flat disc marker (no stem)
+      const marker = addDiscFlat(parent, 'PinMarker' + i,
+        x, 0.5, z, 1.0, C.PIN[i], 20
       );
+      this.pinBalls.push(marker);
 
-      // Ball
-      const ball = addBox(parent, 'PinBall' + i,
-        x, L.PIN_H, z,
-        L.PIN_BALL, L.PIN_BALL, L.PIN_BALL,
-        C.PIN[i], 20
-      );
-      this.pinBalls.push(ball);
-
-      // Label (shifted toward slab center to avoid edge hang)
+      // Label above marker, camera-facing
       const lx = x > 0 ? x - 2 : x + 2;
-      const lbl = makeText(parent, 'PinLbl' + i, lx, L.PIN_H + 1.5, z,
+      const lbl = makeText(parent, 'PinLbl' + i, lx, 3.0, z,
         labels[i], TS.MAP_LBL, C.MAP_TEXT, 30);
       lbl.getSceneObject().getTransform().setLocalRotation(
         quat.fromEulerVec(new vec3(-L.MAP_TILT + Math.PI, 0, 0))
@@ -433,7 +582,7 @@ export class BridgeRun extends BaseScriptComponent {
     this.hudStops = makeText(root, 'HudStops', lx, ly - 4.4, lz, '★ 0/3', TS.HUD, C.HUD_TEXT, 30);
 
     const rx = L.HUD_R_X, ry = L.HUD_R_Y, rz = L.HUD_R_Z;
-    this.hudNextStop = makeText(root, 'HudNext', rx, ry, rz, 'Next: Brooklyn Bridge', TS.HUD, C.HUD_TEXT, 30);
+    this.hudNextStop = makeText(root, 'HudNext', rx, ry, rz, 'Next: BK Bridge', TS.HUD, C.HUD_TEXT, 30);
     this.hudCaution = makeText(root, 'HudCaution', rx, ry - 2.2, rz, '', TS.HUD, C.HUD_TEXT, 30);
     this.hudState = makeText(root, 'HudState', rx, ry - 4.4, rz, 'READY', TS.HUD_STATE, C.STATE_TEXT, 30);
   }
@@ -503,10 +652,8 @@ export class BridgeRun extends BaseScriptComponent {
     this.stopPanelRoot.enabled = false;
     this.stopPanelRoot.getTransform().setLocalScale(new vec3(0, 0, 0));
 
-    // Token disc (pinchable) — 8×8 cm face-on square, 1 cm deep
-    this.stopTokenObj = addBox(this.stopPanelRoot, 'Token',
-      0, 0, 0, 4, 4, 0.5, C.TOKEN[0], 20
-    );
+    // Token disc (pinchable) — gold circle, 4 cm radius, faces +Z toward camera
+    this.stopTokenObj = addDisc(this.stopPanelRoot, 'Token', 0, 0, 0, 4, C.COIN, 20);
     const col = this.stopTokenObj.createComponent('ColliderComponent') as ColliderComponent;
     const shape = Shape.createBoxShape();
     shape.size = new vec3(8, 8, 1);
@@ -514,9 +661,9 @@ export class BridgeRun extends BaseScriptComponent {
     const ia = this.stopTokenObj.createComponent(Interactable.getTypeName()) as Interactable;
     ia.onTriggerEnd.add(() => this.runLogic.collectToken());
 
-    // Tag lines sit below the token
-    this.stopTag1 = makeText(this.stopPanelRoot, 'Tag1', 0, -5.5, 0, '', TS.TAG, C.HUD_TEXT, 30);
-    this.stopTag2 = makeText(this.stopPanelRoot, 'Tag2', 0, -7.5, 0, '', TS.TAG, C.STATE_TEXT, 30);
+    // Tag lines sit below the disc (disc radius = 4 cm, bottom edge at y=-4)
+    this.stopTag1 = makeText(this.stopPanelRoot, 'Tag1', 0, -6, 0, '', TS.TAG, C.HUD_TEXT, 30);
+    this.stopTag2 = makeText(this.stopPanelRoot, 'Tag2', 0, -8, 0, '', TS.TAG, C.STATE_TEXT, 30);
   }
 
   // ── view update ───────────────────────────────────────────────────────────
@@ -533,23 +680,22 @@ export class BridgeRun extends BaseScriptComponent {
       this.runnerObj.getTransform().setLocalPosition(new vec3(x, L.RUNNER_Y, z));
     }
 
-    // Coins
+    // Coins (only the ~20 displayed coins; coinLogicIdx maps to rl.coins)
     for (let i = 0; i < this.coinObjs.length; i++) {
       const co = this.coinObjs[i];
-      const cs = rl.coins[i];
+      const li = this.coinLogicIdx[i];
+      const cs = rl.coins[li];
       if (!cs.collected) {
         co.enabled = true;
         co.getTransform().setLocalScale(new vec3(1, 1, 1));
-        // Dim coins ahead of active caution
         const vis = co.getComponent('RenderMeshVisual') as RenderMeshVisual | null;
         if (vis) {
           const dimmed = rl.activeCautionIdx >= 0 &&
-            COINS[i].distM > rl.getCautionEndDist();
+            COINS[li].distM > rl.getCautionEndDist();
           vis.mainPassOverrides.baseColor = dimmed
             ? new vec4(C.COIN.x * 0.3, C.COIN.y * 0.3, C.COIN.z * 0.3, 1)
             : C.COIN;
         }
-        // Pop scale
         if (cs.popping) {
           const s = 1 + (1 - cs.popTimer / 0.3) * 0.5;
           co.getTransform().setLocalScale(new vec3(s, s, s));
@@ -575,12 +721,14 @@ export class BridgeRun extends BaseScriptComponent {
     if (this.hudStops) this.hudStops.text = '★ ' + rl.stopsCollected + '/3';
 
     // HUD right
-    if (this.hudNextStop) this.hudNextStop.text = rl.nextStopLabel;
+    if (this.hudNextStop) this.hudNextStop.text = rl.nextStopLabel.replace('Brooklyn Bridge', 'BK Bridge');
     if (this.hudCaution) {
       this.hudCaution.text = rl.rested || rl.hudCautionLabel;
     }
     if (this.hudState) {
-      this.hudState.text = rl.warningMsg || rl.state;
+      this.hudState.text = rl.state === RunState.STOP_PAUSED
+        ? (rl.warningMsg || '')
+        : (rl.warningMsg || rl.state);
     }
 
     // Primary button label
@@ -592,7 +740,7 @@ export class BridgeRun extends BaseScriptComponent {
       if (vis) {
         vis.mainPassOverrides.baseColor = dim ? C.BTN_DIM : C.BTN_PRIMARY;
       }
-      if (this.btnPrimaryLabel) this.btnPrimaryLabel.textFill.color = dim ? C.BTN_DIM : C.BTN_LABEL;
+      if (this.btnPrimaryLabel) this.btnPrimaryLabel.textFill.color = dim ? C.BTN_TEXT_DIM : C.BTN_LABEL;
     }
     // Wait 60 s button: dimmed outside stops
     if (this.btnWait) {
@@ -600,7 +748,7 @@ export class BridgeRun extends BaseScriptComponent {
       const enabled = rl.state === RunState.STOP_PAUSED && rl.activeStopIdx >= 0 &&
         !rl.stops[rl.activeStopIdx].waitApplied;
       if (vis) vis.mainPassOverrides.baseColor = enabled ? C.BTN_FILL : C.BTN_DIM;
-      if (this.btnWaitLabel) this.btnWaitLabel.textFill.color = enabled ? C.BTN_LABEL : C.BTN_DIM;
+      if (this.btnWaitLabel) this.btnWaitLabel.textFill.color = enabled ? C.BTN_LABEL : C.BTN_TEXT_DIM;
     }
 
     // Stop panel
@@ -648,7 +796,7 @@ export class BridgeRun extends BaseScriptComponent {
     if (!sInfo) return;
     if (this.stopTokenObj) {
       const vis = this.stopTokenObj.getComponent('RenderMeshVisual') as RenderMeshVisual | null;
-      if (vis) vis.mainPassOverrides.baseColor = sInfo.tokenColor as unknown as vec4 ?? C.TOKEN[si];
+      if (vis) vis.mainPassOverrides.baseColor = C.COIN;
     }
 
     const s = rl.stops[si];
