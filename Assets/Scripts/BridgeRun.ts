@@ -1,12 +1,13 @@
 import {Interactable} from 'SpectaclesInteractionKit.lspkg/Components/Interaction/Interactable/Interactable';
 import {RunLogic, RunState, RUNNER_SPEED} from './RunLogic';
-import {EVENTS, STOPS, WAYPOINTS, COINS} from './RouteData';
+import {EVENTS, STOPS, WAYPOINTS, COINS, ROUTE_LENGTH_M} from './RouteData';
 
 // ─── build flags ───────────────────────────────────────────────────────────
 const SELF_TEST = true;
 const SHOW_SAFE_FRAME = true;
 const HEAD_LOCK = false;
 const SHOW_DEMO_CONTROLS = true; // show Next stop / Wait 60 s / Reset pills
+const TOTAL_MI = (ROUTE_LENGTH_M / 1609.34).toFixed(1);
 
 // ─── layout (all in LayoutRoot space, cm) ──────────────────────────────────
 const L = {
@@ -24,8 +25,8 @@ const L = {
   STOP_X: 18, STOP_Y: 0.5, STOP_Z: -118,
   CTRL_Y: -13.5, CTRL_Z: -110,
   BTN_W: 10, BTN_H: 3, BTN_T: 0.4,
-  PRIMARY_X: -9,
-  SEC_XS: [3, 12, 20] as number[],
+  PRIMARY_X: -14,
+  SEC_XS: [-3, 5, 13] as number[],
   SEC_W: 6, SEC_H: 2.5,
   SAFE_W: 87.4, SAFE_H: 33.8,
   PILL_Y: 6.8,
@@ -72,9 +73,10 @@ const UI_STRINGS = [
   'Start run', 'Collect', 'Go', 'Running', 'Run again',
   'Next stop', 'Wait 60 s', 'Reset',
   'Start', 'BK Bridge', 'DUMBO', 'Doyers St',
-  'Stairs · slow down', 'Crossing · look up', 'Tour stop',
+  'Stairs · slow down', 'Crossing · look up',
   'Done', 'Run complete', 'Run complete!', 'ROUTE: fallback used',
-  'Head toward BK Bridge', 'Toward DUMBO', 'Toward Doyers St', 'Finish at Doyers St',
+  'Cross Brooklyn Bridge', 'Through DUMBO', 'Cross Manhattan Bridge', 'Into Chinatown',
+  'Finish at Doyers St',
   'Near: BK Bridge', 'Near: DUMBO', 'Near: Doyers St',
   'BK Bridge', 'opened 1883',
   'DUMBO', 'factories to lofts',
@@ -236,70 +238,82 @@ function addDiscFlat(
 }
 
 // ─── route ribbon builder ─────────────────────────────────────────────────
-function buildRibbon(parent: SceneObject): void {
+function buildRibbonVerts(outX: number[], outZ: number[], toIdx: number):
+    {verts: number[], idx: number[]} {
   const wps = WAYPOINTS;
   const halfIdx = Math.floor(wps.length / 2);
-
-  // Pre-compute outbound positions for return-path overlap detection
-  const outX: number[] = [];
-  const outZ: number[] = [];
-  for (let i = 0; i < halfIdx; i++) {
-    outX.push(wps[i].slabX * L.ROUTE_SCALE);
-    outZ.push(-wps[i].slabZ * L.ROUTE_SCALE);
-  }
-
-  const allVerts: number[] = [];
-  const allIdx: number[] = [];
-
-  for (let i = 0; i + 3 < wps.length; i += 3) {
-    const p0 = wps[i], p1 = wps[i + 3];
+  const verts: number[] = [];
+  const idx: number[] = [];
+  for (let i = 0; i < toIdx && i + 1 < wps.length; i++) {
+    const p0 = wps[i], p1 = wps[i + 1];
     let x0 = p0.slabX * L.ROUTE_SCALE, z0 = -p0.slabZ * L.ROUTE_SCALE;
     let x1 = p1.slabX * L.ROUTE_SCALE, z1 = -p1.slabZ * L.ROUTE_SCALE;
     const dx = x1 - x0, dz = z1 - z0;
     const len = Math.sqrt(dx * dx + dz * dz);
     if (len < 0.001) continue;
     const nx = -dz / len, nz = dx / len;
-    const px = nx * L.RIB_W, pz = nz * L.RIB_W;
-
-    // Push return-path segments 2.5 cm sideways where they overlap the outbound path
     if (i >= halfIdx) {
       const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
-      let overlaps = false;
       for (let j = 0; j < outX.length; j++) {
         const ddx = mx - outX[j], ddz = mz - outZ[j];
-        if (ddx * ddx + ddz * ddz < 4) { overlaps = true; break; }
-      }
-      if (overlaps) {
-        x0 += nx * 2.5; z0 += nz * 2.5;
-        x1 += nx * 2.5; z1 += nz * 2.5;
+        if (ddx * ddx + ddz * ddz < 4) {
+          x0 += nx * 2.5; z0 += nz * 2.5; x1 += nx * 2.5; z1 += nz * 2.5;
+          break;
+        }
       }
     }
+    const px = nx * L.RIB_W, pz = nz * L.RIB_W;
+    const base = verts.length / 3;
+    verts.push(x0+px, L.RIB_Y_LAND, z0+pz, x0-px, L.RIB_Y_LAND, z0-pz,
+               x1+px, L.RIB_Y_LAND, z1+pz, x1-px, L.RIB_Y_LAND, z1-pz);
+    idx.push(base, base+1, base+2, base+1, base+3, base+2);
+  }
+  return {verts, idx};
+}
 
-    const base = allVerts.length / 3;
-    allVerts.push(
-      x0 + px, L.RIB_Y_LAND, z0 + pz,
-      x0 - px, L.RIB_Y_LAND, z0 - pz,
-      x1 + px, L.RIB_Y_LAND, z1 + pz,
-      x1 - px, L.RIB_Y_LAND, z1 - pz,
-    );
-    allIdx.push(base, base+1, base+2, base+1, base+3, base+2);
+function meshFromVerts(verts: number[], idx: number[]): RenderMesh {
+  const mb = new MeshBuilder([{name: 'position', components: 3}]);
+  mb.topology = MeshTopology.Triangles;
+  mb.indexType = MeshIndexType.UInt16;
+  if (verts.length === 0) {
+    mb.appendVerticesInterleaved([0,0,0, 0,0,0, 0,0,0]);
+    mb.appendIndices([0,1,2]);
+  } else {
+    mb.appendVerticesInterleaved(verts);
+    mb.appendIndices(idx);
+  }
+  mb.updateMesh();
+  return mb.getMesh();
+}
+
+function buildRibbon(parent: SceneObject, outX: number[], outZ: number[]): RenderMeshVisual {
+  const wps = WAYPOINTS;
+  const halfIdx = Math.floor(wps.length / 2);
+  for (let i = 0; i < halfIdx; i++) {
+    outX.push(wps[i].slabX * L.ROUTE_SCALE);
+    outZ.push(-wps[i].slabZ * L.ROUTE_SCALE);
   }
 
-  if (allVerts.length) {
-    const mb = new MeshBuilder([{name: 'position', components: 3}]);
-    mb.topology = MeshTopology.Triangles;
-    mb.indexType = MeshIndexType.UInt16;
-    mb.appendVerticesInterleaved(allVerts);
-    mb.appendIndices(allIdx);
-    mb.updateMesh();
-    const rib = global.scene.createSceneObject('Ribbon');
-    rib.setParent(parent);
-    const vis = rib.createComponent('RenderMeshVisual') as RenderMeshVisual;
-    vis.mesh = mb.getMesh();
-    const m = mat('rib', C.RIB.x, C.RIB.y, C.RIB.z);
-    if (m) vis.mainMaterial = m;
-    vis.setRenderOrder(10);
-  }
+  // Remaining ribbon (full route) at 40 % opacity
+  const remData = buildRibbonVerts(outX, outZ, wps.length - 1);
+  const remObj = global.scene.createSceneObject('RibbonRem');
+  remObj.setParent(parent);
+  const remVis = remObj.createComponent('RenderMeshVisual') as RenderMeshVisual;
+  remVis.mesh = meshFromVerts(remData.verts, remData.idx);
+  const remMat = matAlpha(new vec4(C.RIB.x, C.RIB.y, C.RIB.z, 0.4));
+  if (remMat) remVis.mainMaterial = remMat;
+  remVis.setRenderOrder(10);
+
+  // Done ribbon (initially empty) at full opacity — mesh is replaced per-frame
+  const doneObj = global.scene.createSceneObject('RibbonDone');
+  doneObj.setParent(parent);
+  const doneVis = doneObj.createComponent('RenderMeshVisual') as RenderMeshVisual;
+  doneVis.mesh = meshFromVerts([], []);
+  const doneMat = mat('rib', C.RIB.x, C.RIB.y, C.RIB.z);
+  if (doneMat) doneVis.mainMaterial = doneMat;
+  doneVis.setRenderOrder(11);
+
+  return doneVis;
 }
 
 // ─── text helper ──────────────────────────────────────────────────────────
@@ -349,6 +363,11 @@ export class BridgeRun extends BaseScriptComponent {
   private stopTag2: Text | null = null;
   private stopIconText: Text | null = null;
   private pillText: Text | null = null;
+  private hudDist: Text | null = null;
+  private ribbonDoneVis: RenderMeshVisual | null = null;
+  private outboundX: number[] = [];
+  private outboundZ: number[] = [];
+  private lastCoveredIdx = -1;
 
   private btnPrimary: SceneObject | null = null;
   private btnPrimaryLabel: Text | null = null;
@@ -431,8 +450,8 @@ export class BridgeRun extends BaseScriptComponent {
       C.RIVER, 1
     ).getTransform().setLocalScale(new vec3(0, 0, 0));
 
-    // Route ribbon
-    buildRibbon(this.mapPivot);
+    // Route ribbon (remaining dim + done bright, done rebuilt in updateView)
+    this.ribbonDoneVis = buildRibbon(this.mapPivot, this.outboundX, this.outboundZ);
 
     // Coins
     this.buildCoins(this.mapPivot);
@@ -446,6 +465,34 @@ export class BridgeRun extends BaseScriptComponent {
 
     // Stop pins
     this.buildPins(this.mapPivot);
+
+    // Finish flag at Doyers St (stop 2, distM = 5832 m)
+    const stopEvs = EVENTS.filter(e => e.type === 'stop');
+    const finRp = this.runLogic.interpolateRoute(stopEvs[2].distM);
+    const finX = finRp.slabX * L.ROUTE_SCALE, finZ = -finRp.slabZ * L.ROUTE_SCALE;
+    const finFlag = global.scene.createSceneObject('FinishFlag');
+    finFlag.setParent(this.mapPivot);
+    finFlag.getTransform().setLocalPosition(new vec3(finX, 1.5, finZ));
+    finFlag.getTransform().setLocalRotation(quat.fromEulerVec(new vec3(-L.MAP_TILT, 0, 0)));
+    const cs = 0.3; // half-cell size
+    addBox(finFlag, 'FC1', -cs,  cs, 0, cs, cs, 0.05, c4(0.05, 0.05, 0.05), 22);
+    addBox(finFlag, 'FC2',  cs,  cs, 0, cs, cs, 0.05, C.WHITE, 22);
+    addBox(finFlag, 'FC3', -cs, -cs, 0, cs, cs, 0.05, C.WHITE, 22);
+    addBox(finFlag, 'FC4',  cs, -cs, 0, cs, cs, 0.05, c4(0.05, 0.05, 0.05), 22);
+    addBox(finFlag, 'FPole', 0, -1.2, 0, 0.07, 1.0, 0.07, c4(0.8, 0.8, 0.8), 22);
+    const finLbl = makeText(this.mapPivot, 'FinLbl', finX, 3.0, finZ,
+      'Finish', TS.MAP_LBL, C.MAP_TEXT, 30);
+    finLbl.getSceneObject().getTransform().setLocalRotation(
+      quat.fromEulerVec(new vec3(-L.MAP_TILT + Math.PI, 0, 0)));
+
+    // Mile tick marks (small white discs, camera-facing)
+    for (let mi = 1; mi * 1609.34 < ROUTE_LENGTH_M; mi++) {
+      const rp = this.runLogic.interpolateRoute(mi * 1609.34);
+      const tk = addDisc(this.mapPivot, 'MiTick' + mi,
+        rp.slabX * L.ROUTE_SCALE, L.RIB_Y_LAND + 0.05, -rp.slabZ * L.ROUTE_SCALE,
+        0.22, C.WHITE, 15);
+      tk.getTransform().setLocalRotation(quat.fromEulerVec(new vec3(-L.MAP_TILT, 0, 0)));
+    }
 
     // Start label next to route start position
     const startX = WAYPOINTS[0].slabX * L.ROUTE_SCALE;
@@ -531,9 +578,9 @@ export class BridgeRun extends BaseScriptComponent {
       const x = rp.slabX * L.ROUTE_SCALE;
       const z = -rp.slabZ * L.ROUTE_SCALE;
 
-      // Flat disc marker (no stem)
+      // Flat disc marker snapped onto the route ribbon
       const marker = addDiscFlat(parent, 'PinMarker' + i,
-        x, 0.5, z, 0.5, C.PIN[i], 20
+        x, L.RIB_Y_LAND + 0.05, z, 0.5, C.PIN[i], 20
       );
       this.pinBalls.push(marker);
 
@@ -552,6 +599,7 @@ export class BridgeRun extends BaseScriptComponent {
     this.hudScore = makeText(root, 'HudScore', lx, ly, lz, '◎ 0', TS.HUD, C.HUD_TEXT, 30);
     this.hudMult = makeText(root, 'HudMult', lx, ly - 2.2, lz, '1x', TS.HUD, C.HUD_TEXT, 30);
     this.hudStops = makeText(root, 'HudStops', lx, ly - 4.4, lz, '★ 0/3', TS.HUD, C.HUD_TEXT, 30);
+    this.hudDist = makeText(root, 'HudDist', lx, ly - 6.6, lz, '0.0 / ' + TOTAL_MI + ' mi', TS.HUD_STATE, C.HUD_TEXT, 30);
 
     const rx = L.HUD_R_X, ry = L.HUD_R_Y, rz = L.HUD_R_Z;
     this.hudNextStop = makeText(root, 'HudNext', rx, ry, rz, 'Next: BK Bridge', TS.HUD, C.HUD_TEXT, 30);
@@ -634,21 +682,22 @@ export class BridgeRun extends BaseScriptComponent {
     this.stopPanelRoot.enabled = false;
     this.stopPanelRoot.getTransform().setLocalScale(new vec3(0, 0, 0));
 
-    // Token disc (pinchable) — gold circle, 4 cm radius, faces +Z toward camera
-    this.stopTokenObj = addDisc(this.stopPanelRoot, 'Token', 0, 0, 0, 4, C.COIN, 20);
+    // Token disc — 60 % of original radius, shifted 1.5 cm down
+    const DISC_Y = -1.5;
+    this.stopTokenObj = addDisc(this.stopPanelRoot, 'Token', 0, DISC_Y, 0, 2.4, C.COIN, 20);
     const col = this.stopTokenObj.createComponent('ColliderComponent') as ColliderComponent;
     const shape = Shape.createBoxShape();
-    shape.size = new vec3(8, 8, 1);
+    shape.size = new vec3(5, 5, 1);
     col.shape = shape;
     const ia = this.stopTokenObj.createComponent(Interactable.getTypeName()) as Interactable;
     ia.onTriggerEnd.add(() => this.runLogic.collectToken());
 
-    // Tag lines sit below the disc (disc radius = 4 cm, bottom edge at y=-4)
-    this.stopTag1 = makeText(this.stopPanelRoot, 'Tag1', 0, -6, 0, '', TS.TAG, C.HUD_TEXT, 30);
-    this.stopTag2 = makeText(this.stopPanelRoot, 'Tag2', 0, -8, 0, '', TS.TAG, C.HUD_TEXT, 30);
+    // Tag lines ≥1 cm below disc bottom (disc bottom at DISC_Y - 2.4 = -3.9)
+    this.stopTag1 = makeText(this.stopPanelRoot, 'Tag1', 0, -5.2, 0, '', TS.TAG, C.HUD_TEXT, 30);
+    this.stopTag2 = makeText(this.stopPanelRoot, 'Tag2', 0, -7.1, 0, '', TS.TAG, C.HUD_TEXT, 30);
 
     // Icon text 1 cm in front of the disc
-    this.stopIconText = makeText(this.stopPanelRoot, 'TokenIcon', 0, 0, 1, '', TS.HUD, C.HUD_TEXT, 25);
+    this.stopIconText = makeText(this.stopPanelRoot, 'TokenIcon', 0, DISC_Y, 1, '', TS.HUD, C.HUD_TEXT, 25);
   }
 
   // ── view update ───────────────────────────────────────────────────────────
@@ -715,6 +764,21 @@ export class BridgeRun extends BaseScriptComponent {
     }
     if (this.pillText) {
       this.pillText.text = this.getPillText();
+    }
+
+    // Distance HUD
+    if (this.hudDist) {
+      this.hudDist.text = (rl.distM / 1609.34).toFixed(1) + ' / ' + TOTAL_MI + ' mi';
+    }
+
+    // Progress ribbon: rebuild covered segment every 15 frames
+    if (this.frameCount % 15 === 0 && this.ribbonDoneVis) {
+      const covIdx = Math.min(Math.floor(rl.distM / 24), WAYPOINTS.length - 2);
+      if (covIdx !== this.lastCoveredIdx) {
+        this.lastCoveredIdx = covIdx;
+        const data = buildRibbonVerts(this.outboundX, this.outboundZ, covIdx);
+        this.ribbonDoneVis.mesh = meshFromVerts(data.verts, data.idx);
+      }
     }
 
     // Primary button label
@@ -810,13 +874,12 @@ export class BridgeRun extends BaseScriptComponent {
   }
 
   private getPillText(): string {
-    const rl = this.runLogic;
-    if (rl.state === RunState.RUN_COMPLETE) return 'Finish at Doyers St';
-    const label = rl.nextStopLabel;
-    if (label.indexOf('BK Bridge') >= 0 || label.indexOf('Brooklyn') >= 0) return 'Head toward BK Bridge';
-    if (label.indexOf('DUMBO') >= 0) return 'Toward DUMBO';
-    if (label.indexOf('Doyers') >= 0) return 'Toward Doyers St';
-    return 'Head toward BK Bridge';
+    const d = this.runLogic.distM;
+    if (d >= 5832) return 'Finish at Doyers St';
+    if (d >= 4800) return 'Into Chinatown';
+    if (d >= 2532) return 'Cross Manhattan Bridge';
+    if (d >= 1020) return 'Through DUMBO';
+    return 'Cross Brooklyn Bridge';
   }
 
   private getFriendlyState(): string {
