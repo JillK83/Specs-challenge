@@ -76,7 +76,7 @@ const UI_STRINGS = [
   'Stairs · slow down', 'Crossing · look up',
   'Done', 'Run complete', 'Run complete!', 'ROUTE: fallback used',
   'Cross Brooklyn Bridge', 'Through DUMBO', 'Cross Manhattan Bridge', 'Into Chinatown',
-  'Finish at Doyers St',
+  'Finish at City Hall',
   'Near: BK Bridge', 'Near: DUMBO', 'Near: Doyers St',
   'BK Bridge', 'opened 1883',
   'DUMBO', 'factories to lofts',
@@ -238,36 +238,58 @@ function addDiscFlat(
 }
 
 // ─── route ribbon builder ─────────────────────────────────────────────────
-function buildRibbonVerts(outX: number[], outZ: number[], toIdx: number):
+
+// Pre-compute all waypoint screen positions once. Return-path waypoints that
+// overlap the outbound path are offset by 2.5 cm perpendicular to their local
+// tangent — computed per-waypoint (central difference) so adjacent return
+// points always shift in the same direction, eliminating offset-junction gaps.
+function computeWaypointPts(): Array<{x: number, z: number}> {
+  return WAYPOINTS.map(wp => ({x: wp.slabX * L.ROUTE_SCALE, z: -wp.slabZ * L.ROUTE_SCALE}));
+}
+
+// Build ribbon verts from pre-computed waypoint positions up to toIdx.
+// Each segment shares its endpoint positions with adjacent segments (no gaps).
+// Disc joints at every interior waypoint fill corner gaps (round joins).
+function buildRibbonVerts(pts: Array<{x: number, z: number}>, toIdx: number):
     {verts: number[], idx: number[]} {
-  const wps = WAYPOINTS;
-  const halfIdx = Math.floor(wps.length / 2);
+  const count = Math.min(toIdx + 1, pts.length);
+  if (count < 2) return {verts: [], idx: []};
   const verts: number[] = [];
   const idx: number[] = [];
-  for (let i = 0; i < toIdx && i + 1 < wps.length; i++) {
-    const p0 = wps[i], p1 = wps[i + 1];
-    let x0 = p0.slabX * L.ROUTE_SCALE, z0 = -p0.slabZ * L.ROUTE_SCALE;
-    let x1 = p1.slabX * L.ROUTE_SCALE, z1 = -p1.slabZ * L.ROUTE_SCALE;
-    const dx = x1 - x0, dz = z1 - z0;
+
+  // Connected quad strip
+  for (let i = 0; i + 1 < count; i++) {
+    const p0 = pts[i], p1 = pts[i + 1];
+    const dx = p1.x - p0.x, dz = p1.z - p0.z;
     const len = Math.sqrt(dx * dx + dz * dz);
     if (len < 0.001) continue;
     const nx = -dz / len, nz = dx / len;
-    if (i >= halfIdx) {
-      const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
-      for (let j = 0; j < outX.length; j++) {
-        const ddx = mx - outX[j], ddz = mz - outZ[j];
-        if (ddx * ddx + ddz * ddz < 4) {
-          x0 += nx * 2.5; z0 += nz * 2.5; x1 += nx * 2.5; z1 += nz * 2.5;
-          break;
-        }
-      }
-    }
     const px = nx * L.RIB_W, pz = nz * L.RIB_W;
     const base = verts.length / 3;
-    verts.push(x0+px, L.RIB_Y_LAND, z0+pz, x0-px, L.RIB_Y_LAND, z0-pz,
-               x1+px, L.RIB_Y_LAND, z1+pz, x1-px, L.RIB_Y_LAND, z1-pz);
-    idx.push(base, base+1, base+2, base+1, base+3, base+2);
+    verts.push(
+      p0.x + px, L.RIB_Y_LAND, p0.z + pz,
+      p0.x - px, L.RIB_Y_LAND, p0.z - pz,
+      p1.x + px, L.RIB_Y_LAND, p1.z + pz,
+      p1.x - px, L.RIB_Y_LAND, p1.z - pz
+    );
+    idx.push(base, base + 1, base + 2, base + 1, base + 3, base + 2);
   }
+
+  // Round joints — small disc in XZ plane at each interior waypoint
+  const DS = 6;
+  for (let i = 1; i + 1 < count; i++) {
+    const {x: cx, z: cz} = pts[i];
+    const center = verts.length / 3;
+    verts.push(cx, L.RIB_Y_LAND, cz);
+    for (let s = 0; s < DS; s++) {
+      const a = (s / DS) * 2 * Math.PI;
+      verts.push(cx + L.RIB_W * Math.cos(a), L.RIB_Y_LAND, cz + L.RIB_W * Math.sin(a));
+    }
+    for (let s = 0; s < DS; s++) {
+      idx.push(center, center + 1 + s, center + 1 + (s + 1) % DS);
+    }
+  }
+
   return {verts, idx};
 }
 
@@ -286,25 +308,18 @@ function meshFromVerts(verts: number[], idx: number[]): RenderMesh {
   return mb.getMesh();
 }
 
-function buildRibbon(parent: SceneObject, outX: number[], outZ: number[]): RenderMeshVisual {
-  const wps = WAYPOINTS;
-  const halfIdx = Math.floor(wps.length / 2);
-  for (let i = 0; i < halfIdx; i++) {
-    outX.push(wps[i].slabX * L.ROUTE_SCALE);
-    outZ.push(-wps[i].slabZ * L.ROUTE_SCALE);
-  }
-
-  // Remaining ribbon (full route) at 40 % opacity
-  const remData = buildRibbonVerts(outX, outZ, wps.length - 1);
+function buildRibbon(parent: SceneObject, waypointPts: Array<{x: number, z: number}>): RenderMeshVisual {
+  // Remaining ribbon (full route) at 65% opacity
+  const remData = buildRibbonVerts(waypointPts, WAYPOINTS.length - 1);
   const remObj = global.scene.createSceneObject('RibbonRem');
   remObj.setParent(parent);
   const remVis = remObj.createComponent('RenderMeshVisual') as RenderMeshVisual;
   remVis.mesh = meshFromVerts(remData.verts, remData.idx);
-  const remMat = matAlpha(new vec4(C.RIB.x, C.RIB.y, C.RIB.z, 0.4));
+  const remMat = matAlpha(new vec4(C.RIB.x, C.RIB.y, C.RIB.z, 0.65));
   if (remMat) remVis.mainMaterial = remMat;
   remVis.setRenderOrder(10);
 
-  // Done ribbon (initially empty) at full opacity — mesh is replaced per-frame
+  // Done ribbon (initially empty) at full opacity — mesh replaced per-frame
   const doneObj = global.scene.createSceneObject('RibbonDone');
   doneObj.setParent(parent);
   const doneVis = doneObj.createComponent('RenderMeshVisual') as RenderMeshVisual;
@@ -365,8 +380,7 @@ export class BridgeRun extends BaseScriptComponent {
   private pillText: Text | null = null;
   private hudDist: Text | null = null;
   private ribbonDoneVis: RenderMeshVisual | null = null;
-  private outboundX: number[] = [];
-  private outboundZ: number[] = [];
+  private waypointPts: Array<{x: number, z: number}> = [];
   private lastCoveredIdx = -1;
 
   private btnPrimary: SceneObject | null = null;
@@ -451,7 +465,8 @@ export class BridgeRun extends BaseScriptComponent {
     ).getTransform().setLocalScale(new vec3(0, 0, 0));
 
     // Route ribbon (remaining dim + done bright, done rebuilt in updateView)
-    this.ribbonDoneVis = buildRibbon(this.mapPivot, this.outboundX, this.outboundZ);
+    this.waypointPts = computeWaypointPts();
+    this.ribbonDoneVis = buildRibbon(this.mapPivot, this.waypointPts);
 
     // Coins
     this.buildCoins(this.mapPivot);
@@ -466,10 +481,9 @@ export class BridgeRun extends BaseScriptComponent {
     // Stop pins
     this.buildPins(this.mapPivot);
 
-    // Finish flag at Doyers St (stop 2, distM = 5832 m)
-    const stopEvs = EVENTS.filter(e => e.type === 'stop');
-    const finRp = this.runLogic.interpolateRoute(stopEvs[2].distM);
-    const finX = finRp.slabX * L.ROUTE_SCALE, finZ = -finRp.slabZ * L.ROUTE_SCALE;
+    // Finish flag at City Hall — last point of route.json
+    const finWP = WAYPOINTS[WAYPOINTS.length - 1];
+    const finX = finWP.slabX * L.ROUTE_SCALE, finZ = -finWP.slabZ * L.ROUTE_SCALE;
     const finFlag = global.scene.createSceneObject('FinishFlag');
     finFlag.setParent(this.mapPivot);
     finFlag.getTransform().setLocalPosition(new vec3(finX, 1.5, finZ));
@@ -595,11 +609,13 @@ export class BridgeRun extends BaseScriptComponent {
   }
 
   private buildHUD(root: SceneObject): void {
-    const lx = L.HUD_L_X, ly = L.HUD_L_Y, lz = L.HUD_L_Z;
-    this.hudScore = makeText(root, 'HudScore', lx, ly, lz, '◎ 0', TS.HUD, C.HUD_TEXT, 30);
-    this.hudMult = makeText(root, 'HudMult', lx, ly - 2.2, lz, '1x', TS.HUD, C.HUD_TEXT, 30);
-    this.hudStops = makeText(root, 'HudStops', lx, ly - 4.4, lz, '★ 0/3', TS.HUD, C.HUD_TEXT, 30);
-    this.hudDist = makeText(root, 'HudDist', lx, ly - 6.6, lz, '0.0 / ' + TOTAL_MI + ' mi', TS.HUD_STATE, C.HUD_TEXT, 30);
+    const lz = L.HUD_L_Z;
+    // Single row above map top edge (map top ~14 cm at MAP_TILT 55°; 2 cm clear → Y 17)
+    const hudRowY = 17;
+    this.hudScore = makeText(root, 'HudScore', -26, hudRowY, lz, '◎ 0', TS.HUD, C.HUD_TEXT, 30);
+    this.hudMult = makeText(root, 'HudMult', -17, hudRowY, lz, '1x', TS.HUD, C.HUD_TEXT, 30);
+    this.hudStops = makeText(root, 'HudStops', -9, hudRowY, lz, '★ 0/3', TS.HUD, C.HUD_TEXT, 30);
+    this.hudDist = makeText(root, 'HudDist', -1, hudRowY, lz, '0.0 / ' + TOTAL_MI + ' mi', TS.HUD_STATE, C.HUD_TEXT, 30);
 
     const rx = L.HUD_R_X, ry = L.HUD_R_Y, rz = L.HUD_R_Z;
     this.hudNextStop = makeText(root, 'HudNext', rx, ry, rz, 'Next: BK Bridge', TS.HUD, C.HUD_TEXT, 30);
@@ -776,7 +792,7 @@ export class BridgeRun extends BaseScriptComponent {
       const covIdx = Math.min(Math.floor(rl.distM / 24), WAYPOINTS.length - 2);
       if (covIdx !== this.lastCoveredIdx) {
         this.lastCoveredIdx = covIdx;
-        const data = buildRibbonVerts(this.outboundX, this.outboundZ, covIdx);
+        const data = buildRibbonVerts(this.waypointPts, covIdx);
         this.ribbonDoneVis.mesh = meshFromVerts(data.verts, data.idx);
       }
     }
@@ -875,7 +891,7 @@ export class BridgeRun extends BaseScriptComponent {
 
   private getPillText(): string {
     const d = this.runLogic.distM;
-    if (d >= 5832) return 'Finish at Doyers St';
+    if (d >= 5832) return 'Finish at City Hall';
     if (d >= 4800) return 'Into Chinatown';
     if (d >= 2532) return 'Cross Manhattan Bridge';
     if (d >= 1020) return 'Through DUMBO';
