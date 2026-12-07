@@ -4,8 +4,8 @@ An AR running experience for Spectacles. A tilted route map floats in front of y
 
 ## Links
 
-- Demo video: [YouTube link]
-- Devpost: [Devpost link]
+- Demo video: https://vimeo.com/1253170592
+- Devpost: https://devpost.com/software/run-field
 
 (Add 2 screenshots here: the Stop 1 panel and the finish summary.)
 
